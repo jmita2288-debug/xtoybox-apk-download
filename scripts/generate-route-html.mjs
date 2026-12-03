@@ -17,7 +17,7 @@ const SITE_ORIGIN = "https://xtoybox.cloud";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const distDir = path.join(root, "dist");
 
-export const ROUTES = [
+const ROUTES = [
   {
     path: "/downloads",
     title: "Downloads — XTOYBOX",
@@ -57,71 +57,60 @@ function escapeHtml(value) {
     .replace(/"/g, "&quot;");
 }
 
-/** Substitui exatamente uma ocorrência; qualquer outra quantidade interrompe o build. */
-function replaceOnce(html, pattern, replacement, label) {
-  const matches =
-    html.match(new RegExp(pattern.source, `${pattern.flags.replace("g", "")}g`)) ?? [];
+/**
+ * Troca o valor (grupo 2) entre o prefixo (grupo 1) e o sufixo (grupo 3) de exatamente uma
+ * ocorrência; qualquer outra quantidade interrompe o build. O valor entra por função, então
+ * caracteres como "$" nunca são interpretados como padrão de substituição.
+ */
+function replaceOnce(html, pattern, value, label) {
+  const matches = html.match(new RegExp(pattern.source, "g")) ?? [];
   if (matches.length !== 1) {
     throw new Error(
       `generate-route-html: esperado 1 ocorrência de ${label}, encontrado ${matches.length}.`,
     );
   }
-  return html.replace(pattern, replacement);
+  return html.replace(pattern, (_match, prefix, _old, suffix) => `${prefix}${value}${suffix}`);
 }
 
 function metaContent(attribute, key) {
-  return new RegExp(`(<meta\\s+${attribute}="${key}"\\s+content=")[^"]*(")`);
+  return new RegExp(`(<meta\\s+${attribute}="${key}"\\s+content=")([^"]*)(")`);
 }
 
-export function renderRouteHtml(baseHtml, route) {
+function renderRouteHtml(baseHtml, route) {
   const title = escapeHtml(route.title);
   const description = escapeHtml(route.description);
   const url = `${SITE_ORIGIN}${route.path}`;
 
   let html = baseHtml;
-  html = replaceOnce(html, /<title>[^<]*<\/title>/, `<title>${title}</title>`, "<title>");
-  html = replaceOnce(
-    html,
-    metaContent("name", "description"),
-    `$1${description}$2`,
-    "meta description",
-  );
-  html = replaceOnce(
-    html,
-    /(<link\s+rel="canonical"\s+href=")[^"]*(")/,
-    `$1${url}$2`,
-    "link canonical",
-  );
-  html = replaceOnce(html, metaContent("property", "og:url"), `$1${url}$2`, "og:url");
-  html = replaceOnce(html, metaContent("property", "og:title"), `$1${title}$2`, "og:title");
+  html = replaceOnce(html, /(<title>)([^<]*)(<\/title>)/, title, "<title>");
+  html = replaceOnce(html, metaContent("name", "description"), description, "meta description");
+  html = replaceOnce(html, /(<link\s+rel="canonical"\s+href=")([^"]*)(")/, url, "link canonical");
+  html = replaceOnce(html, metaContent("property", "og:url"), url, "og:url");
+  html = replaceOnce(html, metaContent("property", "og:title"), title, "og:title");
   html = replaceOnce(
     html,
     metaContent("property", "og:description"),
-    `$1${description}$2`,
+    description,
     "og:description",
   );
-  html = replaceOnce(html, metaContent("name", "twitter:title"), `$1${title}$2`, "twitter:title");
+  html = replaceOnce(html, metaContent("name", "twitter:title"), title, "twitter:title");
   html = replaceOnce(
     html,
     metaContent("name", "twitter:description"),
-    `$1${description}$2`,
+    description,
     "twitter:description",
   );
   return html;
 }
 
-async function main() {
-  const baseHtml = await readFile(path.join(distDir, "index.html"), "utf8");
+// Roda sempre que o arquivo é executado (o vercel.json chama `node scripts/generate-route-html.mjs`).
+// Qualquer falha encerra o build com erro, para nunca publicar rewrites sem os arquivos de destino.
+const baseHtml = await readFile(path.join(distDir, "index.html"), "utf8");
 
-  for (const route of ROUTES) {
-    const outputDir = path.join(distDir, route.path.replace(/^\//, ""));
-    await mkdir(outputDir, { recursive: true });
-    await writeFile(path.join(outputDir, "index.html"), renderRouteHtml(baseHtml, route), "utf8");
-  }
-
-  console.log(`HTML por rota gerado: ${ROUTES.map((route) => route.path).join(", ")}`);
+for (const route of ROUTES) {
+  const outputDir = path.join(distDir, route.path.replace(/^\//, ""));
+  await mkdir(outputDir, { recursive: true });
+  await writeFile(path.join(outputDir, "index.html"), renderRouteHtml(baseHtml, route), "utf8");
 }
 
-if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  await main();
-}
+console.log(`HTML por rota gerado: ${ROUTES.map((route) => route.path).join(", ")}`);
