@@ -1,6 +1,6 @@
 {
   "installCommand": "npm install",
-  "buildCommand": "node scripts/build-xtoytouch.mjs && npx vite build --config vite.config.vercel.ts",
+  "buildCommand": "node scripts/build-xtoytouch.mjs && npx vite build --config vite.config.vercel.ts && node scripts/generate-route-html.mjs",
   "outputDirectory": "dist",
   "ignoreCommand": "node scripts/ignore-vercel-build.js",
   "headers": [
@@ -48,6 +48,11 @@
     }
   ],
   "rewrites": [
+    { "source": "/downloads", "destination": "/downloads/index.html" },
+    { "source": "/xtoytouch", "destination": "/xtoytouch/index.html" },
+    { "source": "/seguranca-download", "destination": "/seguranca-download/index.html" },
+    { "source": "/privacidade", "destination": "/privacidade/index.html" },
+    { "source": "/termos", "destination": "/termos/index.html" },
     {
       "source": "/(.*)",
       "destination": "/index.html"

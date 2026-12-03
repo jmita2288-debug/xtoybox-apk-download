@@ -322,6 +322,8 @@ O `package.json` também lista Tailwind CSS, Radix UI, componentes shadcn/ui, Ta
 | `/privacidade` | `src/routes/legal-pages.tsx` | Política de privacidade do app e do site |
 | `/termos` | `src/routes/legal-pages.tsx` | Termos de uso |
 
+No build, `scripts/generate-route-html.mjs` cria `dist/<rota>/index.html` para cada página acima (exceto `/`), copiando o `index.html` e trocando só título, descrição, canonical e as tags `og:`/`twitter:`. Assim o HTML entregue já traz o canonical da própria página, igual ao que o JavaScript define. Scripts (inclusive o AdSense), CSS e `<body>` não mudam. Os textos ficam no script e precisam acompanhar os de `usePageMetadata` e `xtoytouch.tsx`.
+
 ### API
 
 | Rota | Métodos | Descrição |
@@ -393,6 +395,7 @@ O servidor do Vite não executa as funções de `api/`. Sem elas, o site usa os 
 
 ```bash
 npx vite build --config vite.config.vercel.ts   # build de produção em dist/
+node scripts/generate-route-html.mjs            # HTML com metadados por rota (depois do build)
 npm run lint                                    # ESLint
 npm run format                                  # Prettier
 ```
@@ -404,10 +407,10 @@ O deploy é feito pela Vercel a cada push na `main`, conforme o `vercel.json`:
 | Configuração | Valor |
 | --- | --- |
 | Instalação | `npm install` |
-| Build | `node scripts/build-xtoytouch.mjs && npx vite build --config vite.config.vercel.ts` |
+| Build | `node scripts/build-xtoytouch.mjs && npx vite build --config vite.config.vercel.ts && node scripts/generate-route-html.mjs` |
 | Saída | `dist` |
 | Build ignorado | `scripts/ignore-vercel-build.js` pula commits automáticos do contador antigo (`Increment download count`, `Update compact download badge`) |
-| Rewrites | Todas as rotas vão para `index.html` (SPA) |
+| Rewrites | `/downloads`, `/xtoytouch`, `/seguranca-download`, `/privacidade` e `/termos` vão para o próprio `index.html` gerado. As demais rotas vão para `index.html` (SPA) |
 | Redirecionamentos | `/reportar-bugs` vai para `/`. `/downloads/XTOYBOX-v*.apk` vai para o asset na Release |
 | Cabeçalhos | Cache de 60 s e `Content-Type` JavaScript para os arquivos do XtoyTouch |
 
@@ -434,6 +437,7 @@ O deploy é feito pela Vercel a cada push na `main`, conforme o `vercel.json`:
 │   └── robots.txt, sitemap.xml, site.webmanifest, ads.txt
 ├── scripts/
 │   ├── build-xtoytouch.mjs         # monta public/xtoytouch/
+│   ├── generate-route-html.mjs     # HTML com título, descrição e canonical por rota
 │   ├── xtoytouch-source/           # userscript compactado, em partes
 │   ├── ignore-vercel-build.js
 │   └── build-static.mjs
