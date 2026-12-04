@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { fetchApkMetadata } from "@/lib/apkMetadata";
+import { IOS_DOWNLOAD_URL } from "@/lib/iosRelease";
 
 const DOWNLOAD_URL = "/api/download";
 const RAW_STATS_URL =
@@ -58,11 +59,22 @@ function writePendingDownloadCount(value: PendingDownloadCount | null) {
   }
 }
 
-async function fetchPersistedDownloadTotal() {
+type PersistedTotals = { total: number; android: number; ios: number | null };
+
+/**
+ * Totais oficiais: Android (base histórica + APKs da Release) e iOS (IPAs da Release), ambos
+ * vindos do download_count do GitHub. O iOS só entra quando a Release foi lida; sem ela, o total
+ * mostra apenas o Android em vez de somar um valor inventado.
+ */
+async function fetchPersistedDownloadTotal(): Promise<PersistedTotals> {
   const metadata = await fetchApkMetadata().catch(() => null);
 
   if (typeof metadata?.downloadsTotal === "number" && metadata.downloadsTotal > 0) {
-    return metadata.downloadsTotal;
+    const ios =
+      typeof metadata.iosDownloadsTotal === "number" && metadata.iosDownloadsTotal >= 0
+        ? metadata.iosDownloadsTotal
+        : null;
+    return { total: metadata.downloadsTotal + (ios ?? 0), android: metadata.downloadsTotal, ios };
   }
 
   const response = await fetch(`${RAW_STATS_URL}?t=${Date.now()}`, { cache: "no-store" });
@@ -75,7 +87,7 @@ async function fetchPersistedDownloadTotal() {
     throw new Error("Contagem de downloads inválida");
   }
 
-  return total;
+  return { total, android: total, ios: null };
 }
 
 export function DownloadCounter() {
@@ -84,11 +96,13 @@ export function DownloadCounter() {
   const [displayValue, setDisplayValue] = useState(0);
   const [hasLoaded, setHasLoaded] = useState(false);
   const [seen, setSeen] = useState(false);
+  const [breakdown, setBreakdown] = useState<{ android: number; ios: number } | null>(null);
   const asideRef = useRef<HTMLElement>(null);
   const displayValueRef = useRef(0);
   const targetValueRef = useRef(0);
   const canonicalValueRef = useRef(0);
   const refreshRef = useRef<() => void>(() => undefined);
+  const lastIosTotalRef = useRef<number | null>(null);
 
   const updateTargetValue = (nextValue: number) => {
     targetValueRef.current = nextValue;
@@ -138,8 +152,13 @@ export function DownloadCounter() {
 
     const refresh = async () => {
       try {
-        const total = await fetchPersistedDownloadTotal();
+        const totals = await fetchPersistedDownloadTotal();
         if (cancelled) return;
+        // Uma falha passageira ao ler a Release não faz o total "cair": mantém o último total iOS lido.
+        if (totals.ios !== null) lastIosTotalRef.current = totals.ios;
+        const ios = totals.ios ?? lastIosTotalRef.current;
+        const total = totals.android + (ios ?? 0);
+        setBreakdown(ios === null ? null : { android: totals.android, ios });
 
         canonicalValueRef.current = total;
         const pending = readPendingDownloadCount();
@@ -188,13 +207,17 @@ export function DownloadCounter() {
   }, []);
 
   useEffect(() => {
-    if (AD_GATE_CONFIGURED) return;
+    // Com o gate de anúncio ativo, o download Android começa só depois do anúncio; por isso o
+    // clique nele não é antecipado aqui. O botão iOS não passa pelo gate.
+    const selector = AD_GATE_CONFIGURED
+      ? `a[href="${IOS_DOWNLOAD_URL}"]`
+      : `a[href="${DOWNLOAD_URL}"], a[href="${IOS_DOWNLOAD_URL}"]`;
 
     const registerValidDownloadClick = (event: MouseEvent) => {
       if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
 
       const target = event.target instanceof Element ? event.target : null;
-      const anchor = target?.closest<HTMLAnchorElement>(`a[href="${DOWNLOAD_URL}"]`);
+      const anchor = target?.closest<HTMLAnchorElement>(selector);
       if (!anchor) return;
 
       const currentPending = readPendingDownloadCount();
@@ -299,7 +322,11 @@ export function DownloadCounter() {
           {loading ? "" : `${formatDownloads(targetValue)} downloads realizados`}
         </span>
         <p className="xt-count__note">
-          {loading ? "Carregando a contagem atual..." : "Total registrado pelo site e pelas releases oficiais."}
+          {loading
+            ? "Carregando a contagem atual..."
+            : breakdown
+              ? `Android ${formatDownloads(breakdown.android)} · iOS ${formatDownloads(breakdown.ios)}. Total registrado pelas releases oficiais.`
+              : "Total registrado pelo site e pelas releases oficiais."}
         </p>
       </div>
     </aside>,

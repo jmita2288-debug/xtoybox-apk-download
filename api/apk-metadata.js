@@ -8,6 +8,7 @@ import {
   totalDownloads,
   currentApkAsset,
 } from './_android-release.js';
+import { loadIosLatest, iosTotalDownloads, currentIpaAsset } from './_ios-release.js';
 
 function formatBytes(bytes) {
   const value = Number(bytes || 0);
@@ -90,6 +91,12 @@ export default async function handler(req, res) {
     });
     const asset = fetched ? currentApkAsset(fetched.release, latest) : null;
 
+    // iOS: mesma Release, só assets .ipa. Sem leitura da Release, o total iOS fica null (não 0),
+    // para o site não exibir uma contagem falsa.
+    const iosLatest = await loadIosLatest().catch(() => null);
+    const ipaAsset = fetched ? currentIpaAsset(fetched.release, iosLatest) : null;
+    const iosDownloadsTotal = fetched ? iosTotalDownloads(fetched.release) : null;
+
     const downloadsTotal = fetched ? totalDownloads(fetched.release) : HISTORICAL_DOWNLOAD_BASE;
     const apkSizeBytes = asset ? Number(asset.size || 0) || null : null;
     const publishedAt = latest.publishedAt || fetched?.release?.published_at || null;
@@ -116,6 +123,20 @@ export default async function handler(req, res) {
       releaseDownloadCount: asset ? Number(asset.download_count || 0) : null,
       releaseDownloadBaseline: Number(ASSET_DOWNLOAD_BASELINES[version] || 0),
       historicalDownloadBase: HISTORICAL_DOWNLOAD_BASE,
+      // downloadsTotal continua sendo só Android (badge e integrações existentes).
+      iosDownloadsTotal,
+      allPlatformsDownloadsTotal: iosDownloadsTotal === null ? null : downloadsTotal + iosDownloadsTotal,
+      ios: iosLatest
+        ? {
+            versionName: iosLatest.latestVersionName,
+            ipaUrl: iosLatest.ipaUrl,
+            publishedAt: iosLatest.publishedAt,
+            ipaSizeBytes: ipaAsset ? Number(ipaAsset.size || 0) || null : null,
+            ipaSizeFormatted: formatBytes(ipaAsset ? Number(ipaAsset.size || 0) : 0),
+            ipaSha256: ipaAsset ? normalizeSha256(ipaAsset.digest) : null,
+            releaseDownloadCount: ipaAsset ? Number(ipaAsset.download_count || 0) : null,
+          }
+        : null,
       latest,
     });
   } catch (error) {

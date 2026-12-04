@@ -5,6 +5,15 @@
   "ignoreCommand": "node scripts/ignore-vercel-build.js",
   "headers": [
     {
+      "source": "/api/apk-metadata",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    },
+    {
       "source": "/xtoytouch/XtoyTouch.user.js",
       "headers": [
         {

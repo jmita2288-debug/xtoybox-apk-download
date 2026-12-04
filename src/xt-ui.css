@@ -2030,3 +2030,19 @@ textarea.xt-input {
   white-space: nowrap;
 }
 
+
+/* Neve da temporada de Natal (src/components/xt/Snowfall.tsx). Abaixo do cabeçalho (20),
+   do menu (15/18) e do gate de anúncio (100); nunca recebe toques ou cliques. */
+.xt-snow {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 12;
+}
+@media (prefers-reduced-motion: reduce), print {
+  .xt-snow {
+    display: none;
+  }
+}

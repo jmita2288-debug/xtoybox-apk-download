@@ -1,5 +1,10 @@
+# Site oficial do XTOYBOX. Todos os robôs de busca e de IA podem acessar as páginas públicas.
+# /api/ fica fora da indexação: /api/download redireciona para o arquivo APK.
+# /api/apk-metadata fica liberado para que a renderização da página /seguranca-download
+# mostre a versão, o tamanho e o SHA-256 atuais (a resposta é marcada com noindex).
 User-agent: *
-Allow: /
+Allow: /api/apk-metadata
 Disallow: /api/
+Allow: /
 
 Sitemap: https://xtoybox.cloud/sitemap.xml

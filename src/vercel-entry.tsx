@@ -7,6 +7,7 @@ import { RefinedIndex } from "./routes/index-refined";
 import { DownloadsPage } from "./routes/downloads-page";
 import { DownloadSecurityPage, PrivacyPage, TermsPage } from "./routes/legal-pages";
 import { XtoyTouchPage } from "./routes/xtoytouch";
+import { Snowfall } from "./components/xt/Snowfall";
 import "./xt-ui.css";
 import "./xt-home.css";
 import "./xt-pages.css";
@@ -33,6 +34,7 @@ createRoot(rootElement).render(
   <React.StrictMode>
     <App />
     <DownloadAdGate />
+    <Snowfall />
     <SpeedInsights />
   </React.StrictMode>,
 );

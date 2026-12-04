@@ -82,10 +82,12 @@ export function RefinedIndex() {
         <div className="xt-wrap xt-hero__inner">
           <div className="xt-hero__copy">
             <h1 className="xt-h1">Seu Xbox em mais telas.</h1>
-            <p className="xt-lede">Remote Play do seu console e jogos compatíveis na nuvem, no Android.</p>
+            <p className="xt-lede">
+              Jogos compatíveis na nuvem no Android e no iPhone, e Remote Play do seu console no Android.
+            </p>
             <StoreButtons />
             <p className="xt-fine">
-              <span translate="no">v{apkMetadata.versionName}</span>
+              Android <span translate="no">v{apkMetadata.versionName}</span>
               {releaseDate ? `, atualizado em ${releaseDate}` : ""}
               {apkMetadata.apkSizeFormatted ? `, ${apkMetadata.apkSizeFormatted}` : ""}
             </p>
@@ -134,7 +136,7 @@ export function RefinedIndex() {
           <dl className="xt-kv" style={{ marginTop: 0 }}>
             <div data-reveal>
               <dt>Plataforma</dt>
-              <dd>Celular e TV Box</dd>
+              <dd>Android, TV Box e iPhone</dd>
             </div>
             <div data-reveal>
               <dt>Controle</dt>
@@ -182,7 +184,10 @@ export function RefinedIndex() {
                 Quais dispositivos?
                 <ChevronRight className="xt-i" />
               </summary>
-              <p>Dispositivos Android compatíveis, incluindo celulares e TV Box.</p>
+              <p>
+                Celulares e TV Box com Android e iPhone com iOS. No iPhone, o XTOYBOX é distribuído como arquivo IPA e
+                transmite jogos da nuvem; o Remote Play está disponível no Android.
+              </p>
             </details>
           </div>
         </div>

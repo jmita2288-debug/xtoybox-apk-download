@@ -3,12 +3,14 @@ import { ChevronRight } from "lucide-react";
 import logo from "@/assets/logo-x.webp";
 import { fetchApkMetadata, fallbackLatestMetadata, type ApkMetadata } from "@/lib/apkMetadata";
 import { usePageMetadata } from "@/lib/page-metadata";
+import { IOS_DOWNLOAD_URL, fetchIosRelease, initialIosRelease, type IosRelease } from "@/lib/iosRelease";
 import { DownloadButton } from "@/components/xt/DownloadButton";
 import { SiteShell } from "@/components/xt/SiteChrome";
 import { formatReleaseDate, galleryScreens } from "./index-refined";
 
-// Versões que têm redirecionamento /downloads/XTOYBOX-v{versão}.apk configurado no vercel.json.
-const REDIRECTED_VERSIONS = ["1.1.16", "1.1.15", "1.1.14", "1.1.13"] as const;
+// Versões antigas não aparecem mais no site: a página mostra só as versões oficiais atuais
+// (Android e iOS). Os arquivos antigos continuam na Release `xtoybox-latest` e os links
+// /downloads/XTOYBOX-v{versão}.apk continuam redirecionando (vercel.json); nada foi apagado.
 
 function createFallbackApkMetadata(): ApkMetadata {
   return {
@@ -32,10 +34,22 @@ export function DownloadsPage() {
   const [apkMetadata, setApkMetadata] = useState<ApkMetadata>(() => createFallbackApkMetadata());
 
   usePageMetadata(
-    "Downloads — XTOYBOX",
-    "Baixe a versão mais recente do XTOYBOX para Android, leia as notas da versão e acesse versões anteriores.",
+    "Downloads — XTOYBOX para Android e iOS",
+    "Última versão do XTOYBOX para Android (APK) e iPhone (IPA), com notas da versão e verificação do SHA-256.",
     "/downloads",
   );
+
+  const [iosRelease, setIosRelease] = useState<IosRelease | null>(() => initialIosRelease());
+
+  useEffect(() => {
+    let active = true;
+    fetchIosRelease().then((release) => {
+      if (active && release) setIosRelease(release);
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   useEffect(() => {
     let active = true;
@@ -50,7 +64,7 @@ export function DownloadsPage() {
   }, []);
 
   const releaseDate = formatReleaseDate(apkMetadata.lastUpdated ?? apkMetadata.publishedAt);
-  const previousVersions = REDIRECTED_VERSIONS.filter((version) => version !== apkMetadata.versionName);
+  const iosReleaseDate = formatReleaseDate(iosRelease?.publishedAt ?? null);
 
   return (
     <SiteShell page="downloads">
@@ -129,21 +143,29 @@ export function DownloadsPage() {
           </div>
           <div>
             <h2 className="xt-h2 xt-h2--sm" style={{ marginTop: 0 }}>
-              Versões anteriores
+              iPhone (iOS)
             </h2>
-            {previousVersions.length > 0 ? (
-              <ul className="xt-old" data-reveal>
-                {previousVersions.map((version) => (
-                  <li key={version}>
-                    <b translate="no">v{version}</b>
-                    <DownloadButton variant="secondary" href={`/downloads/XTOYBOX-v${version}.apk`}>
-                      Baixar
+            {iosRelease ? (
+              <>
+                <ul className="xt-old" data-reveal>
+                  <li>
+                    <b translate="no">v{iosRelease.version}</b>
+                    <DownloadButton
+                      variant="secondary"
+                      href={IOS_DOWNLOAD_URL}
+                      aria-label={`Baixar XTOYBOX para iOS, versão ${iosRelease.version} (arquivo IPA)`}
+                    >
+                      Baixar IPA
                     </DownloadButton>
                   </li>
-                ))}
-              </ul>
+                </ul>
+                <p className="xt-empty">
+                  Arquivo IPA para instalação fora da App Store
+                  {iosReleaseDate ? `, atualizado em ${iosReleaseDate}` : ""}.
+                </p>
+              </>
             ) : (
-              <p className="xt-empty">Nenhuma versão anterior disponível.</p>
+              <p className="xt-empty">Nenhuma versão iOS publicada no momento.</p>
             )}
           </div>
         </div>

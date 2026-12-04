@@ -46,18 +46,18 @@ O XTOYBOX não opera servidores de cloud gaming. O vídeo, o áudio e os comando
 
 | Componente | Versão | Situação | Distribuição |
 | --- | --- | --- | --- |
-| App Android (celular, tablet, TV Box) | 1.1.17 (117) · 19/11/2026 | Versão pública, em desenvolvimento ativo | APK pelo site (`/api/download`) |
-| App iOS (iPhone) | 1.1.3 (113) · 20/11/2026 | Beta pública, iniciada na 1.0.0 (18/11/2026) | IPA não assinado, instalação lateral |
+| App Android (celular, tablet, TV Box) | 2.1.0 (20001) · 03/12/2026 | Versão pública, em desenvolvimento ativo | APK pelo site (`/api/download`) |
+| App iOS (iPhone) | 1.2.4 · 03/12/2026 | Versão pública; a 1.0.0 (18/11/2026) saiu como beta | IPA não assinado, instalação lateral |
 | XtoyTouch (navegador) | 4.1.2 | Disponível | Userscript em [`/xtoytouch`](https://xtoybox.cloud/xtoytouch) |
 | Site | branch `main` | Em produção na Vercel | [xtoybox.cloud](https://xtoybox.cloud) |
 
-Versões conferidas em 20/11/2026. Os badges no topo leem `public/latest.json` e `public/latest-ios.json` e se atualizam sozinhos.
+Versões conferidas em 04/12/2026. Os badges no topo leem `public/latest.json` e `public/latest-ios.json` e se atualizam sozinhos.
 
 ### Ainda não disponível ou em andamento
 
-- **Remote Play no iOS.** Está no plano de port do app iOS (etapa 5). A 1.1.3 transmite apenas jogos da nuvem.
+- **Remote Play no iOS.** Está no plano de port do app iOS (etapa 5). A 1.2.4 transmite apenas jogos da nuvem.
 - **Teclado e mouse no Android.** Disponível desde a 1.1.16, ainda marcado como em testes. A compatibilidade depende do aparelho, do adaptador e do suporte do próprio jogo.
-- **Google Play.** Não há versão na loja. O app Android ainda usa `targetSdk 34`, e a migração para a API exigida pela Play Store está documentada como pendente no repositório do app.
+- **Google Play.** Não há versão na loja. O APK é distribuído pelo site e pela Release `xtoybox-latest`.
 - **App Store e TestFlight.** O iOS é distribuído só como IPA não assinado.
 
 ## Downloads e estatísticas
@@ -73,7 +73,7 @@ total = 25.852 (base histórica)
       + download_count de cada asset XTOYBOX-v<versão>.apk (1.1.16 em diante) na Release xtoybox-latest
 ```
 
-Arquivos `.ipa` não entram no contador. Publicar uma versão nova não zera o total, porque os APKs anteriores continuam somando. Se um APK antigo for removido da Release, a contagem final dele deve ir para `ARCHIVED_APK_DOWNLOADS` em `api/_android-release.js` (e no espelho `src/lib/apkMetadata.ts`).
+O contador do site soma Android e iOS: o total iOS é a soma do `download_count` de todos os `XTOYBOX-v<versão>.ipa` da Release (`api/_ios-release.js`), e o botão iOS passa por `/api/download-ios`. O `downloadsTotal` e o badge continuam só com o Android. Em nenhuma das plataformas o site conta cliques: quem conta é o GitHub, uma vez por download do arquivo. A soma provisória exibida logo após um clique vale só para aquela sessão e some quando o total oficial alcança. Publicar uma versão nova não zera o total, porque os APKs anteriores continuam somando. Se um APK antigo for removido da Release, a contagem final dele deve ir para `ARCHIVED_APK_DOWNLOADS` em `api/_android-release.js` (e no espelho `src/lib/apkMetadata.ts`).
 
 ### Histórico do contador (maio a setembro de 2026)
 
@@ -118,7 +118,7 @@ Fonte: `public/download-stats.json` (snapshot de 07/09/2026). A linha "sem divis
 
 | Plataforma | Requisito mínimo | Pacote | Observações |
 | --- | --- | --- | --- |
-| Android (celular e tablet) | Android 8.0 (API 26) | APK `com.xstreaming` | `compileSdk`/`targetSdk` 34 |
+| Android (celular e tablet) | Android 8.0 (API 26) | APK `com.xstreaming` | `compileSdk` 37, `targetSdk` 36 |
 | Android TV e TV Box | Android 8.0 (API 26) | Mesmo APK | Interface de TV quando o aparelho é identificado como TV ou pela opção nas configurações |
 | iPhone | iOS 15.1 | IPA não assinado | Build com o SDK do iOS 26. A barra com efeito Liquid Glass só aparece no iOS 26 ou superior |
 | Navegador (XtoyTouch) | Gerenciador de userscripts | `XtoyTouch.user.js` | Funciona em `xbox.com/play` |
@@ -130,7 +130,7 @@ Requisitos de conta, comuns a todas as plataformas:
 
 ## Recursos
 
-| Recurso | Android 1.1.17 | iOS 1.1.3 |
+| Recurso | Android 2.1.0 | iOS 1.2.4 |
 | --- | :---: | :---: |
 | Xbox Cloud Gaming | ✓ | ✓ |
 | Remote Play do próprio console | ✓ | Planejado |
@@ -144,6 +144,7 @@ Requisitos de conta, comuns a todas as plataformas:
 | Controle virtual na tela | ✓ (com editor de layout) | ✓ |
 | Controle físico | ✓ Bluetooth e USB | ✓ Bluetooth |
 | Microfone | ✓ | ✓ |
+| Gravação de clipes (vídeo, áudio do jogo e microfone) | ✓ | ✓ |
 | Teclado e mouse | Em testes | — |
 | Interface para TV | ✓ | — |
 | Aviso de nova versão | ✓ | ✓ |
@@ -213,7 +214,9 @@ O que foi portado do Android: modelos de token, fluxo de login, API de sessões 
 
 **Tecnologias:** React Native 0.86, React 19.2, `react-native-webrtc` 124.0.8, Keychain para dados sensíveis e o framework GameController da Apple para controles físicos.
 
-### Particularidades da versão 1.1.3
+### Particularidades do app iOS
+
+Na 1.2.4: gravação de clipes com a captura nativa do streaming, AMD FSR para nitidez da imagem, botões do painel do streaming reposicionáveis e personalização do perfil com GIFs, ícones e banners. Recursos que vêm da 1.1.3:
 
 - **Contas sem Game Pass:** quando o Xbox recusa a oferta `xgpuweb`, o app consulta as ofertas liberadas para a conta. Assim, contas no modo gratuito com anúncios ou com horas de Cloud Playtime também entram.
 - **Erros de login legíveis:** códigos do Xbox como conta sem perfil ou país sem suporte aparecem com explicação e um botão para resolver no site da Xbox.
@@ -292,7 +295,7 @@ flowchart LR
 Regras que mantêm as plataformas separadas (`api/_android-release.js` e `src/lib/apkMetadata.ts`):
 
 - o fluxo Android só aceita `platform: "android"` ou manifesto sem `platform` (formato antigo);
-- a versão precisa ser numérica (`1.1.17`). Sufixos como `1.1.17-test` são recusados;
+- a versão precisa ser numérica (`2.1.0`). Sufixos como `2.1.0-test` são recusados;
 - `apkUrl` precisa usar https e terminar em `.apk`. Se estiver ausente, o link `XTOYBOX-v<versão>.apk` é montado a partir da Release;
 - arquivos `.ipa` nunca entram no tamanho do APK nem no contador.
 
@@ -311,6 +314,11 @@ Regras que mantêm as plataformas separadas (`api/_android-release.js` e `src/li
 
 O `package.json` também lista Tailwind CSS, Radix UI, componentes shadcn/ui, TanStack Start/Router/Query, Embla Carousel, Zod e React Hook Form. Eles vêm do template inicial e da versão anterior da página inicial (`src/routes/index.tsx`), mas não fazem parte do bundle de produção.
 
+### Versões antigas e neve
+
+- O site mostra só as versões atuais (Android e iOS). Os APKs e IPAs antigos continuam na Release `xtoybox-latest` e os links `/downloads/XTOYBOX-v<versão>.apk` continuam redirecionando (`vercel.json`); nada foi apagado.
+- De 1º de dezembro a 6 de janeiro, `src/components/xt/Snowfall.tsx` desenha uma neve discreta em um `<canvas>` fixo, sem `pointer-events`, abaixo do cabeçalho e dos menus. Começa depois do carregamento, pausa com a aba em segundo plano e fica desligada com "reduzir movimento" ou economia de dados.
+
 ### Páginas
 
 | Rota | Arquivo | Conteúdo |
@@ -322,14 +330,21 @@ O `package.json` também lista Tailwind CSS, Radix UI, componentes shadcn/ui, Ta
 | `/privacidade` | `src/routes/legal-pages.tsx` | Política de privacidade do app e do site |
 | `/termos` | `src/routes/legal-pages.tsx` | Termos de uso |
 
-No build, `scripts/generate-route-html.mjs` cria `dist/<rota>/index.html` para cada página acima (exceto `/`), copiando o `index.html` e trocando só título, descrição, canonical e as tags `og:`/`twitter:`. Assim o HTML entregue já traz o canonical da própria página, igual ao que o JavaScript define. Scripts (inclusive o AdSense), CSS e `<body>` não mudam. Os textos ficam no script e precisam acompanhar os de `usePageMetadata` e `xtoytouch.tsx`.
+No build, `scripts/generate-route-html.mjs` gera o HTML de entrada de cada página acima a partir do `index.html` criado pelo Vite:
+
+- **Metadados da rota:** título, descrição, canonical e as tags `og:`/`twitter:`. Os textos precisam acompanhar os de `usePageMetadata` e `xtoytouch.tsx`.
+- **Conteúdo em HTML puro dentro de `#root`:** o mesmo texto da página, com as versões publicadas e os links oficiais de download (APK e IPA), para navegadores e robôs que não executam JavaScript. O `index.html` marca `<html class="xt-js">` antes de ler o corpo, então o bloco fica oculto com JavaScript ativo, e o React o substitui ao montar. O layout não muda.
+- **Dados da versão publicada**, lidos de `public/latest.json` e `public/latest-ios.json`: JSON-LD `SoftwareApplication` (Android e iOS) na home e em `/downloads`; o bloco `<script id="xt-release-data">`, usado por `src/lib/releaseSnapshot.ts` para que a primeira renderização já mostre a versão atual; e o `<lastmod>` do `sitemap.xml` em `/`, `/downloads` e `/seguranca-download`.
+
+Scripts (inclusive AdSense e Ad Manager), CSS e botões de download não mudam. Erros no modelo HTML interrompem o build; manifesto ausente ou inválido só omite os dados daquela plataforma.
 
 ### API
 
 | Rota | Métodos | Descrição |
 | --- | --- | --- |
 | `/api/download` | GET, HEAD | Redireciona (`302`) para o APK de `public/latest.json`. Envia os cabeçalhos `X-XTOYBOX-Platform` e `X-XTOYBOX-Version`, sem cache |
-| `/api/apk-metadata` | GET, HEAD | Versão, notas, data, tamanho, SHA-256 (campo `digest` do asset) e total de downloads |
+| `/api/download-ios` | GET, HEAD | Redireciona (`302`) para o IPA de `public/latest-ios.json` (https em `github.com`, terminado em `.ipa`). Mesmos cabeçalhos, sem cache; `404` se não houver versão iOS publicada |
+| `/api/apk-metadata` | GET, HEAD | Versão, notas, data, tamanho, SHA-256 (campo `digest` do asset) e total de downloads do Android (`downloadsTotal`). Também traz `iosDownloadsTotal`, `allPlatformsDownloadsTotal` e o bloco `ios` (versão, tamanho, SHA-256 e downloads do IPA atual); sem leitura da Release, os campos iOS vêm `null` |
 | `/api/download-badge` | GET | JSON no formato *endpoint* do Shields.io, usado pelo badge deste README |
 | `/api/game-likes` | GET, POST | Curtidas por jogo. GET `?gameId=` retorna a contagem. POST `{ gameId, userId, action }` com `action` igual a `status` ou `toggle`. O ID do usuário é guardado só como HMAC |
 | `/api/xtoytouch` | GET | Userscript XtoyTouch gerado da fonte remota. `?mode=meta` retorna só o cabeçalho |
@@ -355,14 +370,14 @@ Nenhum desses tokens é usado para criar commits a cada download.
 | Campo | Exemplo | Regra |
 | --- | --- | --- |
 | `platform` | `"android"` | Ausente = Android (formato antigo) |
-| `latestVersionName` | `"1.1.17"` | Somente números |
-| `latestVersionCode` | `117` | |
-| `apkUrl` | `.../releases/download/xtoybox-latest/XTOYBOX-v1.1.17.apk` | https e terminado em `.apk` |
+| `latestVersionName` | `"2.1.0"` | Somente números |
+| `latestVersionCode` | `20001` | |
+| `apkUrl` | `.../releases/download/xtoybox-latest/XTOYBOX-v2.1.0.apk` | https e terminado em `.apk` |
 | `releaseTitle`, `releaseNotes[]` | | Exibidos em `/downloads` |
-| `publishedAt` | `"2026-11-19"` | |
+| `publishedAt` | `"2026-12-03"` | |
 | `releaseChannel`, `testRelease` | `"public"`, `false` | |
 
-`public/latest-ios.json` (iOS) usa `platform: "ios"`, `latestVersionName`, `latestVersionCode`, `ipaUrl` (https em `github.com`), `releaseTitle`, `releaseNotes[]` e `publishedAt`. O fluxo Android nunca lê esse arquivo.
+`public/latest-ios.json` (iOS) usa `platform: "ios"`, `latestVersionName`, `latestVersionCode` (opcional), `ipaUrl` (https em `github.com`), `releaseTitle`, `releaseNotes[]` e `publishedAt`. O fluxo Android nunca lê esse arquivo.
 
 O link curto `/downloads/XTOYBOX-v<versão>.apk` redireciona para o asset de mesmo nome na Release `xtoybox-latest`, para qualquer versão que ainda esteja lá.
 
@@ -395,7 +410,7 @@ O servidor do Vite não executa as funções de `api/`. Sem elas, o site usa os 
 
 ```bash
 npx vite build --config vite.config.vercel.ts   # build de produção em dist/
-node scripts/generate-route-html.mjs            # HTML com metadados por rota (depois do build)
+node scripts/generate-route-html.mjs            # HTML por rota com metadados e conteúdo (depois do build)
 npm run lint                                    # ESLint
 npm run format                                  # Prettier
 ```
@@ -437,7 +452,7 @@ O deploy é feito pela Vercel a cada push na `main`, conforme o `vercel.json`:
 │   └── robots.txt, sitemap.xml, site.webmanifest, ads.txt
 ├── scripts/
 │   ├── build-xtoytouch.mjs         # monta public/xtoytouch/
-│   ├── generate-route-html.mjs     # HTML com título, descrição e canonical por rota
+│   ├── generate-route-html.mjs     # HTML por rota: metadados, conteúdo sem JS, JSON-LD e sitemap
 │   ├── xtoytouch-source/           # userscript compactado, em partes
 │   ├── ignore-vercel-build.js
 │   └── build-static.mjs
@@ -461,9 +476,9 @@ O deploy é feito pela Vercel a cada push na `main`, conforme o `vercel.json`:
 - O APK mantém o pacote `com.xstreaming` e o mesmo certificado das versões 1.1.14 a 1.1.16, para que a atualização instale por cima. Esse certificado é a chave de depuração pública do modelo do React Native, então a assinatura não comprova a origem do arquivo. Baixe apenas pelo site ou pela Release oficial e confira o SHA-256:
 
 ```bash
-sha256sum XTOYBOX-v1.1.17.apk                               # Linux
-shasum -a 256 XTOYBOX-v1.1.17.apk                           # macOS
-Get-FileHash .\XTOYBOX-v1.1.17.apk -Algorithm SHA256        # Windows (PowerShell)
+sha256sum XTOYBOX-v2.1.0.apk                                # Linux
+shasum -a 256 XTOYBOX-v2.1.0.apk                            # macOS
+Get-FileHash .\XTOYBOX-v2.1.0.apk -Algorithm SHA256         # Windows (PowerShell)
 ```
 
 Para navegar no site ou baixar o APK, não é preciso criar conta nem informar a conta Microsoft. Detalhes sobre os dados tratados pelo app e pelo site estão na [Política de Privacidade](https://xtoybox.cloud/privacidade).
@@ -476,6 +491,8 @@ Datas de `publishedAt` em `public/latest.json` e `public/latest-ios.json`. As no
 
 | Versão | Data | Destaques |
 | --- | --- | --- |
+| 2.1.0 | 03/12/2026 | Gravação de clipes (vídeo, áudio do jogo e microfone), melhorias na proporção da imagem, controles virtuais e toque do Fortnite com menos atraso, mouse e teclado, microfone e compatibilidade com versões mais antigas do Android |
+| 2.0.0 | 27/11/2026 | Temas e ícones do app, visual renovado, controle virtual no estilo Xbox ou PlayStation, tempo de nuvem com o modo gratuito com anúncios, aviso do motivo do fim da sessão |
 | 1.1.17 | 19/11/2026 | Fortnite na versão mobile, painel do streaming em abas, "Meus jogos" na tela inicial, tempo de nuvem restante, login mais estável, mouse durante o streaming |
 | 1.1.16 | 06/09/2026 | Nova interface, teclado e mouse (em testes), fila no início da sessão, biblioteca e pesquisa mais rápidas |
 | 1.1.15 | 08/08/2026 | Melhorias no streaming e nos controles virtuais |
@@ -488,6 +505,7 @@ Datas de `publishedAt` em `public/latest.json` e `public/latest-ios.json`. As no
 
 | Versão | Data | Destaques |
 | --- | --- | --- |
+| 1.2.4 | 03/12/2026 | Gravação de clipes, AMD FSR, streaming e toque do Fortnite com menos atraso, botões do painel do streaming reposicionáveis, personalização do perfil |
 | 1.1.3 | 20/11/2026 | Fortnite na versão mobile, login para contas sem Game Pass, biblioteca mais rápida, microfone sob demanda, visual renovado |
 | 1.0.0 | 18/11/2026 | Primeira versão pública (beta) |
 

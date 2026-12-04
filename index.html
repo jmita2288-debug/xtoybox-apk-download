@@ -3,13 +3,16 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>XTOYBOX — Remote Play para Xbox no Android</title>
+    <title>XTOYBOX — Site oficial e download para Android e iOS</title>
     <meta
       name="description"
-      content="XTOYBOX é um projeto independente para Remote Play do seu Xbox e acesso a experiências compatíveis com Xbox Cloud Gaming em dispositivos Android."
+      content="Cliente independente para Xbox Cloud Gaming e Remote Play do seu console. Baixe o APK para Android e TV Box ou o IPA para iPhone (iOS)."
     />
     <meta name="theme-color" content="#09090a" />
     <script>
+      // O HTML de cada rota traz o conteúdo em texto puro dentro de #root (scripts/generate-route-html.mjs)
+      // para quem não executa JavaScript. Com JavaScript ativo, esse bloco fica oculto e o React o substitui.
+      document.documentElement.classList.add("xt-js");
       try {
         var xtTheme = localStorage.getItem("xtoybox-home-theme") || localStorage.getItem("xtoybox-theme");
         document.documentElement.dataset.theme = xtTheme === "light" ? "light" : "dark";
@@ -18,6 +21,11 @@
         document.documentElement.dataset.theme = "dark";
       }
     </script>
+    <style>
+      .xt-js .xt-static {
+        display: none;
+      }
+    </style>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" />
@@ -29,18 +37,19 @@
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="XTOYBOX" />
-    <meta property="og:title" content="XTOYBOX — Remote Play para Xbox no Android" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:title" content="XTOYBOX — Site oficial e download para Android e iOS" />
     <meta
       property="og:description"
-      content="Remote Play do seu Xbox e acesso a experiências compatíveis com Xbox Cloud Gaming em dispositivos Android."
+      content="Cliente independente para Xbox Cloud Gaming e Remote Play do seu console. Baixe o APK para Android e TV Box ou o IPA para iPhone (iOS)."
     />
     <meta property="og:url" content="https://xtoybox.cloud/" />
     <meta property="og:image" content="https://xtoybox.cloud/apple-touch-icon.png" />
     <meta name="twitter:card" content="summary" />
-    <meta name="twitter:title" content="XTOYBOX — Remote Play para Xbox no Android" />
+    <meta name="twitter:title" content="XTOYBOX — Site oficial e download para Android e iOS" />
     <meta
       name="twitter:description"
-      content="Projeto independente para Remote Play e experiências compatíveis com Xbox Cloud Gaming no Android."
+      content="Cliente independente para Xbox Cloud Gaming e Remote Play do seu console. Baixe o APK para Android e TV Box ou o IPA para iPhone (iOS)."
     />
 
     <script

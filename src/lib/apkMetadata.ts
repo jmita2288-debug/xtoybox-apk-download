@@ -1,3 +1,6 @@
+import { IPA_ASSET_RE } from "./iosRelease";
+import { readReleaseSnapshot } from "./releaseSnapshot";
+
 export type LatestMetadata = {
   appName?: string;
   latestVersionName: string;
@@ -24,7 +27,10 @@ export type ApkMetadata = {
   releaseNotes: string[];
   publishedAt: string | null;
   lastUpdated: string | null;
+  /** Só Android (APK), como sempre foi. */
   downloadsTotal: number | null;
+  /** Soma dos downloads dos IPAs da Release; null quando a Release não pôde ser lida. */
+  iosDownloadsTotal?: number | null;
   apkSizeBytes: number | null;
   apkSizeFormatted: string | null;
   source: "server-api" | "latest-json" | "latest-json-github" | "latest-json-stats" | "fallback";
@@ -75,7 +81,9 @@ function assetVersion(name: string) {
   return name.match(APK_ASSET_RE)?.[1] ?? null;
 }
 
-export const fallbackLatestMetadata: LatestMetadata = {
+// Último recurso quando não há dados embutidos no HTML (ex.: `vite dev`). Em produção, a versão inicial vem
+// de public/latest.json no momento do deploy (ver releaseSnapshot.ts).
+const hardcodedLatestMetadata: LatestMetadata = {
   appName: "XTOYBOX",
   latestVersionName: "1.1.16",
   latestVersionCode: 116,
@@ -92,6 +100,22 @@ export const fallbackLatestMetadata: LatestMetadata = {
   ],
   publishedAt: "2026-09-07",
 };
+
+function snapshotLatestMetadata(): LatestMetadata | null {
+  const android = readReleaseSnapshot()?.android;
+  if (!android) return null;
+  return {
+    appName: "XTOYBOX",
+    latestVersionName: android.version,
+    latestVersionCode: android.versionCode ?? hardcodedLatestMetadata.latestVersionCode,
+    apkUrl: android.apkUrl,
+    pageUrl: "https://xtoybox.cloud/",
+    releaseNotes: android.releaseNotes,
+    publishedAt: android.publishedAt ?? undefined,
+  };
+}
+
+export const fallbackLatestMetadata: LatestMetadata = snapshotLatestMetadata() ?? hardcodedLatestMetadata;
 
 export function formatBytes(bytes: number | null) {
   if (!bytes || bytes <= 0) return null;
@@ -208,8 +232,13 @@ async function fetchGitHubReleaseData(latest: LatestMetadata) {
     ?? apkAssets.find((asset) => assetVersion(asset.name) === version)
     ?? null;
 
+  const iosDownloadsTotal = (release.assets ?? [])
+    .filter((asset) => IPA_ASSET_RE.test(asset.name))
+    .reduce((total, asset) => total + Math.max(0, Number(asset.download_count ?? 0)), 0);
+
   return {
     downloadsTotal: calculatePersistedTotal(apkAssets),
+    iosDownloadsTotal,
     apkSizeBytes: matchingAsset?.size ?? null,
     publishedAt: release.published_at,
   };
@@ -243,7 +272,7 @@ export async function fetchApkMetadata(): Promise<ApkMetadata> {
     publishedAt: latest.publishedAt ?? github?.publishedAt,
   };
 
-  return buildMetadata(
+  const metadata = buildMetadata(
     latestWithGitHubAsset,
     github?.downloadsTotal ?? statsDownloads ?? null,
     github?.apkSizeBytes ?? null,
@@ -255,4 +284,5 @@ export async function fetchApkMetadata(): Promise<ApkMetadata> {
           ? "latest-json"
           : "fallback",
   );
+  return { ...metadata, iosDownloadsTotal: github?.iosDownloadsTotal ?? null };
 }

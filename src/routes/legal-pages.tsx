@@ -30,13 +30,13 @@ import {
   UserRound,
   Users,
 } from "lucide-react";
+import { fallbackLatestMetadata } from "@/lib/apkMetadata";
 import { usePageMetadata } from "@/lib/page-metadata";
 import { DownloadButton } from "@/components/xt/DownloadButton";
 import { PageHead, SUPPORT_EMAIL, SiteShell, type XtPage } from "@/components/xt/SiteChrome";
 
 const RELEASE_PAGE = "https://github.com/jmita2288-debug/xtoybox-apk-download/releases/tag/xtoybox-latest";
-const FALLBACK_SHA256 = "1e75f0dcab47773c3a146717ebdade7e49b6859a769aabb9bdafed15c04edf5e";
-const LEGAL_UPDATED = "30 de agosto de 2026";
+const LEGAL_UPDATED = "4 de dezembro de 2026";
 
 type SecurityMetadata = {
   versionName?: string;
@@ -78,12 +78,14 @@ function LegalShell({
   title,
   intro,
   Icon,
+  updated = LEGAL_UPDATED,
   children,
 }: {
   page: XtPage;
   title: string;
   intro: string;
   Icon: IconType;
+  updated?: string;
   children: ReactNode;
 }) {
   const [tocItems, setTocItems] = useState<Array<{ id: string; title: string }>>([]);
@@ -149,7 +151,7 @@ function LegalShell({
           meta={
             <span>
               <RefreshCw className="xt-i" aria-hidden="true" />
-              Atualizado em {LEGAL_UPDATED}
+              Atualizado em {updated}
             </span>
           }
         />
@@ -174,7 +176,7 @@ function LegalShell({
 export function PrivacyPage() {
   usePageMetadata(
     "Política de Privacidade — XTOYBOX",
-    "Como o aplicativo e o site XTOYBOX tratam autenticação Microsoft/Xbox, dados da conta, armazenamento local, permissões e suporte.",
+    "Como os apps XTOYBOX para Android e iOS e o site tratam login Microsoft, tokens, dados da conta Xbox, curtidas, permissões e anúncios.",
     "/privacidade",
   );
 
@@ -183,137 +185,76 @@ export function PrivacyPage() {
       page="privacidade"
       Icon={Lock}
       title="Política de Privacidade"
-      intro="O que o aplicativo realmente acessa, o que fica no seu aparelho e como o site trata as informações que você envia."
+      intro="O que os apps acessam, o que fica no seu aparelho e o que o site recebe."
     >
-      <LegalCard highlight Icon={ShieldCheck} title="Conta e senha: o ponto mais importante">
-          <p>
-            O código atual do XTOYBOX não implementa um sistema próprio para receber ou armazenar a senha da sua conta Microsoft.
-            A autenticação é realizada por fluxos de autorização da Microsoft e do Xbox. Depois que a autorização é concluída,
-            o aplicativo recebe e utiliza tokens de autenticação e de sessão para acessar os recursos permitidos pela sua conta.
-          </p>
-          <p>
-            Esses tokens são diferentes da sua senha, mas continuam sendo informações sensíveis. Eles podem permanecer armazenados
-            localmente no aparelho para manter a sessão ativa e permitir renovação de acesso sem exigir um novo login a cada uso.
-          </p>
-      </LegalCard>
-
-      <LegalCard Icon={Users} title="1. A quem esta política se aplica">
+      <LegalCard highlight Icon={ShieldCheck} title="Em resumo">
         <p>
-          Esta política cobre o aplicativo XTOYBOX para Android e o site oficial xtoybox.cloud. O aplicativo é um cliente
-          independente para Remote Play do seu próprio console Xbox e para experiências compatíveis disponibilizadas pelos serviços
-          oficiais do Xbox. O XTOYBOX não opera um serviço próprio de cloud gaming nem substitui os serviços da Microsoft.
+          Sua senha da Microsoft é digitada só nas páginas da Microsoft: o XTOYBOX não a recebe nem a guarda. Os tokens de
+          acesso emitidos após o login ficam no armazenamento seguro do aparelho. Os apps não têm SDKs de análise,
+          rastreamento ou anúncios, e o projeto não vende dados.
         </p>
       </LegalCard>
 
-      <LegalCard Icon={KeyRound} title="2. Como funciona a autenticação">
+      <LegalCard Icon={Users} title="1. Abrangência">
         <p>
-          O aplicativo possui fluxos de autenticação que se comunicam com os sistemas de login e autorização da Microsoft/Xbox.
-          No fluxo por código de dispositivo, o XTOYBOX solicita um código à Microsoft e aguarda a autorização feita pelo usuário.
-          Em um fluxo compatível anterior, a página de autorização da Microsoft pode ser exibida dentro do aplicativo e o XTOYBOX
-          recebe o redirecionamento de conclusão para trocar o código autorizado por tokens de sessão.
-        </p>
-        <p>
-          Na implementação revisada, não existe código destinado a copiar campos de senha, salvar a senha digitada ou enviá-la para
-          um servidor pertencente ao projeto XTOYBOX. O que o aplicativo processa após a autorização são códigos e tokens emitidos
-          pelos serviços Microsoft/Xbox, como tokens de acesso, renovação, Xbox/XSTS e streaming.
+          Esta política vale para o app XTOYBOX para Android (celular e TV Box), para o app XTOYBOX para iOS (iPhone) e para
+          o site xtoybox.cloud.
         </p>
       </LegalCard>
 
-      <LegalCard Icon={UserRound} title="3. Informações da conta Xbox acessadas">
+      <LegalCard Icon={KeyRound} title="2. Login e tokens">
         <p>
-          Dependendo da tela ou função utilizada, o aplicativo consulta dados fornecidos pelas APIs Xbox necessários para apresentar
-          e operar os recursos do app. Isso pode incluir Gamertag, nome de exibição, imagem de perfil, Gamerscore e identificadores
-          da conta Xbox usados pelas próprias APIs.
-        </p>
-        <p>
-          Recursos específicos também podem consultar a lista e o estado dos seus consoles para Remote Play, amigos e presença,
-          histórico e detalhes de conquistas, títulos/jogos, catálogo compatível, favoritos e informações necessárias para iniciar
-          ou manter uma sessão de streaming. Nem todos esses dados são consultados o tempo inteiro; o acesso depende do recurso que
-          você utiliza.
+          O login acontece nos fluxos de autorização da Microsoft. Depois dele, o app recebe tokens de acesso (Microsoft,
+          Xbox Live e streaming) e os usa para falar com os serviços do Xbox. Os tokens não são a sua senha, mas dão acesso à
+          conta. Por isso ficam no armazenamento seguro do sistema: Android Keystore (criptografia AES-GCM) no Android e
+          Keychain no iPhone. O app os remove quando você sai da conta.
         </p>
       </LegalCard>
 
-      <LegalCard Icon={Database} title="4. O que fica armazenado localmente no aplicativo">
+      <LegalCard Icon={UserRound} title="3. Dados da conta Xbox">
         <p>
-          Para manter o funcionamento entre uma abertura e outra, o XTOYBOX usa armazenamento local no aparelho. O código atual
-          salva tokens de autenticação e sessão, incluindo tokens usados para renovação, acesso Xbox, Remote Play e streaming.
-          Também podem ser mantidas preferências do aplicativo, configurações de vídeo, áudio, controles e idioma.
-        </p>
-        <p>
-          O app também mantém caches locais para reduzir chamadas repetidas: informações de consoles podem permanecer em cache por
-          até 30 dias e dados do catálogo/xCloud por até 15 dias. Favoritos e outras preferências locais podem ser preservados quando
-          o cache é renovado. Esses dados ficam no armazenamento do aplicativo no dispositivo; eles não são a senha da sua conta.
-        </p>
-        <p>
-          A implementação revisada utiliza armazenamento local MMKV e não configura, nessa camada do código, uma chave adicional de
-          criptografia própria do XTOYBOX. Por isso, esta política não promete uma proteção criptográfica adicional que o código não
-          demonstra. Proteger o aparelho com bloqueio de tela e manter o sistema atualizado continua sendo importante.
+          Conforme a tela usada, o app consulta nos serviços da Microsoft: Gamertag, nome de exibição, foto, Gamerscore e o
+          identificador da conta (XUID); biblioteca, catálogo e conquistas; o saldo de tempo do Xbox Cloud Gaming; e, no
+          Android, os consoles da conta para o Remote Play. Essas consultas vão do aparelho direto para a Microsoft, sem
+          passar por servidores do XTOYBOX. A única exceção são as curtidas (item 5).
         </p>
       </LegalCard>
 
-      <LegalCard Icon={Smartphone} title="5. Permissões do Android">
+      <LegalCard Icon={Database} title="4. O que fica no aparelho">
         <p>
-          O manifesto do aplicativo declara permissões relacionadas a internet e estado da rede/Wi-Fi, necessárias para autenticação
-          e streaming; áudio e microfone, quando recursos de voz são utilizados; Bluetooth e conexão com controles; vibração;
-          sensores; manutenção da atividade durante a sessão e ajustes de áudio. O suporte a microfone é opcional no aplicativo e
-          não significa gravação permanente de áudio.
-        </p>
-        <p>
-          O manifesto também contém permissões de compatibilidade herdadas, incluindo armazenamento externo e estado do telefone em
-          determinadas versões do Android. A presença de uma permissão no manifesto não significa que o XTOYBOX esteja coletando
-          continuamente todos os dados associados a ela. O projeto pode revisar e remover permissões antigas quando deixarem de ser
-          necessárias para compatibilidade.
+          Preferências (vídeo, áudio, controles, tema e idioma), caches de jogos e consoles que deixam o app mais rápido, as
+          imagens escolhidas para personalizar o perfil e os clipes que você gravar ficam no aparelho e não são enviados ao
+          projeto. Limpar os dados do app ou desinstalá-lo remove as preferências e os caches.
         </p>
       </LegalCard>
 
-      <LegalCard Icon={Globe} title="6. Comunicação com serviços externos no aplicativo">
+      <LegalCard Icon={Globe} title="5. O que o app envia ao site XTOYBOX">
         <p>
-          Os fluxos revisados se comunicam diretamente com domínios e APIs da Microsoft/Xbox para autenticação, autorização Xbox,
-          perfil, consoles, presença, conquistas e sessões de streaming. A disponibilidade, retenção e tratamento de dados dentro
-          desses serviços também estão sujeitos às regras e políticas da Microsoft.
+          <strong>Verificação de atualização.</strong> O app lê o arquivo público com a versão mais recente (latest.json no
+          Android, latest-ios.json no iPhone). Nenhum dado da conta é enviado.
         </p>
         <p>
-          O aplicativo também inicializa um SDK da Umeng presente na base Android do projeto. Como esse componente é de terceiros,
-          ele pode processar informações técnicas relacionadas ao aplicativo ou ao dispositivo conforme o funcionamento do próprio
-          SDK e sua configuração. Não foi identificado no código revisado um envio da senha Microsoft para esse SDK.
-        </p>
-        <p>
-          Algumas configurações avançadas permitem definir parâmetros próprios de rede/servidor. Quando você fornece manualmente
-          endereço, usuário ou credencial para um servidor configurável, esses valores são tratados como configuração local do app e
-          usados somente quando a função correspondente é ativada.
+          <strong>Curtidas.</strong> Ao abrir os detalhes de um jogo, o app consulta as curtidas dele; ao curtir, registra a
+          sua. Para isso envia ao site o identificador do jogo e o XUID da conta. O site não guarda o XUID: guarda só um
+          código derivado dele (HMAC com chave secreta), usado para contar uma curtida por conta, em um arquivo do
+          repositório público do site no GitHub. Desfazer a curtida apaga esse código.
         </p>
       </LegalCard>
 
-      <LegalCard Icon={Download} title="7. Site oficial e download">
+      <LegalCard Icon={Smartphone} title="6. Permissões">
         <p>
-          Você não precisa criar uma conta no site nem informar sua conta Microsoft para navegar ou baixar o APK. O botão oficial de
-          download leva ao arquivo publicado pelo projeto. O site pode processar dados técnicos básicos necessários para entregar as
-          páginas, proteger as requisições e manter o funcionamento do serviço, sem transformar esses dados em um perfil de conta do
-          XTOYBOX.
-        </p>
-        <a className="legal-text-link" href="/seguranca-download">
-          <FileCheck2 className="xt-i" /> Conferir o APK oficial e o SHA-256
-        </a>
-      </LegalCard>
-
-      <LegalCard Icon={Mail} title="8. Relatórios de problemas e contato">
-        <p>
-          Se você decidir enviar um relatório de problema por e-mail ou Discord, podem ser enviados nome ou apelido, versão do aplicativo, modelo e tipo do
-          aparelho, descrição do problema e, opcionalmente, uma imagem ou vídeo anexado. Essas informações são usadas para entender
-          e corrigir o problema relatado.
-        </p>
-        <p>
-          Nunca envie senha, código de verificação, token de autenticação ou outra credencial de conta em relatórios de bug, e-mail,
-          Discord ou mensagem de suporte. O suporte do XTOYBOX não precisa da sua senha para investigar problemas no aplicativo.
+          O microfone é usado só no chat de voz da partida, quando você o liga no painel do streaming; no iPhone, a entrada
+          de áudio só é aberta nesse momento. Bluetooth (e USB, no Android) serve para controles físicos, e a rede para login
+          e streaming. O Android também usa vibração e sensores em recursos de controle. Uma permissão declarada não
+          significa coleta contínua de dados.
         </p>
       </LegalCard>
 
-      <LegalCard Icon={Megaphone} title="9. Publicidade no site">
+      <LegalCard Icon={Megaphone} title="7. Anúncios no site">
         <p>
-          A publicidade do site é separada do aplicativo. O site oficial atualmente carrega o Google AdSense; o APK XTOYBOX não usa
-          o código do AdSense instalado na página. Quando anúncios são exibidos no site, o Google e fornecedores autorizados podem
-          processar cookies, armazenamento local, identificadores e dados técnicos conforme suas regras e as escolhas de consentimento
-          aplicáveis ao visitante.
+          Os anúncios existem só no site. O xtoybox.cloud carrega o Google AdSense e pode exibir um anúncio opcional antes do
+          download Android (Google Ad Manager). O Google pode usar cookies e identificadores conforme as próprias regras e as
+          suas escolhas de consentimento.
         </p>
         <div className="legal-inline-links">
           <a href="https://policies.google.com/technologies/partner-sites?hl=pt-BR" target="_blank" rel="noreferrer">
@@ -325,31 +266,45 @@ export function PrivacyPage() {
         </div>
       </LegalCard>
 
-      <LegalCard Icon={SlidersHorizontal} title="10. Compartilhamento, retenção e controle">
+      <LegalCard Icon={Download} title="8. Site e downloads">
         <p>
-          O projeto não vende informações pessoais enviadas ao suporte. Dados locais do aplicativo permanecem no dispositivo até
-          serem substituídos, limpos pelo próprio fluxo do app, removidos ao limpar os dados do aplicativo ou eliminados com a
-          desinstalação conforme o comportamento do Android. Dados processados diretamente pela Microsoft/Xbox ou por outros serviços
-          externos seguem também as políticas desses respectivos serviços.
+          Navegar e baixar não exige conta. A hospedagem (Vercel) processa dados técnicos das requisições, como endereço IP e
+          navegador, para entregar as páginas e proteger o serviço, e o site mede o desempenho das páginas com o Vercel Speed
+          Insights. Os downloads são contados pelo GitHub em cada arquivo publicado; o site não registra quem baixou. A
+          escolha de tema claro ou escuro fica salva no seu navegador.
         </p>
+        <a className="legal-text-link" href="/seguranca-download">
+          <FileCheck2 className="xt-i" /> Conferir o APK oficial e o SHA-256
+        </a>
+      </LegalCard>
+
+      <LegalCard Icon={Mail} title="9. Suporte">
         <p>
-          Se você suspeitar de acesso indevido à conta Microsoft, altere as credenciais e revise as sessões e opções de segurança
-          diretamente na sua conta Microsoft. Para dúvidas sobre informações enviadas ao suporte XTOYBOX, use o contato oficial abaixo.
+          Se você relatar um problema por e-mail ou Discord, o que for enviado (apelido, modelo do aparelho, versão do app,
+          descrição, imagens ou vídeos) é usado só para investigar o problema. Nunca envie senha, código de verificação ou
+          token: o suporte não precisa deles.
+        </p>
+      </LegalCard>
+
+      <LegalCard Icon={SlidersHorizontal} title="10. Retenção e contato">
+        <p>
+          Dados no aparelho ficam até você sair da conta, limpar os dados ou desinstalar o app; curtidas ficam até você
+          desfazê-las; mensagens de suporte podem ser apagadas a pedido. O que a Microsoft, o Google, o GitHub, a Vercel e o
+          Discord tratam segue as políticas desses serviços. Se suspeitar de acesso indevido à conta Microsoft, revise as
+          sessões e a segurança na própria conta Microsoft.
         </p>
         <a className="legal-contact" href={`mailto:${SUPPORT_EMAIL}`}>
           <Mail className="xt-i" /> {SUPPORT_EMAIL}
         </a>
-        <small>Última atualização: 30 de agosto de 2026.</small>
       </LegalCard>
     </LegalShell>
   );
 }
 
-
 export function TermsPage() {
   usePageMetadata(
     "Termos de Uso — XTOYBOX",
-    "Condições de uso do aplicativo e do site XTOYBOX, incluindo conta Xbox, Remote Play, Cloud Gaming, permissões, APK e atualizações.",
+    "Condições de uso dos apps XTOYBOX para Android e iOS e do site: conta Microsoft, Remote Play, Xbox Cloud Gaming, instalação e atualizações.",
     "/termos",
   );
 
@@ -358,151 +313,91 @@ export function TermsPage() {
       page="termos"
       Icon={FileText}
       title="Termos de Uso"
-      intro="Regras simples para usar o aplicativo e o site XTOYBOX com segurança e sem promessas que dependem de serviços externos."
+      intro="Regras para usar os apps e o site XTOYBOX."
     >
       <LegalCard highlight Icon={ShieldCheck} title="Em resumo">
-          <p>
-            O XTOYBOX é um cliente independente para Android. Use o aplicativo com sua própria conta e seus próprios dispositivos,
-            baixe o APK pela fonte oficial e lembre que Remote Play, autenticação e Xbox Cloud Gaming dependem dos serviços da Microsoft.
-          </p>
-      </LegalCard>
-
-      <LegalCard Icon={Info} title="1. Sobre o XTOYBOX">
         <p>
-          O XTOYBOX é um projeto independente para Android, desenvolvido a partir de uma base open source e modificado para oferecer
-          uma interface própria de Remote Play e acesso a experiências compatíveis com Xbox Cloud Gaming. O projeto não é afiliado,
-          patrocinado ou endossado pela Microsoft ou Xbox, e não opera servidores próprios de jogos na nuvem.
+          O XTOYBOX é gratuito e independente. Use com a sua própria conta, baixe só pelas fontes oficiais e lembre que o
+          funcionamento depende dos serviços da Microsoft.
         </p>
       </LegalCard>
 
-      <LegalCard Icon={KeyRound} title="2. Conta Microsoft/Xbox e autenticação">
+      <LegalCard Icon={Info} title="1. O que é o XTOYBOX">
         <p>
-          Para utilizar funções ligadas ao Xbox, você precisa usar uma conta Microsoft/Xbox válida e autorizá-la pelos fluxos
-          compatíveis oferecidos pelo aplicativo. O XTOYBOX utiliza códigos e tokens emitidos pelos serviços Microsoft/Xbox para
-          manter a sessão e realizar chamadas necessárias aos recursos do app.
-        </p>
-        <p>
-          O projeto não solicita que você envie sua senha por e-mail, Discord, formulário de suporte ou qualquer canal do XTOYBOX.
-          Nunca compartilhe senha, código de verificação ou token de sessão com pessoas que afirmem prestar suporte em nome do projeto.
+          Um cliente para jogar pelo Xbox Cloud Gaming e pelo Remote Play do seu próprio console. No Android (celular e TV
+          Box) estão disponíveis os dois modos; no iPhone, o Xbox Cloud Gaming. O XTOYBOX não opera servidores de jogos: a
+          transmissão acontece entre o app e o seu console ou os servidores da Microsoft.
         </p>
       </LegalCard>
 
-      <LegalCard Icon={Gamepad2} title="3. Remote Play e Xbox Cloud Gaming">
+      <LegalCard Icon={Gamepad2} title="2. Conta e serviços de terceiros">
         <p>
-          O Remote Play depende de um console Xbox compatível associado à sua conta, da disponibilidade dos serviços Xbox e das
-          condições da sua rede. Recursos de Xbox Cloud Gaming dependem do catálogo, região, conta, assinatura e regras definidas
-          pela Microsoft. Nem todo jogo, conta, plano ou região terá necessariamente os mesmos recursos disponíveis.
-        </p>
-        <p>
-          O XTOYBOX funciona como cliente para esses serviços. O projeto não controla filas, catálogo, disponibilidade, manutenção,
-          bloqueios, limites de sessão ou mudanças aplicadas pela Microsoft aos serviços oficiais.
+          É preciso uma conta Microsoft válida. Catálogo, filas, regiões, limites de sessão, tempo de nuvem e disponibilidade
+          dos jogos são definidos pela Microsoft e variam por conta, plano e região; o Remote Play exige um console Xbox
+          compatível na mesma conta. Os termos da Microsoft continuam valendo, assim como os do GitHub e do Discord, usados
+          para distribuição e suporte.
         </p>
       </LegalCard>
 
-      <LegalCard Icon={Database} title="4. Dados locais, sessão e configurações">
+      <LegalCard Icon={Package} title="3. Download e instalação">
         <p>
-          Para funcionar corretamente, o aplicativo pode manter localmente tokens de autenticação e streaming, informações em cache
-          sobre consoles e jogos e as preferências escolhidas por você, como vídeo, áudio, controles, idioma e opções de rede.
-          Esses dados ajudam a manter a sessão e reduzir carregamentos repetidos.
-        </p>
-        <p>
-          Tokens de sessão são informações sensíveis. Você é responsável por manter seu aparelho protegido e evitar compartilhar
-          arquivos, backups, logs ou dados do aplicativo com terceiros desconhecidos.
-        </p>
-      </LegalCard>
-
-      <LegalCard Icon={Smartphone} title="5. Permissões e recursos do aparelho">
-        <p>
-          O Android pode apresentar permissões relacionadas a internet/rede, áudio e microfone, Bluetooth, controles, vibração,
-          sensores, armazenamento e outros recursos necessários ou mantidos por compatibilidade. Alguns recursos são opcionais e
-          só fazem sentido quando ativados pelo usuário, como o uso de microfone durante uma sessão compatível.
-        </p>
-        <p>
-          Não conceda permissões a um APK obtido de origem desconhecida. Compare a versão e, se desejar uma conferência adicional,
-          o SHA-256 publicado na página oficial de segurança.
-        </p>
-      </LegalCard>
-
-      <LegalCard Icon={Package} title="6. Instalação do APK e origem oficial">
-        <p>
-          O XTOYBOX é distribuído como APK externo para Android. A instalação pode exigir que o sistema permita aplicativos obtidos
-          fora da loja. Baixe somente pelo site oficial do projeto ou pela Release oficial correspondente e não instale arquivos
-          enviados por terceiros como se fossem versões oficiais do XTOYBOX.
+          Baixe apenas pelo site oficial ou pela Release oficial no GitHub. No Android, o app é um arquivo APK instalado fora
+          da Play Store; no iPhone, um arquivo IPA instalado fora da App Store. O site oferece só as versões atuais. Não
+          instale arquivos enviados por terceiros como se fossem oficiais.
         </p>
         <a className="legal-text-link" href="/seguranca-download">
-          <FileCheck2 className="xt-i" /> Ver como confirmar o arquivo oficial
+          <FileCheck2 className="xt-i" /> Ver como confirmar o APK oficial
         </a>
       </LegalCard>
 
-      <LegalCard Icon={CircleCheck} title="7. Uso adequado">
+      <LegalCard Icon={CircleCheck} title="4. Uso adequado">
         <p>
-          O aplicativo deve ser usado com contas, consoles, jogos e serviços aos quais você tenha acesso legítimo. Não use o XTOYBOX
-          para tentar obter acesso não autorizado a contas, consoles ou serviços, contornar mecanismos de segurança ou praticar
-          atividades que violem regras dos serviços utilizados ou a legislação aplicável.
+          Use o XTOYBOX apenas com contas, consoles e jogos aos quais você tem acesso legítimo. Não o use para acessar contas
+          ou serviços sem autorização, contornar mecanismos de segurança ou violar as regras dos serviços ou a lei.
         </p>
       </LegalCard>
 
-      <LegalCard Icon={RefreshCw} title="8. Atualizações e compatibilidade">
+      <LegalCard Icon={RefreshCw} title="5. Atualizações e garantia">
         <p>
-          O XTOYBOX pode receber correções, otimizações, alterações de interface, mudanças de compatibilidade e novos requisitos.
-          Uma atualização dos serviços Xbox, do Android ou de APIs externas pode exigir mudanças no aplicativo e, em alguns casos,
-          causar indisponibilidade temporária de determinadas funções.
-        </p>
-        <p>
-          Não existe garantia de funcionamento permanente em todos os aparelhos, redes, versões do Android, controles ou serviços
-          externos. Versões antigas do APK podem deixar de funcionar corretamente e não devem ser tratadas como permanentemente suportadas.
+          O app é oferecido como está, sem garantia de funcionamento em todos os aparelhos, redes, controles ou jogos.
+          Mudanças nos serviços da Microsoft ou nos sistemas Android e iOS podem desativar recursos temporariamente. Versões
+          antigas podem deixar de funcionar e não recebem suporte.
         </p>
       </LegalCard>
 
-      <LegalCard Icon={Link2} title="9. Serviços e conteúdos de terceiros">
-        <p>
-          Microsoft, Xbox, GitHub, Discord e outros serviços acessados por links ou funções próprias mantêm seus próprios
-          termos e políticas. O XTOYBOX não controla contas, assinaturas, conteúdos, disponibilidade ou decisões tomadas por essas
-          plataformas. Ao utilizar um serviço externo, as regras desse serviço também se aplicam.
-        </p>
-      </LegalCard>
-
-      <LegalCard Icon={Lock} title="10. Privacidade e segurança da conta">
-        <p>
-          O tratamento de tokens, dados da conta Xbox, dados locais, permissões e informações enviadas pelo site está detalhado na
-          Política de Privacidade. Antes de usar uma conta no aplicativo, recomendamos a leitura desse documento, especialmente da
-          seção sobre autenticação e armazenamento local.
-        </p>
+      <LegalCard Icon={Lock} title="6. Privacidade">
+        <p>O tratamento de login, tokens, dados da conta e curtidas está descrito na Política de Privacidade.</p>
         <a className="legal-text-link" href="/privacidade">
           <ShieldCheck className="xt-i" /> Ler a Política de Privacidade
         </a>
       </LegalCard>
 
-      <LegalCard Icon={Scale} title="11. Código, licenças e marcas">
+      <LegalCard Icon={Scale} title="7. Código aberto e marcas">
         <p>
-          A base open source utilizada pelo projeto mantém os créditos e licenças aplicáveis. O XTOYBOX inclui modificações,
-          interface e otimizações próprias, preservando avisos de licença correspondentes ao código de origem. Xbox, Microsoft e
-          marcas relacionadas pertencem aos seus respectivos proprietários e não indicam afiliação oficial com o XTOYBOX.
+          O app Android deriva do projeto open source XStreaming (licença MIT), cujos créditos e avisos de licença são
+          mantidos. O XTOYBOX é um projeto independente, sem vínculo, patrocínio ou aprovação da Microsoft ou do Xbox. Xbox,
+          Microsoft e as demais marcas citadas pertencem aos seus donos.
         </p>
       </LegalCard>
 
-      <LegalCard Icon={Mail} title="12. Contato">
-        <p>
-          Para dúvidas sobre estes termos, privacidade, segurança do APK ou problemas no aplicativo, utilize o canal oficial abaixo.
-          Não envie senhas, códigos de autenticação nem tokens de conta em mensagens de suporte.
-        </p>
+      <LegalCard Icon={Mail} title="8. Contato">
+        <p>Dúvidas sobre estes termos, a privacidade ou o app podem ser enviadas pelo canal oficial.</p>
         <a className="legal-contact" href={`mailto:${SUPPORT_EMAIL}`}>
           <Mail className="xt-i" /> {SUPPORT_EMAIL}
         </a>
-        <small>Última atualização: 30 de agosto de 2026.</small>
       </LegalCard>
     </LegalShell>
   );
 }
 
-
 export function DownloadSecurityPage() {
   const [metadata, setMetadata] = useState<SecurityMetadata | null>(null);
+  const [metadataStatus, setMetadataStatus] = useState<"loading" | "done">("loading");
   const [copied, setCopied] = useState(false);
 
   usePageMetadata(
     "Segurança do Download — XTOYBOX",
-    "Confira a origem oficial, versão e SHA-256 do APK XTOYBOX antes de instalar.",
+    "Confira a origem oficial, versão e SHA-256 do APK XTOYBOX para Android antes de instalar.",
     "/seguranca-download",
   );
 
@@ -513,18 +408,24 @@ export function DownloadSecurityPage() {
       .then((data) => {
         if (active && data) setMetadata(data as SecurityMetadata);
       })
-      .catch(() => undefined);
+      .catch(() => undefined)
+      .finally(() => {
+        if (active) setMetadataStatus("done");
+      });
 
     return () => {
       active = false;
     };
   }, []);
 
-  const version = metadata?.versionName || "1.1.15";
-  const sha256 = metadata?.apkSha256 || FALLBACK_SHA256;
+  // Sem resposta da API, a versão vem do manifesto publicado (fallbackLatestMetadata). Tamanho e SHA-256 não têm
+  // valor fixo no código: um hash de outra versão induziria a uma conferência errada.
+  const version = metadata?.versionName || fallbackLatestMetadata.latestVersionName;
+  const sha256 = metadata?.apkSha256 || null;
   const fileName = `XTOYBOX-v${version}.apk`;
 
   const copyHash = async () => {
+    if (!sha256) return;
     try {
       await navigator.clipboard.writeText(sha256);
       setCopied(true);
@@ -579,7 +480,7 @@ export function DownloadSecurityPage() {
                   <HardDrive className="xt-i" aria-hidden="true" />
                   Tamanho
                 </dt>
-                <dd>{metadata?.apkSizeFormatted || "107,2 MB"}</dd>
+                <dd>{metadata?.apkSizeFormatted || "Indisponível"}</dd>
               </div>
               <div>
                 <dt>
@@ -596,13 +497,14 @@ export function DownloadSecurityPage() {
                   <Fingerprint className="xt-i" aria-hidden="true" />
                   SHA-256
                 </small>
-                <code>{sha256}</code>
+                <code>{sha256 ?? (metadataStatus === "loading" ? "Carregando…" : "Indisponível no momento")}</code>
               </div>
               <button
                 type="button"
                 className="xt-btn xt-btn--secondary"
                 data-state={copied ? "done" : undefined}
                 onClick={copyHash}
+                disabled={!sha256}
               >
                 <span className="xt-btn__icon" aria-hidden="true">
                   <Copy className="xt-i-idle" />
