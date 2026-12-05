@@ -1,26 +1,17 @@
 {
   "appName": "XTOYBOX",
   "platform": "ios",
-  "latestVersionName": "1.2.4",
-  "ipaUrl": "https://github.com/jmita2288-debug/xtoybox-apk-download/releases/download/xtoybox-latest/XTOYBOX-v1.2.4.ipa",
-  "releaseTitle": "XTOYBOX 1.2.4 | Nova atualização com melhorias no streaming, clipes e persona",
+  "latestVersionName": "1.3.4",
+  "ipaUrl": "https://github.com/jmita2288-debug/xtoybox-apk-download/releases/download/xtoybox-latest/XTOYBOX-v1.3.4.ipa",
+  "releaseTitle": "XTOYBOX iOS 1.3.4: Streaming mais estável e menos lag!",
   "releaseNotes": [
-    "Novidades e melhorias da nova versão do XTOYBOX!",
-    "Melhorias no streaming",
-    "Otimizações na qualidade e fluidez do streaming, reduzindo o uso de GPU para evitar perda de pacotes e melhorar a estabilidade da conexão.",
-    "Melhorias na proporção da imagem e nos filtros de saturação.",
-    "AMD FSR adicionado para melhorar a nitidez da imagem durante o streaming.",
-    "Controles e touch",
-    "Melhorias no controle virtual e no touch nativo do Fortnite, com menor input lag e tempo de resposta mais rápido.",
-    "Agora você pode mover os botões do painel de streaming para personalizar sua posição e evitar que atrapalhem a navegação ou a jogatina.",
-    "Novas funções",
-    "Agora é possível gravar clipes durante as partidas utilizando a captura nativa do streaming, com áudio do jogo e microfone em alta qualidade.",
-    "Personalização de perfil com GIFs, ícones e banners. Sabemos que muitos usuários gostam de ter liberdade para personalizar seus próprios perfis.",
-    "Melhorias no microfone",
-    "Otimizações na qualidade do microfone durante as partidas.",
-    "Adicionamos uma nova opção de melhoria de áudio, que ainda está em desenvolvimento e receberá mais otimizações futuramente.",
-    "É isso, galera!",
-    "Testem a nova versão e, caso encontrem qualquer tipo de bug ou problema, reportem para a gente. Os relatos de vocês ajudam bastante a melhorar o XTOYBOX!"
+    "XTOYBOX iOS v1.3.4 já está disponível!",
+    "Nesta atualização, o foco foi melhorar a experiência de streaming, corrigindo problemas que causavam lag mesmo em conexões de boa qualidade.",
+    "Também realizamos correções para reduzir o delay e melhorar a resposta durante as sessões de jogo.",
+    "O que mudou:",
+    "* Melhorias na estabilidade do streaming.",
+    "Correções de problemas que causavam lag. Otimizações para reduzir o delay. Correções de bugs na experiência de streaming.",
+    "Essa atualização foi dedicada principalmente a corrigir problemas relacionados ao streaming e proporcionar uma jogatina mais estável."
   ],
-  "publishedAt": "2026-12-03"
+  "publishedAt": "2026-12-05"
 }
