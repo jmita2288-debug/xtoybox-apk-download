@@ -1,3 +1,4 @@
+import { t, getLocale, localPath, hasTranslation } from "@/lib/i18n";
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent, type PointerEvent, type TouchEvent } from "react";
 
 export type ShowcaseScreen = { src: string; label: string; note: string; alt: string };
@@ -137,7 +138,7 @@ export function AndroidShowcase({ screens }: { screens: readonly ShowcaseScreen[
           </div>
         </div>
       </div>
-      <div className="xt-tabs" role="tablist" aria-label="Telas do aplicativo" aria-orientation="vertical">
+      <div className="xt-tabs" role="tablist" aria-label={t("Telas do aplicativo")} aria-orientation="vertical">
         {screens.map((screen, index) => (
           <button
             type="button"

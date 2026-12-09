@@ -1,3 +1,5 @@
+import { LanguageSelect, LanguageSuggestion } from "./LanguageSelect";
+import { t, getLocale, localPath, hasTranslation } from "@/lib/i18n";
 import { useEffect, useRef, useState, type ComponentType, type ReactNode } from "react";
 import {
   ChevronRight,
@@ -30,39 +32,39 @@ type IconType = ComponentType<{ className?: string }>;
 type MenuItem = { href: string; label: string; page?: XtPage; external?: boolean; Icon: IconType };
 
 const NAV_LINKS = [
-  { href: "/#como-funciona", label: "Como funciona", spy: "como-funciona" },
-  { href: "/#interface", label: "Interface", spy: "interface" },
-  { href: "/#recursos", label: "Recursos", spy: "recursos" },
-  { href: "/#ajuda", label: "Ajuda", spy: "ajuda" },
-  { href: "/downloads", label: "Downloads", page: "downloads" },
+  { href: "/#como-funciona", label: t("Como funciona"), spy: "como-funciona" },
+  { href: "/#interface", label: t("Interface"), spy: "interface" },
+  { href: "/#recursos", label: t("Recursos"), spy: "recursos" },
+  { href: "/#ajuda", label: t("Ajuda"), spy: "ajuda" },
+  { href: "/downloads", label: t("Downloads"), page: "downloads" },
   { href: "/xtoytouch", label: "XtoyTouch", page: "xtoytouch" },
 ] as const;
 
 const MENU_GROUPS: ReadonlyArray<{ label: string; items: readonly MenuItem[] }> = [
   {
-    label: "Navegar",
+    label: t("Navegar"),
     items: [
-      { href: "/#como-funciona", label: "Como funciona", Icon: Info },
-      { href: "/#interface", label: "Interface", Icon: LayoutGrid },
-      { href: "/#recursos", label: "Recursos", Icon: ListChecks },
-      { href: "/#download", label: "Instalação", Icon: Download },
-      { href: "/#ajuda", label: "Ajuda", Icon: LifeBuoy },
+      { href: "/#como-funciona", label: t("Como funciona"), Icon: Info },
+      { href: "/#interface", label: t("Interface"), Icon: LayoutGrid },
+      { href: "/#recursos", label: t("Recursos"), Icon: ListChecks },
+      { href: "/#download", label: t("Instalação"), Icon: Download },
+      { href: "/#ajuda", label: t("Ajuda"), Icon: LifeBuoy },
     ],
   },
   {
-    label: "Downloads",
+    label: t("Downloads"),
     items: [
-      { href: "/downloads", label: "Todas as versões", page: "downloads", Icon: Package },
+      { href: "/downloads", label: t("Todas as versões"), page: "downloads", Icon: Package },
       { href: "/xtoytouch", label: "XtoyTouch", page: "xtoytouch", Icon: Gamepad2 },
-      { href: "/seguranca-download", label: "Segurança do download", page: "seguranca-download", Icon: ShieldCheck },
+      { href: "/seguranca-download", label: t("Segurança do download"), page: "seguranca-download", Icon: ShieldCheck },
     ],
   },
   {
-    label: "Suporte e informações",
+    label: t("Suporte e informações"),
     items: [
       { href: DISCORD_URL, label: "Discord", external: true, Icon: DiscordIcon },
-      { href: "/privacidade", label: "Privacidade", page: "privacidade", Icon: Lock },
-      { href: "/termos", label: "Termos de Uso", page: "termos", Icon: FileText },
+      { href: "/privacidade", label: t("Privacidade"), page: "privacidade", Icon: Lock },
+      { href: "/termos", label: t("Termos de Uso"), page: "termos", Icon: FileText },
     ],
   },
 ];
@@ -246,19 +248,19 @@ export function SiteShell({ page, children }: { page: XtPage; children: ReactNod
   return (
     <div ref={appRef} className={`xt-app${menuOpen ? " is-menu-open" : ""}`} data-page={page}>
       <a className="xt-skip" href="#conteudo">
-        Ir para o conteúdo
+        {t("Ir para o conteúdo")}
       </a>
       <header ref={headerRef} className="xt-header">
         <div className="xt-header__inner">
-          <a className="xt-brand" href="/" aria-label="Página inicial do XTOYBOX">
+          <a className="xt-brand" href={localPath("/")} aria-label={t("Página inicial do XTOYBOX")}>
             <img src={logo} width={30} height={30} alt="" />
             <b translate="no">XTOYBOX</b>
           </a>
-          <nav className="xt-nav" aria-label="Navegação principal">
+          <nav className="xt-nav" aria-label={t("Navegação principal")}>
             {NAV_LINKS.map((link) => (
               <a
                 key={link.label}
-                href={link.href}
+                href={localPath(link.href)}
                 data-spy={"spy" in link ? link.spy : undefined}
                 aria-current={"page" in link && link.page === page ? "page" : undefined}
               >
@@ -267,13 +269,14 @@ export function SiteShell({ page, children }: { page: XtPage; children: ReactNod
             ))}
           </nav>
           <div className="xt-actions">
+            <LanguageSelect />
             <DownloadButton className="xt-header-cta" href="/api/download">
-              Baixar
+              {t("Baixar")}
             </DownloadButton>
             <button
               className="xt-icon-btn"
               type="button"
-              aria-label={theme === "dark" ? "Ativar tema claro" : "Ativar tema escuro"}
+              aria-label={theme === "dark" ? t("Ativar tema claro") : t("Ativar tema escuro")}
               onClick={toggle}
             >
               {theme === "dark" ? <Sun className="xt-i" /> : <Moon className="xt-i" />}
@@ -284,7 +287,7 @@ export function SiteShell({ page, children }: { page: XtPage; children: ReactNod
               type="button"
               aria-expanded={menuOpen}
               aria-controls="xt-menu"
-              aria-label={menuOpen ? "Fechar menu" : "Abrir menu"}
+              aria-label={menuOpen ? t("Fechar menu") : t("Abrir menu")}
               onClick={() => setMenuOpen((open) => !open)}
             >
               <Menu className="xt-i xt-menu-btn__open" />
@@ -304,7 +307,7 @@ export function SiteShell({ page, children }: { page: XtPage; children: ReactNod
               {group.items.map((item, itemIndex) => (
                 <li key={item.label} style={{ "--k": groupIndex * 4 + itemIndex + 1 } as React.CSSProperties}>
                   <a
-                    href={item.href}
+                    href={localPath(item.href)}
                     onClick={closeMenu}
                     aria-current={item.page === page ? "page" : undefined}
                     {...(item.external ? { target: "_blank", rel: "noreferrer" } : {})}
@@ -320,6 +323,7 @@ export function SiteShell({ page, children }: { page: XtPage; children: ReactNod
         ))}
       </nav>
       <main id="conteudo" className="xt-main">
+        <LanguageSuggestion />
         {children}
       </main>
       <SiteFooter />
@@ -341,9 +345,9 @@ export function PageHead({
 }) {
   return (
     <div className="xt-phead">
-      <a className="xt-crumb" href="/">
+      <a className="xt-crumb" href={localPath("/")}>
         <ChevronRight className="xt-i" />
-        Início
+        {t("Início")}
       </a>
       <div className="xt-phead__row">
         {Icon ? (
@@ -365,29 +369,29 @@ function SiteFooter() {
       <div className="xt-wrap">
         <div className="xt-fgrid">
           <div>
-            <a className="xt-brand" href="/">
+            <a className="xt-brand" href={localPath("/")}>
               <img src={logo} width={30} height={30} alt="" />
               <b translate="no">XTOYBOX</b>
             </a>
-            <p className="xt-fsm">Projeto independente, sem vínculo com Microsoft ou Xbox.</p>
+            <p className="xt-fsm">{t("Projeto independente, sem vínculo com Microsoft ou Xbox.")}</p>
           </div>
-          <nav aria-label="Produto">
-            <p className="xt-fh">Produto</p>
-            <a href="/downloads">Downloads</a>
-            <a href="/xtoytouch">XtoyTouch</a>
-            <a href="/seguranca-download">Segurança do download</a>
+          <nav aria-label={t("Produto")}>
+            <p className="xt-fh">{t("Produto")}</p>
+            <a href={localPath("/downloads")}>{t("Downloads")}</a>
+            <a href={localPath("/xtoytouch")}>XtoyTouch</a>
+            <a href={localPath("/seguranca-download")}>{t("Segurança do download")}</a>
           </nav>
-          <nav aria-label="Suporte">
-            <p className="xt-fh">Suporte</p>
+          <nav aria-label={t("Suporte")}>
+            <p className="xt-fh">{t("Suporte")}</p>
             <a href={DISCORD_URL} target="_blank" rel="noreferrer">
               Discord
             </a>
             <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>
           </nav>
-          <nav aria-label="Legal">
-            <p className="xt-fh">Legal</p>
-            <a href="/privacidade">Privacidade</a>
-            <a href="/termos">Termos de Uso</a>
+          <nav aria-label={t("Legal")}>
+            <p className="xt-fh">{t("Legal")}</p>
+            <a href={localPath("/privacidade")}>{t("Privacidade")}</a>
+            <a href={localPath("/termos")}>{t("Termos de Uso")}</a>
           </nav>
         </div>
       </div>

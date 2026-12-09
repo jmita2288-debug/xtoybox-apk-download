@@ -20,6 +20,7 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { LOCALES, translate, hasTranslation, localePath, ogLocale, alternates, localizeStaticShell, localizeStructuredData, expandSitemap } from "./i18n-static.mjs";
 
 const SITE_ORIGIN = "https://xtoybox.cloud";
 const RELEASE_PAGE = "https://github.com/jmita2288-debug/xtoybox-apk-download/releases/tag/xtoybox-latest";
@@ -348,7 +349,7 @@ function homeBody({ android, ios }) {
 const DEVICES_ANSWER =
   "Celulares e TV Box com Android e iPhone com iOS. No iPhone, o XTOYBOX é distribuído como arquivo IPA e transmite jogos da nuvem; o Remote Play está disponível no Android.";
 
-function downloadsBody({ android, ios }) {
+function downloadsBody({ android, ios }, locale) {
   const parts = [`<h1>XTOYBOX</h1>`, `<p>Remote Play e jogos compatíveis na nuvem.</p>`];
   if (android) {
     const date = brDate(android.publishedAt);
@@ -363,7 +364,7 @@ function downloadsBody({ android, ios }) {
     if (android.releaseNotes.length > 0) {
       parts.push(
         `<h2>Notas da versão</h2><h3>O que mudou na ${escapeHtml(android.version)}</h3>` +
-          android.releaseNotes.map((note) => `<p>${escapeHtml(note)}</p>`).join(""),
+          android.releaseNotes.map((note) => `<p${locale !== "pt-BR" && !hasTranslation(note) ? ' lang="pt-BR"' : ""}>${escapeHtml(note)}</p>`).join(""),
       );
     }
     parts.push(`<p>${link("/seguranca-download", "Conferir origem e SHA-256 do APK")}</p>`);
@@ -449,12 +450,12 @@ function termsBody() {
   ].join("");
 }
 
-function staticBody(routePath, data) {
+function staticBody(routePath, data, locale) {
   switch (routePath) {
     case "/":
       return homeBody(data);
     case "/downloads":
-      return downloadsBody(data);
+      return downloadsBody(data, locale);
     case "/seguranca-download":
       return securityBody(data);
     case "/xtoytouch":
@@ -486,12 +487,14 @@ function releaseSnapshot({ android, ios }) {
   };
 }
 
-function renderRouteHtml(baseHtml, route, data) {
-  const title = escapeHtml(route.title);
-  const description = escapeHtml(route.description);
-  const url = `${SITE_ORIGIN}${route.path}`;
+function renderRouteHtml(baseHtml, route, data, locale) {
+  const title = escapeHtml(translate(route.title, locale));
+  const description = escapeHtml(translate(route.description, locale));
+  const url = `${SITE_ORIGIN}${localePath(route.path, locale)}`;
 
   let html = baseHtml;
+  html = replaceOnce(html, /(<html\s+lang=")([^"]*)(")/, locale, "html lang");
+  html = replaceOnce(html, metaContent("property", "og:locale"), ogLocale(locale), "og:locale");
   html = replaceOnce(html, /(<title>)([^<]*)(<\/title>)/, title, "<title>");
   html = replaceOnce(html, metaContent("name", "description"), description, "meta description");
   html = replaceOnce(html, /(<link\s+rel="canonical"\s+href=")([^"]*)(")/, url, "link canonical");
@@ -501,8 +504,9 @@ function renderRouteHtml(baseHtml, route, data) {
   html = replaceOnce(html, metaContent("name", "twitter:title"), title, "twitter:title");
   html = replaceOnce(html, metaContent("name", "twitter:description"), description, "twitter:description");
 
-  const jsonLd = structuredData(route.path, data);
+  const jsonLd = localizeStructuredData(structuredData(route.path, data), locale);
   const headExtra =
+    `    ${alternates(route.path)}\n` +
     (jsonLd ? `    <script type="application/ld+json">${scriptJson(jsonLd)}</script>\n` : "") +
     `    <script type="application/json" id="xt-release-data">${scriptJson(releaseSnapshot(data))}</script>\n`;
   html = insertOnce(html, "</head>", `${headExtra}  </head>`, "</head>");
@@ -510,7 +514,7 @@ function renderRouteHtml(baseHtml, route, data) {
   html = replaceOnce(
     html,
     /(<div id="root">)([^<]*)(<\/div>)/,
-    staticShell(route.path, staticBody(route.path, data)),
+    localizeStaticShell(staticShell(route.path, staticBody(route.path, data, locale)), route.path, locale, data),
     '<div id="root">',
   );
   return html;
@@ -533,7 +537,7 @@ async function updateSitemap({ android, ios }) {
     );
     xml = replaceOnce(xml, pattern, date, `lastmod de ${loc} no sitemap.xml`);
   }
-  await writeFile(file, xml, "utf8");
+  await writeFile(file, expandSitemap(xml), "utf8");
 }
 
 // Roda sempre que o arquivo é executado (o vercel.json chama `node scripts/generate-route-html.mjs`).
@@ -547,14 +551,17 @@ const data = {
   xtoyTouchVersion: await loadXtoyTouchVersion(),
 };
 
-for (const route of ROUTES) {
-  const outputDir = route.path === "/" ? distDir : path.join(distDir, route.path.replace(/^\//, ""));
-  await mkdir(outputDir, { recursive: true });
-  await writeFile(path.join(outputDir, "index.html"), renderRouteHtml(baseHtml, route, data), "utf8");
+for (const locale of LOCALES) {
+  for (const route of ROUTES) {
+    const routePath = localePath(route.path, locale);
+    const outputDir = routePath === "/" ? distDir : path.join(distDir, routePath.replace(/^\//, ""));
+    await mkdir(outputDir, { recursive: true });
+    await writeFile(path.join(outputDir, "index.html"), renderRouteHtml(baseHtml, route, data, locale), "utf8");
+  }
 }
 await updateSitemap(data);
 
 console.log(
-  `HTML por rota gerado: ${ROUTES.map((route) => route.path).join(", ")} ` +
+  `HTML por rota gerado: ${ROUTES.length * LOCALES.length} páginas (${LOCALES.join(", ")}) ` +
     `(Android ${android?.version ?? "indisponível"}, iOS ${ios?.version ?? "indisponível"}).`,
 );

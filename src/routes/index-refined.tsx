@@ -1,3 +1,5 @@
+import { usePageMetadata } from "@/lib/page-metadata";
+import { t, getLocale, localPath, hasTranslation } from "@/lib/i18n";
 import { useEffect, useState } from "react";
 import { ChevronRight } from "lucide-react";
 import heroPhone from "@/assets/hero-phone.webp";
@@ -33,7 +35,7 @@ export function formatReleaseDate(value: string | null) {
   if (!value) return null;
   const parsed = new Date(value);
   if (Number.isNaN(parsed.getTime())) return null;
-  return new Intl.DateTimeFormat("pt-BR", {
+  return new Intl.DateTimeFormat(getLocale(), {
     day: "2-digit",
     month: "2-digit",
     year: "numeric",
@@ -42,12 +44,13 @@ export function formatReleaseDate(value: string | null) {
 }
 
 export const galleryScreens = [
-  { src: screenBiblioteca, label: "Biblioteca", note: "Sua biblioteca do console.", alt: "Tela da biblioteca do XTOYBOX" },
-  { src: screenPerfil, label: "Perfil", note: "Conta e histórico.", alt: "Tela de perfil do XTOYBOX" },
-  { src: screenConquistas, label: "Conquistas", note: "Progresso por jogo.", alt: "Tela de conquistas do XTOYBOX" },
+  { src: screenBiblioteca, label: t("Biblioteca"), note: t("Sua biblioteca do console."), alt: t("Tela da biblioteca do XTOYBOX") },
+  { src: screenPerfil, label: t("Perfil"), note: t("Conta e histórico."), alt: t("Tela de perfil do XTOYBOX") },
+  { src: screenConquistas, label: t("Conquistas"), note: t("Progresso por jogo."), alt: t("Tela de conquistas do XTOYBOX") },
 ] as const;
 
 export function RefinedIndex() {
+  usePageMetadata(t("XTOYBOX — Site oficial e download para Android e iOS"), t("Cliente independente para Xbox Cloud Gaming e Remote Play do seu console. Baixe o APK para Android e TV Box ou o IPA para iPhone (iOS)."), "/");
   const [apkMetadata, setApkMetadata] = useState<ApkMetadata>(() => createFallbackApkMetadata());
 
   useEffect(() => {
@@ -81,14 +84,14 @@ export function RefinedIndex() {
         </div>
         <div className="xt-wrap xt-hero__inner">
           <div className="xt-hero__copy">
-            <h1 className="xt-h1">Seu Xbox em mais telas.</h1>
+            <h1 className="xt-h1">{t("Seu Xbox em mais telas.")}</h1>
             <p className="xt-lede">
-              Jogos compatíveis na nuvem no Android e no iPhone, e Remote Play do seu console no Android.
+              {t("Jogos compatíveis na nuvem no Android e no iPhone, e Remote Play do seu console no Android.")}
             </p>
             <StoreButtons />
             <p className="xt-fine">
               Android <span translate="no">v{apkMetadata.versionName}</span>
-              {releaseDate ? `, atualizado em ${releaseDate}` : ""}
+              {releaseDate ? t(", atualizado em {date}", { date: releaseDate }) : ""}
               {apkMetadata.apkSizeFormatted ? `, ${apkMetadata.apkSizeFormatted}` : ""}
             </p>
           </div>
@@ -98,26 +101,24 @@ export function RefinedIndex() {
       <section className="xt-section" id="como-funciona" data-spy-section>
         <div className="xt-wrap">
           <h2 className="xt-h2" data-reveal>
-            Duas formas de jogar
+            {t("Duas formas de jogar")}
           </h2>
           <div className="xt-two">
             <article data-reveal>
               <h3 className="xt-h3">Remote Play</h3>
               <p>
-                Transmita o jogo do seu próprio console Xbox para o celular ou a TV Box. É preciso ter um console
-                compatível.
+                {t("Transmita o jogo do seu próprio console Xbox para o celular ou a TV Box. É preciso ter um console compatível.")}
               </p>
             </article>
             <article data-reveal>
-              <h3 className="xt-h3">Jogos na nuvem</h3>
+              <h3 className="xt-h3">{t("Jogos na nuvem")}</h3>
               <p>
-                Acesse títulos compatíveis oferecidos pelo serviço oficial da Microsoft. A disponibilidade depende da sua
-                conta e da sua região.
+                {t("Acesse títulos compatíveis oferecidos pelo serviço oficial da Microsoft. A disponibilidade depende da sua conta e da sua região.")}
               </p>
             </article>
           </div>
           <p className="xt-note" data-reveal>
-            O XTOYBOX não opera servidores próprios de cloud gaming.
+            {t("O XTOYBOX não opera servidores próprios de cloud gaming.")}
           </p>
         </div>
       </section>
@@ -125,7 +126,7 @@ export function RefinedIndex() {
       <section className="xt-section" id="interface" data-spy-section>
         <div className="xt-wrap">
           <h2 className="xt-h2" data-reveal>
-            Interface
+            {t("Interface")}
           </h2>
           <AndroidShowcase screens={galleryScreens} />
         </div>
@@ -135,21 +136,21 @@ export function RefinedIndex() {
         <div className="xt-wrap">
           <dl className="xt-kv" style={{ marginTop: 0 }}>
             <div data-reveal>
-              <dt>Plataforma</dt>
-              <dd>Android, TV Box e iPhone</dd>
+              <dt>{t("Plataforma")}</dt>
+              <dd>{t("Android, TV Box e iPhone")}</dd>
             </div>
             <div data-reveal>
-              <dt>Controle</dt>
-              <dd>Toque ou controle</dd>
+              <dt>{t("Controle")}</dt>
+              <dd>{t("Toque ou controle")}</dd>
             </div>
             <div data-reveal>
-              <dt>Biblioteca</dt>
-              <dd>Sua biblioteca do console</dd>
+              <dt>{t("Biblioteca")}</dt>
+              <dd>{t("Sua biblioteca do console")}</dd>
             </div>
             <div data-reveal>
-              <dt>Verificação</dt>
+              <dt>{t("Verificação")}</dt>
               <dd>
-                <a href="/seguranca-download">Release pública com SHA-256</a>
+                <a href={localPath("/seguranca-download")}>{t("Release pública com SHA-256")}</a>
               </dd>
             </div>
           </dl>
@@ -159,34 +160,32 @@ export function RefinedIndex() {
       <section className="xt-section" id="ajuda" data-spy-section>
         <div className="xt-wrap">
           <h2 className="xt-h2" data-reveal>
-            Ajuda
+            {t("Ajuda")}
           </h2>
           <div className="xt-faq">
             <details data-reveal>
               <summary>
-                É um serviço próprio de cloud gaming?
+                {t("É um serviço próprio de cloud gaming?")}
                 <ChevronRight className="xt-i" />
               </summary>
               <p>
-                Não. O XTOYBOX organiza o acesso ao Remote Play e a experiências compatíveis disponibilizadas pela
-                Microsoft.
+                {t("Não. O XTOYBOX organiza o acesso ao Remote Play e a experiências compatíveis disponibilizadas pela Microsoft.")}
               </p>
             </details>
             <details data-reveal>
               <summary>
-                Preciso de um console Xbox?
+                {t("Preciso de um console Xbox?")}
                 <ChevronRight className="xt-i" />
               </summary>
-              <p>Para Remote Play, sim. Na nuvem, depende da sua conta, região e do serviço oficial.</p>
+              <p>{t("Para Remote Play, sim. Na nuvem, depende da sua conta, região e do serviço oficial.")}</p>
             </details>
             <details data-reveal>
               <summary>
-                Quais dispositivos?
+                {t("Quais dispositivos?")}
                 <ChevronRight className="xt-i" />
               </summary>
               <p>
-                Celulares e TV Box com Android e iPhone com iOS. No iPhone, o XTOYBOX é distribuído como arquivo IPA e
-                transmite jogos da nuvem; o Remote Play está disponível no Android.
+                {t("Celulares e TV Box com Android e iPhone com iOS. No iPhone, o XTOYBOX é distribuído como arquivo IPA e transmite jogos da nuvem; o Remote Play está disponível no Android.")}
               </p>
             </details>
           </div>
@@ -198,8 +197,8 @@ export function RefinedIndex() {
           <a className="xt-disc xt-card" href={DISCORD_URL} target="_blank" rel="noreferrer" data-reveal>
             <DiscordIcon className="xt-disc__logo" />
             <span>
-              Entrar no Discord
-              <small>Avisos de versões e dúvidas</small>
+              {t("Entrar no Discord")}
+              <small>{t("Avisos de versões e dúvidas")}</small>
             </span>
             <ChevronRight className="xt-i" />
           </a>

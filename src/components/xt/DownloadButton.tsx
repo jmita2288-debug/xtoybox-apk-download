@@ -1,3 +1,4 @@
+import { t, getLocale, localPath, hasTranslation } from "@/lib/i18n";
 import { useEffect, useRef, useState, type AnchorHTMLAttributes, type ComponentType, type MouseEvent } from "react";
 import { Check, Download, LoaderCircle } from "lucide-react";
 
@@ -59,7 +60,7 @@ export function DownloadButton({
         <i className="xt-btn__bar" aria-hidden="true" />
       </a>
       <span className="xt-sr" role="status">
-        {state === "done" ? "Download iniciado." : ""}
+        {state === "done" ? t("Download iniciado.") : ""}
       </span>
     </>
   );

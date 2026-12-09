@@ -1,3 +1,4 @@
+import { t, getLocale, localPath, hasTranslation } from "@/lib/i18n";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { Download, Film, X } from "lucide-react";
@@ -255,7 +256,7 @@ export function DownloadAdGate() {
         <button
           type="button"
           className="download-ad-gate__close"
-          aria-label="Fechar"
+          aria-label={t("Fechar")}
           onClick={() => setOpen(false)}
           disabled={stage === "showing"}
         >
@@ -267,18 +268,17 @@ export function DownloadAdGate() {
         </span>
 
         <div className="download-ad-gate__copy">
-          <span className="download-ad-gate__eyebrow">Anúncio opcional</span>
-          <h2 id="download-ad-gate-title">Antes do download</h2>
+          <span className="download-ad-gate__eyebrow">{t("Anúncio opcional")}</span>
+          <h2 id="download-ad-gate-title">{t("Antes do download")}</h2>
           <p>
-            Você pode assistir a um anúncio curto antes de continuar. Ao concluir, o download do
-            XTOYBOX começa automaticamente.
+            {t("Você pode assistir a um anúncio curto antes de continuar. Ao concluir, o download do XTOYBOX começa automaticamente.")}
           </p>
-          <small>Se preferir, continue diretamente para o download sem assistir ao anúncio.</small>
+          <small>{t("Se preferir, continue diretamente para o download sem assistir ao anúncio.")}</small>
         </div>
 
         {stage === "unavailable" && (
           <p className="download-ad-gate__status" role="status">
-            Nenhum anúncio está disponível neste momento. O download continua normalmente.
+            {t("Nenhum anúncio está disponível neste momento. O download continua normalmente.")}
           </p>
         )}
 
@@ -292,16 +292,16 @@ export function DownloadAdGate() {
             >
               <Film />
               {stage === "loading"
-                ? "Preparando anúncio..."
+                ? t("Preparando anúncio...")
                 : stage === "showing"
-                  ? "Anúncio em exibição"
-                  : "Assistir anúncio"}
+                  ? t("Anúncio em exibição")
+                  : t("Assistir anúncio")}
             </button>
           )}
 
           <button type="button" className="download-ad-gate__secondary" onClick={skipAd} disabled={stage === "showing"}>
             <Download />
-            Baixar sem anúncio
+            {t("Baixar sem anúncio")}
           </button>
         </div>
       </section>

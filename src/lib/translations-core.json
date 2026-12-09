@@ -1,0 +1,754 @@
+{
+  "Como funciona": [
+    "How it works",
+    "Cómo funciona"
+  ],
+  "Interface": [
+    "Interface",
+    "Interfaz"
+  ],
+  "Recursos": [
+    "Features",
+    "Funciones"
+  ],
+  "Ajuda": [
+    "Help",
+    "Ayuda"
+  ],
+  "Downloads": [
+    "Downloads",
+    "Descargas"
+  ],
+  "Navegar": [
+    "Explore",
+    "Explorar"
+  ],
+  "Instalação": [
+    "Installation",
+    "Instalación"
+  ],
+  "Todas as versões": [
+    "All versions",
+    "Todas las versiones"
+  ],
+  "Segurança do download": [
+    "Download security",
+    "Seguridad de la descarga"
+  ],
+  "Suporte e informações": [
+    "Support and information",
+    "Soporte e información"
+  ],
+  "Privacidade": [
+    "Privacy",
+    "Privacidad"
+  ],
+  "Termos de Uso": [
+    "Terms of Use",
+    "Términos de uso"
+  ],
+  "Ir para o conteúdo": [
+    "Skip to content",
+    "Ir al contenido"
+  ],
+  "Página inicial do XTOYBOX": [
+    "XTOYBOX homepage",
+    "Página de inicio de XTOYBOX"
+  ],
+  "Navegação principal": [
+    "Main navigation",
+    "Navegación principal"
+  ],
+  "Baixar": [
+    "Download",
+    "Descargar"
+  ],
+  "Ativar tema claro": [
+    "Enable light theme",
+    "Activar tema claro"
+  ],
+  "Ativar tema escuro": [
+    "Enable dark theme",
+    "Activar tema oscuro"
+  ],
+  "Fechar menu": [
+    "Close menu",
+    "Cerrar menú"
+  ],
+  "Abrir menu": [
+    "Open menu",
+    "Abrir menú"
+  ],
+  "Início": [
+    "Home",
+    "Inicio"
+  ],
+  "Projeto independente, sem vínculo com Microsoft ou Xbox.": [
+    "Independent project, not affiliated with Microsoft or Xbox.",
+    "Proyecto independiente, sin afiliación con Microsoft ni Xbox."
+  ],
+  "Produto": [
+    "Product",
+    "Producto"
+  ],
+  "Suporte": [
+    "Support",
+    "Soporte"
+  ],
+  "Legal": [
+    "Legal",
+    "Legal"
+  ],
+  "Seu Xbox em mais telas.": [
+    "Your Xbox on more screens.",
+    "Tu Xbox en más pantallas."
+  ],
+  "Jogos compatíveis na nuvem no Android e no iPhone, e Remote Play do seu console no Android.": [
+    "Compatible cloud games on Android and iPhone, and Remote Play from your console on Android.",
+    "Juegos compatibles en la nube en Android y iPhone, y Remote Play de tu consola en Android."
+  ],
+  "Duas formas de jogar": [
+    "Two ways to play",
+    "Dos formas de jugar"
+  ],
+  "Transmita o jogo do seu próprio console Xbox para o celular ou a TV Box. É preciso ter um console compatível.": [
+    "Stream games from your own Xbox console to your phone or TV box. A compatible console is required.",
+    "Transmite juegos desde tu propia consola Xbox a tu móvil o TV Box. Se requiere una consola compatible."
+  ],
+  "Jogos na nuvem": [
+    "Cloud gaming",
+    "Juegos en la nube"
+  ],
+  "Acesse títulos compatíveis oferecidos pelo serviço oficial da Microsoft. A disponibilidade depende da sua conta e da sua região.": [
+    "Access compatible titles offered by Microsoft's official service. Availability depends on your account and region.",
+    "Accede a títulos compatibles ofrecidos por el servicio oficial de Microsoft. La disponibilidad depende de tu cuenta y región."
+  ],
+  "O XTOYBOX não opera servidores próprios de cloud gaming.": [
+    "XTOYBOX does not operate its own cloud gaming servers.",
+    "XTOYBOX no opera sus propios servidores de juegos en la nube."
+  ],
+  "Plataforma": [
+    "Platform",
+    "Plataforma"
+  ],
+  "Android, TV Box e iPhone": [
+    "Android, TV box and iPhone",
+    "Android, TV Box y iPhone"
+  ],
+  "Controle": [
+    "Controls",
+    "Controles"
+  ],
+  "Toque ou controle": [
+    "Touch or controller",
+    "Táctil o mando"
+  ],
+  "Biblioteca": [
+    "Library",
+    "Biblioteca"
+  ],
+  "Sua biblioteca do console": [
+    "Your console library",
+    "Tu biblioteca de la consola"
+  ],
+  "Sua biblioteca do console.": [
+    "Your console library.",
+    "Tu biblioteca de la consola."
+  ],
+  "Verificação": [
+    "Verification",
+    "Verificación"
+  ],
+  "Release pública com SHA-256": [
+    "Public release with SHA-256",
+    "Versión pública con SHA-256"
+  ],
+  "É um serviço próprio de cloud gaming?": [
+    "Is this a separate cloud gaming service?",
+    "¿Es un servicio propio de juegos en la nube?"
+  ],
+  "Não. O XTOYBOX organiza o acesso ao Remote Play e a experiências compatíveis disponibilizadas pela Microsoft.": [
+    "No. XTOYBOX provides access to Remote Play and compatible experiences offered by Microsoft.",
+    "No. XTOYBOX facilita el acceso a Remote Play y a experiencias compatibles ofrecidas por Microsoft."
+  ],
+  "Preciso de um console Xbox?": [
+    "Do I need an Xbox console?",
+    "¿Necesito una consola Xbox?"
+  ],
+  "Para Remote Play, sim. Na nuvem, depende da sua conta, região e do serviço oficial.": [
+    "For Remote Play, yes. For cloud gaming, it depends on your account, region and the official service.",
+    "Para Remote Play, sí. En la nube, depende de tu cuenta, región y del servicio oficial."
+  ],
+  "Quais dispositivos?": [
+    "Which devices are supported?",
+    "¿Qué dispositivos son compatibles?"
+  ],
+  "Celulares e TV Box com Android e iPhone com iOS. No iPhone, o XTOYBOX é distribuído como arquivo IPA e transmite jogos da nuvem; o Remote Play está disponível no Android.": [
+    "Android phones and TV boxes, and iPhones running iOS. On iPhone, XTOYBOX is distributed as an IPA and streams cloud games; Remote Play is available on Android.",
+    "Móviles y TV Box con Android y iPhone con iOS. En iPhone, XTOYBOX se distribuye como archivo IPA y transmite juegos en la nube; Remote Play está disponible en Android."
+  ],
+  "Entrar no Discord": [
+    "Join Discord",
+    "Unirse a Discord"
+  ],
+  "Avisos de versões e dúvidas": [
+    "Release announcements and support",
+    "Avisos de versiones y consultas"
+  ],
+  "Tela da biblioteca do XTOYBOX": [
+    "XTOYBOX library screen",
+    "Pantalla de biblioteca de XTOYBOX"
+  ],
+  "Perfil": [
+    "Profile",
+    "Perfil"
+  ],
+  "Conta e histórico.": [
+    "Account and history.",
+    "Cuenta e historial."
+  ],
+  "Tela de perfil do XTOYBOX": [
+    "XTOYBOX profile screen",
+    "Pantalla de perfil de XTOYBOX"
+  ],
+  "Conquistas": [
+    "Achievements",
+    "Logros"
+  ],
+  "Progresso por jogo.": [
+    "Progress by game.",
+    "Progreso por juego."
+  ],
+  "Tela de conquistas do XTOYBOX": [
+    "XTOYBOX achievements screen",
+    "Pantalla de logros de XTOYBOX"
+  ],
+  "Telas do aplicativo": [
+    "App screens",
+    "Pantallas de la aplicación"
+  ],
+  "XTOYBOX — Site oficial e download para Android e iOS": [
+    "XTOYBOX — Official site and download for Android and iOS",
+    "XTOYBOX — Sitio oficial y descarga para Android e iOS"
+  ],
+  "Cliente independente para Xbox Cloud Gaming e Remote Play do seu console. Baixe o APK para Android e TV Box ou o IPA para iPhone (iOS).": [
+    "Independent client for Xbox Cloud Gaming and Remote Play from your console. Download the APK for Android and TV boxes or the IPA for iPhone (iOS).",
+    "Cliente independiente para Xbox Cloud Gaming y Remote Play de tu consola. Descarga el APK para Android y TV Box o el IPA para iPhone (iOS)."
+  ],
+  "Downloads — XTOYBOX para Android e iOS": [
+    "Downloads — XTOYBOX for Android and iOS",
+    "Descargas — XTOYBOX para Android e iOS"
+  ],
+  "Última versão do XTOYBOX para Android (APK) e iPhone (IPA), com notas da versão e verificação do SHA-256.": [
+    "Latest XTOYBOX release for Android (APK) and iPhone (IPA), with release notes and SHA-256 verification.",
+    "Última versión de XTOYBOX para Android (APK) y iPhone (IPA), con notas de la versión y verificación SHA-256."
+  ],
+  "Remote Play e jogos compatíveis na nuvem.": [
+    "Remote Play and compatible cloud games.",
+    "Remote Play y juegos compatibles en la nube."
+  ],
+  "Baixar APK": [
+    "Download APK",
+    "Descargar APK"
+  ],
+  "Versão atual": [
+    "Current version",
+    "Versión actual"
+  ],
+  "Tamanho": [
+    "Size",
+    "Tamaño"
+  ],
+  "Indisponível": [
+    "Unavailable",
+    "No disponible"
+  ],
+  "Compatível com": [
+    "Compatible with",
+    "Compatible con"
+  ],
+  "Android e TV Box": [
+    "Android and TV boxes",
+    "Android y TV Box"
+  ],
+  "Atualizado em": [
+    "Updated on",
+    "Actualizado el"
+  ],
+  "Capturas de tela": [
+    "Screenshots",
+    "Capturas de pantalla"
+  ],
+  "Capturas de tela do aplicativo": [
+    "App screenshots",
+    "Capturas de pantalla de la aplicación"
+  ],
+  "Notas da versão": [
+    "Release notes",
+    "Notas de la versión"
+  ],
+  "O que mudou na": [
+    "What's new in",
+    "Novedades de la versión"
+  ],
+  "Conferir origem e SHA-256 do APK": [
+    "Check APK source and SHA-256",
+    "Comprobar el origen y SHA-256 del APK"
+  ],
+  "Baixar IPA": [
+    "Download IPA",
+    "Descargar IPA"
+  ],
+  "Arquivo IPA para instalação fora da App Store": [
+    "IPA file for installation outside the App Store",
+    "Archivo IPA para instalar fuera de la App Store"
+  ],
+  "Nenhuma versão iOS publicada no momento.": [
+    "No iOS release is currently published.",
+    "No hay ninguna versión de iOS publicada por ahora."
+  ],
+  "Download iniciado.": [
+    "Download started.",
+    "Descarga iniciada."
+  ],
+  "Download para": [
+    "Download for",
+    "Descargar para"
+  ],
+  "Versão": [
+    "Version",
+    "Versión"
+  ],
+  "Em breve": [
+    "Coming soon",
+    "Próximamente"
+  ],
+  "Verificando": [
+    "Checking",
+    "Comprobando"
+  ],
+  "Download para iOS: em breve": [
+    "Download for iOS: coming soon",
+    "Descarga para iOS: próximamente"
+  ],
+  "Verificando download para iOS": [
+    "Checking iOS download",
+    "Comprobando la descarga para iOS"
+  ],
+  "Baixar XTOYBOX para iOS, versão {version} (arquivo IPA)": [
+    "Download XTOYBOX for iOS, version {version} (IPA file)",
+    "Descargar XTOYBOX para iOS, versión {version} (archivo IPA)"
+  ],
+  "Versão {version}": [
+    "Version {version}",
+    "Versión {version}"
+  ],
+  ", atualizado em {date}": [
+    ", updated on {date}",
+    ", actualizado el {date}"
+  ],
+  "Total de downloads realizados": [
+    "Total downloads",
+    "Total de descargas"
+  ],
+  "Downloads realizados": [
+    "Downloads",
+    "Descargas realizadas"
+  ],
+  "{count} downloads realizados": [
+    "{count} downloads",
+    "{count} descargas realizadas"
+  ],
+  "Carregando a contagem atual...": [
+    "Loading the current count...",
+    "Cargando el recuento actual..."
+  ],
+  "Android {android} · iOS {ios}. Total registrado pelas releases oficiais.": [
+    "Android {android} · iOS {ios}. Total recorded by official releases.",
+    "Android {android} · iOS {ios}. Total registrado por las versiones oficiales."
+  ],
+  "Total registrado pelo site e pelas releases oficiais.": [
+    "Total recorded by the site and official releases.",
+    "Total registrado por el sitio y las versiones oficiales."
+  ],
+  "Fechar": [
+    "Close",
+    "Cerrar"
+  ],
+  "Anúncio opcional": [
+    "Optional ad",
+    "Anuncio opcional"
+  ],
+  "Antes do download": [
+    "Before downloading",
+    "Antes de descargar"
+  ],
+  "Você pode assistir a um anúncio curto antes de continuar. Ao concluir, o download do XTOYBOX começa automaticamente.": [
+    "You can watch a short ad before continuing. When it finishes, the XTOYBOX download starts automatically.",
+    "Puedes ver un anuncio breve antes de continuar. Al finalizar, la descarga de XTOYBOX comienza automáticamente."
+  ],
+  "Se preferir, continue diretamente para o download sem assistir ao anúncio.": [
+    "If you prefer, continue directly to the download without watching the ad.",
+    "Si lo prefieres, continúa directamente a la descarga sin ver el anuncio."
+  ],
+  "Nenhum anúncio está disponível neste momento. O download continua normalmente.": [
+    "No ad is available right now. You can continue downloading normally.",
+    "No hay anuncios disponibles en este momento. Puedes continuar con la descarga normalmente."
+  ],
+  "Preparando anúncio...": [
+    "Preparing ad...",
+    "Preparando anuncio..."
+  ],
+  "Anúncio em exibição": [
+    "Ad playing",
+    "Anuncio en reproducción"
+  ],
+  "Assistir anúncio": [
+    "Watch ad",
+    "Ver anuncio"
+  ],
+  "Baixar sem anúncio": [
+    "Download without ad",
+    "Descargar sin anuncio"
+  ],
+  "XtoyTouch — Controles virtuais para Xbox Cloud Gaming": [
+    "XtoyTouch — Virtual controls for Xbox Cloud Gaming",
+    "XtoyTouch — Controles virtuales para Xbox Cloud Gaming"
+  ],
+  "Controles virtuais para Xbox Cloud Gaming no navegador, com HUDs por jogo, editor visual e um painel de ajustes pensado para uso durante a sessão.": [
+    "Virtual controls for Xbox Cloud Gaming in the browser, with per-game HUDs, a visual editor and a settings panel designed for use during a session.",
+    "Controles virtuales para Xbox Cloud Gaming en el navegador, con HUD por juego, editor visual y un panel de ajustes diseñado para usar durante la sesión."
+  ],
+  "Controles durante o jogo": [
+    "In-game controls",
+    "Controles durante el juego"
+  ],
+  "Use os controles virtuais sobre a transmissão e mantenha a jogabilidade acessível pelo toque.": [
+    "Use virtual controls over the stream and keep gameplay accessible by touch.",
+    "Usa controles virtuales sobre la transmisión y mantén el juego accesible mediante el tacto."
+  ],
+  "HUD do XtoyTouch durante uma sessão do Xbox Cloud Gaming": [
+    "XtoyTouch HUD during an Xbox Cloud Gaming session",
+    "HUD de XtoyTouch durante una sesión de Xbox Cloud Gaming"
+  ],
+  "Organize o layout do seu jeito": [
+    "Arrange the layout your way",
+    "Organiza el diseño a tu gusto"
+  ],
+  "Reposicione os controles e ajuste o HUD diretamente na tela antes de salvar o layout.": [
+    "Reposition controls and adjust the HUD directly on screen before saving the layout.",
+    "Reposiciona los controles y ajusta el HUD directamente en la pantalla antes de guardar el diseño."
+  ],
+  "Editor de HUD do XtoyTouch": [
+    "XtoyTouch HUD editor",
+    "Editor de HUD de XtoyTouch"
+  ],
+  "Ajustes em um só lugar": [
+    "Settings in one place",
+    "Ajustes en un solo lugar"
+  ],
+  "Acesse as opções do XtoyTouch sem sair da experiência de jogo.": [
+    "Access XtoyTouch options without leaving the game.",
+    "Accede a las opciones de XtoyTouch sin salir del juego."
+  ],
+  "Painel principal do XtoyTouch": [
+    "XtoyTouch main panel",
+    "Panel principal de XtoyTouch"
+  ],
+  "Licença MIT": [
+    "MIT license",
+    "Licencia MIT"
+  ],
+  "Instalar XtoyTouch": [
+    "Install XtoyTouch",
+    "Instalar XtoyTouch"
+  ],
+  "Como instalar": [
+    "How to install",
+    "Cómo instalar"
+  ],
+  "Requer um gerenciador de userscripts compatível. As atualizações automáticas dependem do suporte e das configurações do gerenciador instalado.": [
+    "Requires a compatible userscript manager. Automatic updates depend on the installed manager's support and settings.",
+    "Requiere un gestor de userscripts compatible. Las actualizaciones automáticas dependen de la compatibilidad y la configuración del gestor instalado."
+  ],
+  "Prévia do HUD do XtoyTouch durante uma sessão do Xbox Cloud Gaming": [
+    "Preview of the XtoyTouch HUD during an Xbox Cloud Gaming session",
+    "Vista previa del HUD de XtoyTouch durante una sesión de Xbox Cloud Gaming"
+  ],
+  "Feito para jogar pelo toque.": [
+    "Built for touch gameplay.",
+    "Diseñado para jugar con controles táctiles."
+  ],
+  "O essencial do XtoyTouch, sem ocupar a tela com informações desnecessárias.": [
+    "XtoyTouch essentials, without cluttering the screen with unnecessary information.",
+    "Lo esencial de XtoyTouch, sin ocupar la pantalla con información innecesaria."
+  ],
+  "HUD virtual": [
+    "Virtual HUD",
+    "HUD virtual"
+  ],
+  "Controles de toque sobre o streaming com perfis de HUD para diferentes jogos.": [
+    "Touch controls over the stream, with HUD profiles for different games.",
+    "Controles táctiles sobre la transmisión con perfiles de HUD para distintos juegos."
+  ],
+  "Editor de HUD": [
+    "HUD editor",
+    "Editor de HUD"
+  ],
+  "Mova, redimensione e organize os controles diretamente na área de jogo.": [
+    "Move, resize and arrange controls directly in the gameplay area.",
+    "Mueve, cambia el tamaño y organiza los controles directamente en el área de juego."
+  ],
+  "Painel de ajustes": [
+    "Settings panel",
+    "Panel de ajustes"
+  ],
+  "Configurações do script reunidas em uma interface própria e acessível durante o uso.": [
+    "Script settings in a dedicated interface accessible during use.",
+    "Configuración del script en una interfaz propia y accesible durante el uso."
+  ],
+  "Veja como funciona.": [
+    "See how it works.",
+    "Mira cómo funciona."
+  ],
+  "Capturas de tela do XtoyTouch": [
+    "XtoyTouch screenshots",
+    "Capturas de pantalla de XtoyTouch"
+  ],
+  "Três passos.": [
+    "Three steps.",
+    "Tres pasos."
+  ],
+  "Instale um gerenciador": [
+    "Install a manager",
+    "Instala un gestor"
+  ],
+  "Use um gerenciador compatível, como Tampermonkey, Violentmonkey ou Userscripts.": [
+    "Use a compatible manager, such as Tampermonkey, Violentmonkey or Userscripts.",
+    "Usa un gestor compatible, como Tampermonkey, Violentmonkey o Userscripts."
+  ],
+  "Abra o instalador": [
+    "Open the installer",
+    "Abre el instalador"
+  ],
+  "Toque em “Instalar XtoyTouch” e confirme a instalação no seu gerenciador.": [
+    "Tap “Install XtoyTouch” and confirm installation in your manager.",
+    "Pulsa «Instalar XtoyTouch» y confirma la instalación en tu gestor."
+  ],
+  "Abra o Xbox Cloud Gaming": [
+    "Open Xbox Cloud Gaming",
+    "Abre Xbox Cloud Gaming"
+  ],
+  "Com o script ativado, acesse o xCloud pelo navegador compatível.": [
+    "With the script enabled, open xCloud in a compatible browser.",
+    "Con el script activado, accede a xCloud desde un navegador compatible."
+  ],
+  "Novas versões sem reinstalar tudo.": [
+    "New versions without reinstalling everything.",
+    "Nuevas versiones sin reinstalar todo."
+  ],
+  "O XtoyTouch informa ao gerenciador onde consultar a versão atual e onde baixar o arquivo completo. Quando uma versão mais nova for publicada, gerenciadores compatíveis podem detectar a mudança e oferecer ou aplicar a atualização.": [
+    "XtoyTouch tells the manager where to check the current version and download the complete file. When a newer version is published, compatible managers can detect the change and offer or apply the update.",
+    "XtoyTouch indica al gestor dónde consultar la versión actual y descargar el archivo completo. Cuando se publique una versión más reciente, los gestores compatibles podrán detectar el cambio y ofrecer o aplicar la actualización."
+  ],
+  "Arquivo de atualização separado e leve": [
+    "Separate lightweight update file",
+    "Archivo de actualización independiente y ligero"
+  ],
+  "Endereço oficial e estável em xtoybox.cloud": [
+    "Stable official address at xtoybox.cloud",
+    "Dirección oficial y estable en xtoybox.cloud"
+  ],
+  "Mesmo nome e namespace para preservar a instalação": [
+    "Same name and namespace to preserve the installation",
+    "Mismo nombre y espacio de nombres para conservar la instalación"
+  ],
+  "Instalar versão": [
+    "Install version",
+    "Instalar versión"
+  ],
+  "Projeto independente.": [
+    "Independent project.",
+    "Proyecto independiente."
+  ],
+  "O XtoyTouch é um userscript independente para uso no navegador e não é afiliado, endossado ou patrocinado pela Microsoft ou Xbox.": [
+    "XtoyTouch is an independent browser userscript and is not affiliated with, endorsed or sponsored by Microsoft or Xbox.",
+    "XtoyTouch es un userscript independiente para navegadores y no está afiliado, respaldado ni patrocinado por Microsoft o Xbox."
+  ],
+  "Confira as novidades da nova versão do XTOYBOX!": [
+    "Check out what's new in XTOYBOX!",
+    "¡Descubre las novedades de XTOYBOX!"
+  ],
+  "Melhorias na proporção da imagem": [
+    "Aspect ratio improvements",
+    "Mejoras en la relación de aspecto"
+  ],
+  "Melhoramos o sistema de proporção após usuários relatarem que alguns modos estavam escondendo partes do HUD durante as partidas. Agora, a proporção foi aprimorada para oferecer uma melhor adaptação à tela do dispositivo. A única maneira de eliminar completamente as bordas continua sendo o modo de esticar a tela.": [
+    "We improved the aspect ratio system after users reported that some modes hid parts of the HUD during gameplay. The ratio now adapts better to the device screen. Stretch mode remains the only way to eliminate borders completely.",
+    "Mejoramos el sistema de relación de aspecto tras los informes de usuarios sobre modos que ocultaban partes del HUD durante las partidas. Ahora se adapta mejor a la pantalla del dispositivo. El modo de estirar la pantalla sigue siendo la única forma de eliminar por completo los bordes."
+  ],
+  "Melhorias nos controles virtuais e touch do Fortnite": [
+    "Fortnite virtual and touch control improvements",
+    "Mejoras en los controles virtuales y táctiles de Fortnite"
+  ],
+  "Otimizações nos controles virtuais e no sistema de toque nativo do Fortnite, reduzindo o input lag e melhorando o tempo de resposta para proporcionar uma jogabilidade mais fluida.": [
+    "Optimizations to Fortnite's virtual controls and native touch system, reducing input lag and improving response time for smoother gameplay.",
+    "Optimizaciones en los controles virtuales y el sistema táctil nativo de Fortnite, reduciendo el retraso de entrada y mejorando el tiempo de respuesta para una experiencia más fluida."
+  ],
+  "Melhorias no mouse e teclado": [
+    "Mouse and keyboard improvements",
+    "Mejoras en el ratón y teclado"
+  ],
+  "Aprimoramos o sistema de mouse e teclado, com melhorias no processamento dos comandos e redução do atraso de resposta dos toques e movimentos.": [
+    "We improved the mouse and keyboard system with better input processing and reduced response delay for touches and movement.",
+    "Mejoramos el sistema de ratón y teclado con un mejor procesamiento de comandos y menor retraso de respuesta a toques y movimientos."
+  ],
+  "Melhorias no microfone": [
+    "Microphone improvements",
+    "Mejoras en el micrófono"
+  ],
+  "Otimizações na qualidade do áudio do microfone, com redução de atrasos na transmissão da voz e melhor resposta durante as partidas.": [
+    "Microphone audio quality optimizations, with lower voice transmission latency and better response during gameplay.",
+    "Optimizaciones en la calidad de audio del micrófono, con menor latencia en la transmisión de voz y mejor respuesta durante las partidas."
+  ],
+  "Otimizações no sistema Android": [
+    "Android system optimizations",
+    "Optimizaciones del sistema Android"
+  ],
+  "Melhorias na compatibilidade com versões mais antigas do Android, além de otimizações gerais no funcionamento e na estabilidade do aplicativo.": [
+    "Better compatibility with older Android versions, plus general app performance and stability optimizations.",
+    "Mejor compatibilidad con versiones anteriores de Android, además de optimizaciones generales del funcionamiento y la estabilidad de la aplicación."
+  ],
+  "Melhorias na qualidade do streaming": [
+    "Streaming quality improvements",
+    "Mejoras en la calidad de transmisión"
+  ],
+  "Otimizações para melhorar a qualidade, a fluidez e a experiência geral durante as sessões de streaming.": [
+    "Optimizations to improve quality, smoothness and the overall streaming experience.",
+    "Optimizaciones para mejorar la calidad, la fluidez y la experiencia general durante las sesiones de transmisión."
+  ],
+  "Nova função: gravação de clipes": [
+    "New feature: clip recording",
+    "Nueva función: grabación de clips"
+  ],
+  "Agora você pode gravar suas partidas diretamente pelo XTOYBOX! A nova função permite capturar o vídeo da jogatina, o áudio do jogo e também o áudio do microfone, incluindo a voz dos seus amigos durante as partidas.": [
+    "You can now record your games directly in XTOYBOX! Capture gameplay video, game audio and microphone audio, including your friends' voices during matches.",
+    "¡Ahora puedes grabar tus partidas directamente en XTOYBOX! La nueva función captura el vídeo, el audio del juego y el audio del micrófono, incluidas las voces de tus amigos durante las partidas."
+  ],
+  "Teste a nova versão!": [
+    "Try the new version!",
+    "¡Prueba la nueva versión!"
+  ],
+  "Experimente todas as novidades do XTOYBOX 2.1.0. Caso encontre qualquer tipo de bug ou problema, pedimos que reporte para que possamos investigar e melhorar ainda mais o aplicativo.": [
+    "Try everything new in XTOYBOX 2.1.0. If you encounter a bug or issue, please report it so we can investigate and improve the app further.",
+    "Prueba todas las novedades de XTOYBOX 2.1.0. Si encuentras un error o problema, avísanos para que podamos investigarlo y seguir mejorando la aplicación."
+  ],
+  "Obrigado a todos que continuam acompanhando o projeto!": [
+    "Thanks to everyone who continues to follow the project!",
+    "¡Gracias a todos los que siguen acompañando el proyecto!"
+  ],
+  "Notas sem tradução são exibidas no idioma original.": [
+    "Untranslated notes are shown in their original language.",
+    "Las notas sin traducción se muestran en su idioma original."
+  ],
+  "Idioma": [
+    "Language",
+    "Idioma"
+  ],
+  "Continuar em português": [
+    "Continue in Portuguese",
+    "Continuar en portugués"
+  ],
+  "Continuar neste idioma": [
+    "Keep this language",
+    "Continuar en este idioma"
+  ],
+  "Ver em português": [
+    "View in Portuguese",
+    "Ver en portugués"
+  ],
+  "Ver em inglês": [
+    "View in English",
+    "Ver en inglés"
+  ],
+  "Ver em espanhol": [
+    "View in Spanish",
+    "Ver en español"
+  ],
+  "Principal": [
+    "Main",
+    "Principal"
+  ],
+  "O XTOYBOX é um projeto independente, sem afiliação com a Microsoft ou o Xbox.": [
+    "XTOYBOX is an independent project, not affiliated with Microsoft or Xbox.",
+    "XTOYBOX es un proyecto independiente, sin afiliación con Microsoft ni Xbox."
+  ],
+  "Os arquivos são publicados na": [
+    "The files are published in the",
+    "Los archivos se publican en la"
+  ],
+  "Release oficial no GitHub": [
+    "official release on GitHub",
+    "versión oficial en GitHub"
+  ],
+  "Confira a origem e o SHA-256 do APK": [
+    "Check the APK source and SHA-256",
+    "Comprueba el origen y SHA-256 del APK"
+  ],
+  "Baixar APK para Android": [
+    "Download APK for Android",
+    "Descargar APK para Android"
+  ],
+  "Baixar IPA para iOS": [
+    "Download IPA for iOS",
+    "Descargar IPA para iOS"
+  ],
+  "(celular e TV Box): versão": [
+    "(phone and TV box): version",
+    "(móvil y TV Box): versión"
+  ],
+  "(iPhone): versão": [
+    "(iPhone): version",
+    "(iPhone): versión"
+  ],
+  "publicada em": [
+    "released on",
+    "publicada el"
+  ],
+  "avisos de versões e dúvidas.": [
+    "release announcements and support.",
+    "avisos de versiones y consultas."
+  ],
+  "Instale um gerenciador: use um gerenciador compatível, como Tampermonkey, Violentmonkey ou Userscripts.": [
+    "Install a manager: use a compatible manager, such as Tampermonkey, Violentmonkey or Userscripts.",
+    "Instala un gestor: usa un gestor compatible, como Tampermonkey, Violentmonkey o Userscripts."
+  ],
+  "Abra o instalador: toque em “Instalar XtoyTouch” e confirme a instalação no seu gerenciador.": [
+    "Open the installer: tap “Install XtoyTouch” and confirm installation in your manager.",
+    "Abre el instalador: pulsa «Instalar XtoyTouch» y confirma la instalación en tu gestor."
+  ],
+  "Abra o Xbox Cloud Gaming: com o script ativado, acesse o xCloud pelo navegador compatível.": [
+    "Open Xbox Cloud Gaming: with the script enabled, open xCloud in a compatible browser.",
+    "Abre Xbox Cloud Gaming: con el script activado, accede a xCloud desde un navegador compatible."
+  ],
+  "XTOYBOX para Android": [
+    "XTOYBOX for Android",
+    "XTOYBOX para Android"
+  ],
+  "XTOYBOX para iOS": [
+    "XTOYBOX for iOS",
+    "XTOYBOX para iOS"
+  ],
+  "Cliente independente para Xbox Cloud Gaming e Remote Play do console Xbox em celulares e TV Box Android.": [
+    "Independent client for Xbox Cloud Gaming and Remote Play from an Xbox console on Android phones and TV boxes.",
+    "Cliente independiente para Xbox Cloud Gaming y Remote Play de una consola Xbox en móviles y TV Box con Android."
+  ],
+  "Cliente independente para Xbox Cloud Gaming no iPhone, distribuído como arquivo IPA.": [
+    "Independent client for Xbox Cloud Gaming on iPhone, distributed as an IPA file.",
+    "Cliente independiente para Xbox Cloud Gaming en iPhone, distribuido como archivo IPA."
+  ],
+  "Android 8.0 ou superior": [
+    "Android 8.0 or later",
+    "Android 8.0 o superior"
+  ]
+}

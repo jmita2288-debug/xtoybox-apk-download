@@ -1,6 +1,6 @@
 {
   "installCommand": "npm install",
-  "buildCommand": "node scripts/build-xtoytouch.mjs && npx vite build --config vite.config.vercel.ts && node scripts/generate-route-html.mjs",
+  "buildCommand": "node scripts/build-xtoytouch.mjs && npx vite build --config vite.config.vercel.ts && node scripts/generate-route-html.mjs && node scripts/test-i18n.mjs",
   "outputDirectory": "dist",
   "ignoreCommand": "node scripts/ignore-vercel-build.js",
   "headers": [
@@ -57,11 +57,82 @@
     }
   ],
   "rewrites": [
-    { "source": "/downloads", "destination": "/downloads/index.html" },
-    { "source": "/xtoytouch", "destination": "/xtoytouch/index.html" },
-    { "source": "/seguranca-download", "destination": "/seguranca-download/index.html" },
-    { "source": "/privacidade", "destination": "/privacidade/index.html" },
-    { "source": "/termos", "destination": "/termos/index.html" },
+    {
+      "source": "/downloads",
+      "destination": "/downloads/index.html"
+    },
+    {
+      "source": "/xtoytouch",
+      "destination": "/xtoytouch/index.html"
+    },
+    {
+      "source": "/seguranca-download",
+      "destination": "/seguranca-download/index.html"
+    },
+    {
+      "source": "/privacidade",
+      "destination": "/privacidade/index.html"
+    },
+    {
+      "source": "/termos",
+      "destination": "/termos/index.html"
+    },
+    {
+      "source": "/en",
+      "destination": "/en/index.html"
+    },
+    {
+      "source": "/en/",
+      "destination": "/en/index.html"
+    },
+    {
+      "source": "/en/downloads",
+      "destination": "/en/downloads/index.html"
+    },
+    {
+      "source": "/en/xtoytouch",
+      "destination": "/en/xtoytouch/index.html"
+    },
+    {
+      "source": "/en/seguranca-download",
+      "destination": "/en/seguranca-download/index.html"
+    },
+    {
+      "source": "/en/privacidade",
+      "destination": "/en/privacidade/index.html"
+    },
+    {
+      "source": "/en/termos",
+      "destination": "/en/termos/index.html"
+    },
+    {
+      "source": "/es",
+      "destination": "/es/index.html"
+    },
+    {
+      "source": "/es/",
+      "destination": "/es/index.html"
+    },
+    {
+      "source": "/es/downloads",
+      "destination": "/es/downloads/index.html"
+    },
+    {
+      "source": "/es/xtoytouch",
+      "destination": "/es/xtoytouch/index.html"
+    },
+    {
+      "source": "/es/seguranca-download",
+      "destination": "/es/seguranca-download/index.html"
+    },
+    {
+      "source": "/es/privacidade",
+      "destination": "/es/privacidade/index.html"
+    },
+    {
+      "source": "/es/termos",
+      "destination": "/es/termos/index.html"
+    },
     {
       "source": "/(.*)",
       "destination": "/index.html"

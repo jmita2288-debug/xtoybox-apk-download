@@ -1,3 +1,5 @@
+import { usePageMetadata } from "@/lib/page-metadata";
+import { t, getLocale, localPath, hasTranslation } from "@/lib/i18n";
 import { useEffect, useState } from "react";
 import { Check, Gamepad2, Info, Move, Play, Puzzle, Scale, SlidersHorizontal, Tag, Download } from "lucide-react";
 import hudImage from "../assets/screens/xtoytouch-hud.webp";
@@ -14,38 +16,34 @@ const previews = [
     src: hudImage,
     width: 1100,
     height: 618,
-    title: "Controles durante o jogo",
-    description: "Use os controles virtuais sobre a transmissão e mantenha a jogabilidade acessível pelo toque.",
-    alt: "HUD do XtoyTouch durante uma sessão do Xbox Cloud Gaming",
+    title: t("Controles durante o jogo"),
+    description: t("Use os controles virtuais sobre a transmissão e mantenha a jogabilidade acessível pelo toque."),
+    alt: t("HUD do XtoyTouch durante uma sessão do Xbox Cloud Gaming"),
   },
   {
     src: editorImage,
     width: 1100,
     height: 618,
-    title: "Organize o layout do seu jeito",
-    description: "Reposicione os controles e ajuste o HUD diretamente na tela antes de salvar o layout.",
-    alt: "Editor de HUD do XtoyTouch",
+    title: t("Organize o layout do seu jeito"),
+    description: t("Reposicione os controles e ajuste o HUD diretamente na tela antes de salvar o layout."),
+    alt: t("Editor de HUD do XtoyTouch"),
   },
   {
     src: panelImage,
     width: 300,
     height: 402,
-    title: "Ajustes em um só lugar",
-    description: "Acesse as opções do XtoyTouch sem sair da experiência de jogo.",
-    alt: "Painel principal do XtoyTouch",
+    title: t("Ajustes em um só lugar"),
+    description: t("Acesse as opções do XtoyTouch sem sair da experiência de jogo."),
+    alt: t("Painel principal do XtoyTouch"),
   },
 ] as const;
 
 export function XtoyTouchPage() {
   const [version, setVersion] = useState(FALLBACK_VERSION);
 
-  useEffect(() => {
-    const previousTitle = document.title;
-    const canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
-    const previousCanonical = canonical?.href;
+  usePageMetadata(t("XtoyTouch — Controles virtuais para Xbox Cloud Gaming"), t("Controles virtuais para Xbox Cloud Gaming no navegador, com HUDs por jogo, editor visual e um painel de ajustes pensado para uso durante a sessão."), "/xtoytouch");
 
-    document.title = "XtoyTouch — Controles virtuais para Xbox Cloud Gaming";
-    if (canonical) canonical.href = "https://xtoybox.cloud/xtoytouch";
+  useEffect(() => {
 
     fetch("/xtoytouch/XtoyTouch.meta.js", { cache: "no-store" })
       .then((response) => (response.ok ? response.text() : Promise.reject(new Error("metadata"))))
@@ -57,10 +55,6 @@ export function XtoyTouchPage() {
         // A versão de fallback mantém a página funcional caso o metadata ainda não esteja disponível.
       });
 
-    return () => {
-      document.title = previousTitle;
-      if (canonical && previousCanonical) canonical.href = previousCanonical;
-    };
   }, []);
 
   return (
@@ -71,69 +65,68 @@ export function XtoyTouchPage() {
             <PageHead
               Icon={Gamepad2}
               title="XtoyTouch"
-              lede="Controles virtuais para Xbox Cloud Gaming no navegador, com HUDs por jogo, editor visual e um painel de ajustes pensado para uso durante a sessão."
+              lede={t("Controles virtuais para Xbox Cloud Gaming no navegador, com HUDs por jogo, editor visual e um painel de ajustes pensado para uso durante a sessão.")}
             />
             <div className="xtt-version">
               <span>
                 <Tag className="xt-i" aria-hidden="true" />
-                Versão <b>{version}</b>
+                {t("Versão") + " "} <b>{version}</b>
               </span>
               <span>
                 <Scale className="xt-i" aria-hidden="true" />
-                Licença MIT
+                {t("Licença MIT")}
               </span>
             </div>
             <div className="xt-cta">
-              <DownloadButton href={INSTALL_URL}>Instalar XtoyTouch</DownloadButton>
+              <DownloadButton href={INSTALL_URL}>{t("Instalar XtoyTouch")}</DownloadButton>
               <a className="xt-link" href="#como-instalar">
-                Como instalar
+                {t("Como instalar")}
               </a>
             </div>
             <p className="xt-fine">
-              Requer um gerenciador de userscripts compatível. As atualizações automáticas dependem do suporte e das
-              configurações do gerenciador instalado.
+              {t("Requer um gerenciador de userscripts compatível. As atualizações automáticas dependem do suporte e das configurações do gerenciador instalado.")}
             </p>
           </div>
           <div className="xt-device">
-            <img src={hudImage} width={1100} height={618} alt="Prévia do HUD do XtoyTouch durante uma sessão do Xbox Cloud Gaming" />
+            <img src={hudImage} width={1100} height={618} alt={t("Prévia do HUD do XtoyTouch durante uma sessão do Xbox Cloud Gaming")} />
           </div>
         </div>
 
         <section className="xtt-sec">
           <h2 className="xt-h2" data-reveal>
-            Feito para jogar pelo toque.
+            {t("Feito para jogar pelo toque.")}
           </h2>
-          <p className="xtt-lede2">O essencial do XtoyTouch, sem ocupar a tela com informações desnecessárias.</p>
+          <p className="xtt-lede2">{t("O essencial do XtoyTouch, sem ocupar a tela com informações desnecessárias.")}</p>
           <div className="xtt-feat">
             <div data-reveal>
               <span className="xtt-ico" aria-hidden="true">
                 <Gamepad2 className="xt-i" />
               </span>
-              <h3 className="xt-h3">HUD virtual</h3>
-              <p>Controles de toque sobre o streaming com perfis de HUD para diferentes jogos.</p>
+              <h3 className="xt-h3">{t("HUD virtual")}</h3>
+              <p>{t("Controles de toque sobre o streaming com perfis de HUD para diferentes jogos.")}</p>
             </div>
             <div data-reveal>
               <span className="xtt-ico" aria-hidden="true">
                 <Move className="xt-i" />
               </span>
-              <h3 className="xt-h3">Editor de HUD</h3>
-              <p>Mova, redimensione e organize os controles diretamente na área de jogo.</p>
+              <h3 className="xt-h3">{t("Editor de HUD")}</h3>
+              <p>{t("Mova, redimensione e organize os controles diretamente na área de jogo.")}</p>
             </div>
             <div data-reveal>
               <span className="xtt-ico" aria-hidden="true">
                 <SlidersHorizontal className="xt-i" />
               </span>
-              <h3 className="xt-h3">Painel de ajustes</h3>
-              <p>Configurações do script reunidas em uma interface própria e acessível durante o uso.</p>
+              <h3 className="xt-h3">{t("Painel de ajustes")}</h3>
+              <p>{t("Configurações do script reunidas em uma interface própria e acessível durante o uso.")}</p>
             </div>
           </div>
         </section>
 
         <section className="xtt-sec">
           <h2 className="xt-h2" data-reveal>
-            Veja como funciona.
+            {t("Veja como funciona.")}
           </h2>
-          <div className="xtt-shots" tabIndex={0} role="group" aria-label="Capturas de tela do XtoyTouch">
+          <div className="xtt-shots" tabIndex={0} role="group" aria-label={t("Capturas de tela do XtoyTouch")}>
             {previews.map((preview) => (
               <figure key={preview.title}>
                 <img
@@ -156,59 +149,56 @@ export function XtoyTouchPage() {
         <section id="como-instalar" className="xtt-sec">
           <div className="xtt-inst">
             <div data-reveal>
-              <h2 className="xt-h2">Três passos.</h2>
+              <h2 className="xt-h2">{t("Três passos.")}</h2>
               <ol className="xt-steps">
                 <li>
                   <Puzzle className="xt-i xt-steps__ico" aria-hidden="true" />
                   <span>
-                    Instale um gerenciador
-                    <small>Use um gerenciador compatível, como Tampermonkey, Violentmonkey ou Userscripts.</small>
+                    {t("Instale um gerenciador")}
+                    <small>{t("Use um gerenciador compatível, como Tampermonkey, Violentmonkey ou Userscripts.")}</small>
                   </span>
                 </li>
                 <li>
                   <Download className="xt-i xt-steps__ico" aria-hidden="true" />
                   <span>
-                    Abra o instalador
-                    <small>Toque em “Instalar XtoyTouch” e confirme a instalação no seu gerenciador.</small>
+                    {t("Abra o instalador")}
+                    <small>{t("Toque em “Instalar XtoyTouch” e confirme a instalação no seu gerenciador.")}</small>
                   </span>
                 </li>
                 <li>
                   <Play className="xt-i xt-steps__ico" aria-hidden="true" />
                   <span>
-                    Abra o Xbox Cloud Gaming
-                    <small>Com o script ativado, acesse o xCloud pelo navegador compatível.</small>
+                    {t("Abra o Xbox Cloud Gaming")}
+                    <small>{t("Com o script ativado, acesse o xCloud pelo navegador compatível.")}</small>
                   </span>
                 </li>
               </ol>
             </div>
             <aside className="xtt-upd xt-card" data-reveal>
-              <h3 className="xt-h3">Novas versões sem reinstalar tudo.</h3>
+              <h3 className="xt-h3">{t("Novas versões sem reinstalar tudo.")}</h3>
               <p>
-                O XtoyTouch informa ao gerenciador onde consultar a versão atual e onde baixar o arquivo completo.
-                Quando uma versão mais nova for publicada, gerenciadores compatíveis podem detectar a mudança e oferecer
-                ou aplicar a atualização.
+                {t("O XtoyTouch informa ao gerenciador onde consultar a versão atual e onde baixar o arquivo completo. Quando uma versão mais nova for publicada, gerenciadores compatíveis podem detectar a mudança e oferecer ou aplicar a atualização.")}
               </p>
               <ul className="xtt-checks">
                 <li>
-                  <Check /> Arquivo de atualização separado e leve
+                  <Check /> {" " + t("Arquivo de atualização separado e leve")}
                 </li>
                 <li>
-                  <Check /> Endereço oficial e estável em xtoybox.cloud
+                  <Check /> {" " + t("Endereço oficial e estável em xtoybox.cloud")}
                 </li>
                 <li>
-                  <Check /> Mesmo nome e namespace para preservar a instalação
+                  <Check /> {" " + t("Mesmo nome e namespace para preservar a instalação")}
                 </li>
               </ul>
               <DownloadButton full href={INSTALL_URL}>
-                Instalar versão {version}
+                {t("Instalar versão") + " "} {version}
               </DownloadButton>
             </aside>
           </div>
           <p className="xt-note xtt-note" data-reveal>
             <Info className="xt-i" aria-hidden="true" />
             <span>
-              <b>Projeto independente.</b> O XtoyTouch é um userscript independente para uso no navegador e não é
-              afiliado, endossado ou patrocinado pela Microsoft ou Xbox.
+              <b>{t("Projeto independente.")}</b> {" " + t("O XtoyTouch é um userscript independente para uso no navegador e não é afiliado, endossado ou patrocinado pela Microsoft ou Xbox.")}
             </span>
           </p>
         </section>

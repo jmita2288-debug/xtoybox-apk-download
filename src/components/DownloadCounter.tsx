@@ -1,3 +1,4 @@
+import { t, getLocale, localPath, hasTranslation } from "@/lib/i18n";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { fetchApkMetadata } from "@/lib/apkMetadata";
@@ -19,7 +20,7 @@ type PendingDownloadCount = {
 };
 
 function formatDownloads(value: number) {
-  return new Intl.NumberFormat("pt-BR", { maximumFractionDigits: 0 }).format(value);
+  return new Intl.NumberFormat(getLocale(), { maximumFractionDigits: 0 }).format(value);
 }
 
 function readPendingDownloadCount(): PendingDownloadCount | null {
@@ -298,11 +299,11 @@ export function DownloadCounter() {
       className="xt-count"
       data-in={seen ? "true" : "false"}
       data-loading={loading ? "true" : undefined}
-      aria-label="Total de downloads realizados"
+      aria-label={t("Total de downloads realizados")}
     >
       <i className="xt-count__rule" aria-hidden="true" />
       <div className="xt-count__grid">
-        <p className="xt-count__label">Downloads realizados</p>
+        <p className="xt-count__label">{t("Downloads realizados")}</p>
         <p className="xt-count__value" aria-hidden="true">
           {loading
             ? "0"
@@ -319,14 +320,14 @@ export function DownloadCounter() {
                 )}
         </p>
         <span className="xt-sr" role="status">
-          {loading ? "" : `${formatDownloads(targetValue)} downloads realizados`}
+          {loading ? "" : t("{count} downloads realizados", { count: formatDownloads(targetValue) })}
         </span>
         <p className="xt-count__note">
           {loading
-            ? "Carregando a contagem atual..."
+            ? t("Carregando a contagem atual...")
             : breakdown
-              ? `Android ${formatDownloads(breakdown.android)} · iOS ${formatDownloads(breakdown.ios)}. Total registrado pelas releases oficiais.`
-              : "Total registrado pelo site e pelas releases oficiais."}
+              ? t("Android {android} · iOS {ios}. Total registrado pelas releases oficiais.", { android: formatDownloads(breakdown.android), ios: formatDownloads(breakdown.ios) })
+              : t("Total registrado pelo site e pelas releases oficiais.")}
         </p>
       </div>
     </aside>,

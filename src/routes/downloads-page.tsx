@@ -1,3 +1,4 @@
+import { t, getLocale, localPath, hasTranslation } from "@/lib/i18n";
 import { useEffect, useState } from "react";
 import { ChevronRight } from "lucide-react";
 import logo from "@/assets/logo-x.webp";
@@ -34,8 +35,8 @@ export function DownloadsPage() {
   const [apkMetadata, setApkMetadata] = useState<ApkMetadata>(() => createFallbackApkMetadata());
 
   usePageMetadata(
-    "Downloads — XTOYBOX para Android e iOS",
-    "Última versão do XTOYBOX para Android (APK) e iPhone (IPA), com notas da versão e verificação do SHA-256.",
+    t("Downloads — XTOYBOX para Android e iOS"),
+    t("Última versão do XTOYBOX para Android (APK) e iPhone (IPA), com notas da versão e verificação do SHA-256."),
     "/downloads",
   );
 
@@ -69,43 +70,43 @@ export function DownloadsPage() {
   return (
     <SiteShell page="downloads">
       <div className="xt-wrap xt-page">
-        <a className="xt-crumb" href="/">
+        <a className="xt-crumb" href={localPath("/")}>
           <ChevronRight className="xt-i" />
-          Início
+          {t("Início")}
         </a>
 
         <div className="xt-apphead">
           <img className="xt-apphead__icon xt-appr__icon--logo" src={logo} width={104} height={104} alt="" />
           <div>
             <h1 translate="no">XTOYBOX</h1>
-            <p>Remote Play e jogos compatíveis na nuvem.</p>
+            <p>{t("Remote Play e jogos compatíveis na nuvem.")}</p>
           </div>
-          <DownloadButton href="/api/download">Baixar APK</DownloadButton>
+          <DownloadButton href="/api/download">{t("Baixar APK")}</DownloadButton>
         </div>
 
         <dl className="xt-specs">
           <div>
-            <dt>Versão atual</dt>
+            <dt>{t("Versão atual")}</dt>
             <dd translate="no">{apkMetadata.versionName}</dd>
           </div>
           <div>
-            <dt>Tamanho</dt>
-            <dd>{apkMetadata.apkSizeFormatted ?? "Indisponível"}</dd>
+            <dt>{t("Tamanho")}</dt>
+            <dd>{apkMetadata.apkSizeFormatted ?? t("Indisponível")}</dd>
           </div>
           <div>
-            <dt>Compatível com</dt>
-            <dd>Android e TV Box</dd>
+            <dt>{t("Compatível com")}</dt>
+            <dd>{t("Android e TV Box")}</dd>
           </div>
           <div>
-            <dt>Atualizado em</dt>
-            <dd>{releaseDate ?? "Indisponível"}</dd>
+            <dt>{t("Atualizado em")}</dt>
+            <dd>{releaseDate ?? t("Indisponível")}</dd>
           </div>
         </dl>
 
         <h2 className="xt-h2 xt-h2--sm" style={{ marginTop: 0 }}>
-          Capturas de tela
+          {t("Capturas de tela")}
         </h2>
-        <div className="xt-rail xt-shots-page" tabIndex={0} role="group" aria-label="Capturas de tela do aplicativo">
+        <div className="xt-rail xt-shots-page" tabIndex={0} role="group" aria-label={t("Capturas de tela do aplicativo")}>
           {galleryScreens.map((screen) => (
             <figure key={screen.label}>
               <img src={screen.src} width={420} height={746} alt={screen.alt} loading="lazy" decoding="async" />
@@ -121,23 +122,24 @@ export function DownloadsPage() {
           <div>
             {apkMetadata.releaseNotes.length > 0 ? (
               <>
-                <h2 className="xt-h2 xt-h2--sm">Notas da versão</h2>
+                <h2 className="xt-h2 xt-h2--sm">{t("Notas da versão")}</h2>
                 <details className="xt-notes">
                   <summary>
-                    O que mudou na {apkMetadata.versionName}
+                    {t("O que mudou na") + " "} {apkMetadata.versionName}
                     <ChevronRight className="xt-i" />
                   </summary>
                   <div>
+                    {getLocale() !== "pt-BR" && apkMetadata.releaseNotes.some((note) => !hasTranslation(note)) && <p>{t("Notas sem tradução são exibidas no idioma original.")}</p>}
                     {apkMetadata.releaseNotes.map((note) => (
-                      <p key={note}>{note}</p>
+                      <p key={note} lang={hasTranslation(note) ? undefined : "pt-BR"}>{t(note)}</p>
                     ))}
                   </div>
                 </details>
               </>
             ) : null}
             <p>
-              <a className="xt-link" href="/seguranca-download">
-                Conferir origem e SHA-256 do APK
+              <a className="xt-link" href={localPath("/seguranca-download")}>
+                {t("Conferir origem e SHA-256 do APK")}
               </a>
             </p>
           </div>
@@ -153,19 +155,19 @@ export function DownloadsPage() {
                     <DownloadButton
                       variant="secondary"
                       href={IOS_DOWNLOAD_URL}
-                      aria-label={`Baixar XTOYBOX para iOS, versão ${iosRelease.version} (arquivo IPA)`}
+                      aria-label={t("Baixar XTOYBOX para iOS, versão {version} (arquivo IPA)", { version: iosRelease.version })}
                     >
-                      Baixar IPA
+                      {t("Baixar IPA")}
                     </DownloadButton>
                   </li>
                 </ul>
                 <p className="xt-empty">
-                  Arquivo IPA para instalação fora da App Store
-                  {iosReleaseDate ? `, atualizado em ${iosReleaseDate}` : ""}.
+                  {t("Arquivo IPA para instalação fora da App Store")}
+                  {iosReleaseDate ? t(", atualizado em {date}", { date: iosReleaseDate }) : ""}.
                 </p>
               </>
             ) : (
-              <p className="xt-empty">Nenhuma versão iOS publicada no momento.</p>
+              <p className="xt-empty">{t("Nenhuma versão iOS publicada no momento.")}</p>
             )}
           </div>
         </div>
