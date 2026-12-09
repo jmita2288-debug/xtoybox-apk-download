@@ -1,0 +1,322 @@
+{
+  "4 de dezembro de 2026": [
+    "December 4, 2026",
+    "4 de diciembre de 2026"
+  ],
+  "Nesta página": [
+    "On this page",
+    "En esta página"
+  ],
+  "Seção {index}": [
+    "Section {index}",
+    "Sección {index}"
+  ],
+  "Política de Privacidade — XTOYBOX": [
+    "Privacy Policy — XTOYBOX",
+    "Política de Privacidad — XTOYBOX"
+  ],
+  "Como os apps XTOYBOX para Android e iOS e o site tratam login Microsoft, tokens, dados da conta Xbox, curtidas, permissões e anúncios.": [
+    "How the XTOYBOX Android and iOS apps and website handle Microsoft sign-in, tokens, Xbox account data, likes, permissions and advertising.",
+    "Cómo las aplicaciones XTOYBOX para Android e iOS y el sitio gestionan el inicio de sesión de Microsoft, tokens, datos de la cuenta Xbox, me gusta, permisos y anuncios."
+  ],
+  "Política de Privacidade": [
+    "Privacy Policy",
+    "Política de Privacidad"
+  ],
+  "O que os apps acessam, o que fica no seu aparelho e o que o site recebe.": [
+    "What the apps access, what stays on your device and what the website receives.",
+    "A qué acceden las aplicaciones, qué permanece en tu dispositivo y qué recibe el sitio."
+  ],
+  "Em resumo": [
+    "In brief",
+    "En resumen"
+  ],
+  "Sua senha da Microsoft é digitada só nas páginas da Microsoft: o XTOYBOX não a recebe nem a guarda. Os tokens de acesso emitidos após o login ficam no armazenamento seguro do aparelho. Os apps não têm SDKs de análise, rastreamento ou anúncios, e o projeto não vende dados.": [
+    "Your Microsoft password is entered only on Microsoft pages: XTOYBOX neither receives nor stores it. Access tokens issued after sign-in remain in the device's secure storage. The apps have no analytics, tracking or advertising SDKs, and the project does not sell data.",
+    "Tu contraseña de Microsoft se introduce solo en las páginas de Microsoft: XTOYBOX no la recibe ni la almacena. Los tokens de acceso emitidos tras iniciar sesión permanecen en el almacenamiento seguro del dispositivo. Las aplicaciones no tienen SDK de análisis, seguimiento ni publicidad, y el proyecto no vende datos."
+  ],
+  "1. Abrangência": [
+    "1. Scope",
+    "1. Alcance"
+  ],
+  "Esta política vale para o app XTOYBOX para Android (celular e TV Box), para o app XTOYBOX para iOS (iPhone) e para o site xtoybox.cloud.": [
+    "This policy applies to the XTOYBOX Android app (phones and TV boxes), the XTOYBOX iOS app (iPhone) and the xtoybox.cloud website.",
+    "Esta política se aplica a la aplicación XTOYBOX para Android (móviles y TV Box), a la aplicación XTOYBOX para iOS (iPhone) y al sitio xtoybox.cloud."
+  ],
+  "2. Login e tokens": [
+    "2. Sign-in and tokens",
+    "2. Inicio de sesión y tokens"
+  ],
+  "O login acontece nos fluxos de autorização da Microsoft. Depois dele, o app recebe tokens de acesso (Microsoft, Xbox Live e streaming) e os usa para falar com os serviços do Xbox. Os tokens não são a sua senha, mas dão acesso à conta. Por isso ficam no armazenamento seguro do sistema: Android Keystore (criptografia AES-GCM) no Android e Keychain no iPhone. O app os remove quando você sai da conta.": [
+    "Sign-in takes place through Microsoft's authorization flows. After sign-in, the app receives access tokens (Microsoft, Xbox Live and streaming) and uses them to communicate with Xbox services. Tokens are not your password, but grant account access. They are therefore kept in secure system storage: Android Keystore (AES-GCM encryption) on Android and Keychain on iPhone. The app removes them when you sign out.",
+    "El inicio de sesión se realiza mediante los flujos de autorización de Microsoft. Después, la aplicación recibe tokens de acceso (Microsoft, Xbox Live y streaming) y los usa para comunicarse con los servicios de Xbox. Los tokens no son tu contraseña, pero permiten acceder a la cuenta. Por eso se guardan en el almacenamiento seguro del sistema: Android Keystore (cifrado AES-GCM) en Android y Keychain en iPhone. La aplicación los elimina al cerrar sesión."
+  ],
+  "3. Dados da conta Xbox": [
+    "3. Xbox account data",
+    "3. Datos de la cuenta Xbox"
+  ],
+  "Conforme a tela usada, o app consulta nos serviços da Microsoft: Gamertag, nome de exibição, foto, Gamerscore e o identificador da conta (XUID); biblioteca, catálogo e conquistas; o saldo de tempo do Xbox Cloud Gaming; e, no Android, os consoles da conta para o Remote Play. Essas consultas vão do aparelho direto para a Microsoft, sem passar por servidores do XTOYBOX. A única exceção são as curtidas (item 5).": [
+    "Depending on the screen used, the app retrieves the following from Microsoft services: Gamertag, display name, picture, Gamerscore and account identifier (XUID); library, catalog and achievements; Xbox Cloud Gaming time balance; and, on Android, the account's consoles for Remote Play. These requests go directly from the device to Microsoft without passing through XTOYBOX servers. The only exception is likes (section 5).",
+    "Según la pantalla utilizada, la aplicación consulta en los servicios de Microsoft: Gamertag, nombre visible, foto, Gamerscore e identificador de cuenta (XUID); biblioteca, catálogo y logros; saldo de tiempo de Xbox Cloud Gaming; y, en Android, las consolas de la cuenta para Remote Play. Estas consultas van directamente del dispositivo a Microsoft, sin pasar por servidores de XTOYBOX. La única excepción son los me gusta (apartado 5)."
+  ],
+  "4. O que fica no aparelho": [
+    "4. What stays on the device",
+    "4. Qué permanece en el dispositivo"
+  ],
+  "Preferências (vídeo, áudio, controles, tema e idioma), caches de jogos e consoles que deixam o app mais rápido, as imagens escolhidas para personalizar o perfil e os clipes que você gravar ficam no aparelho e não são enviados ao projeto. Limpar os dados do app ou desinstalá-lo remove as preferências e os caches.": [
+    "Preferences (video, audio, controls, theme and language), game and console caches that speed up the app, images selected to customize your profile and clips you record stay on the device and are not sent to the project. Clearing app data or uninstalling the app removes preferences and caches.",
+    "Las preferencias (vídeo, audio, controles, tema e idioma), las cachés de juegos y consolas que agilizan la aplicación, las imágenes elegidas para personalizar el perfil y los clips que grabes permanecen en el dispositivo y no se envían al proyecto. Borrar los datos de la aplicación o desinstalarla elimina las preferencias y las cachés."
+  ],
+  "5. O que o app envia ao site XTOYBOX": [
+    "5. What the app sends to the XTOYBOX website",
+    "5. Qué envía la aplicación al sitio XTOYBOX"
+  ],
+  "Verificação de atualização.": [
+    "Update check.",
+    "Comprobación de actualizaciones."
+  ],
+  "O app lê o arquivo público com a versão mais recente (latest.json no Android, latest-ios.json no iPhone). Nenhum dado da conta é enviado.": [
+    "The app reads the public file with the latest version (latest.json on Android, latest-ios.json on iPhone). No account data is sent.",
+    "La aplicación lee el archivo público con la versión más reciente (latest.json en Android, latest-ios.json en iPhone). No se envían datos de la cuenta."
+  ],
+  "Curtidas.": [
+    "Likes.",
+    "Me gusta."
+  ],
+  "Ao abrir os detalhes de um jogo, o app consulta as curtidas dele; ao curtir, registra a sua. Para isso envia ao site o identificador do jogo e o XUID da conta. O site não guarda o XUID: guarda só um código derivado dele (HMAC com chave secreta), usado para contar uma curtida por conta, em um arquivo do repositório público do site no GitHub. Desfazer a curtida apaga esse código.": [
+    "When you open game details, the app retrieves its likes; when you like the game, it records your like. To do this, it sends the game identifier and the account's XUID to the website. The site does not store the XUID: it stores only a derived code (HMAC with a secret key), used to count one like per account, in a file in the website's public GitHub repository. Removing the like deletes that code.",
+    "Al abrir los detalles de un juego, la aplicación consulta sus me gusta; al marcarlo, registra el tuyo. Para ello envía al sitio el identificador del juego y el XUID de la cuenta. El sitio no guarda el XUID: solo almacena un código derivado (HMAC con clave secreta), usado para contar un me gusta por cuenta, en un archivo del repositorio público del sitio en GitHub. Quitar el me gusta elimina ese código."
+  ],
+  "6. Permissões": [
+    "6. Permissions",
+    "6. Permisos"
+  ],
+  "O microfone é usado só no chat de voz da partida, quando você o liga no painel do streaming; no iPhone, a entrada de áudio só é aberta nesse momento. Bluetooth (e USB, no Android) serve para controles físicos, e a rede para login e streaming. O Android também usa vibração e sensores em recursos de controle. Uma permissão declarada não significa coleta contínua de dados.": [
+    "The microphone is used only for in-game voice chat when you turn it on in the streaming panel; on iPhone, audio input is opened only at that time. Bluetooth (and USB on Android) is used for physical controllers, and the network for sign-in and streaming. Android also uses vibration and sensors for control features. A declared permission does not mean continuous data collection.",
+    "El micrófono se utiliza solo para el chat de voz de la partida, cuando lo activas en el panel de transmisión; en iPhone, la entrada de audio solo se abre en ese momento. Bluetooth (y USB en Android) se utiliza para mandos físicos, y la red para iniciar sesión y transmitir. Android también usa vibración y sensores en funciones de control. Un permiso declarado no significa una recopilación continua de datos."
+  ],
+  "7. Anúncios no site": [
+    "7. Website advertising",
+    "7. Anuncios en el sitio"
+  ],
+  "Os anúncios existem só no site. O xtoybox.cloud carrega o Google AdSense e pode exibir um anúncio opcional antes do download Android (Google Ad Manager). O Google pode usar cookies e identificadores conforme as próprias regras e as suas escolhas de consentimento.": [
+    "Ads appear only on the website. xtoybox.cloud loads Google AdSense and may show an optional ad before an Android download (Google Ad Manager). Google may use cookies and identifiers according to its own rules and your consent choices.",
+    "Los anuncios solo aparecen en el sitio. xtoybox.cloud carga Google AdSense y puede mostrar un anuncio opcional antes de la descarga de Android (Google Ad Manager). Google puede usar cookies e identificadores según sus propias normas y tus opciones de consentimiento."
+  ],
+  "Como o Google usa dados": [
+    "How Google uses data",
+    "Cómo utiliza Google los datos"
+  ],
+  "Preferências de anúncios": [
+    "Ad preferences",
+    "Preferencias de anuncios"
+  ],
+  "8. Site e downloads": [
+    "8. Website and downloads",
+    "8. Sitio y descargas"
+  ],
+  "Navegar e baixar não exige conta. A hospedagem (Vercel) processa dados técnicos das requisições, como endereço IP e navegador, para entregar as páginas e proteger o serviço, e o site mede o desempenho das páginas com o Vercel Speed Insights. Os downloads são contados pelo GitHub em cada arquivo publicado; o site não registra quem baixou. A escolha de tema claro ou escuro e a preferência de idioma ficam salvas no seu navegador.": [
+    "Browsing and downloading do not require an account. The hosting provider (Vercel) processes technical request data, such as IP address and browser, to deliver pages and protect the service, and the site measures page performance with Vercel Speed Insights. GitHub counts downloads for each published file; the website does not record who downloaded it. Your light or dark theme choice and language preference are stored in your browser.",
+    "Navegar y descargar no requiere una cuenta. El alojamiento (Vercel) procesa datos técnicos de las solicitudes, como la dirección IP y el navegador, para entregar las páginas y proteger el servicio, y el sitio mide el rendimiento de las páginas con Vercel Speed Insights. GitHub cuenta las descargas de cada archivo publicado; el sitio no registra quién lo descargó. Tu elección de tema claro u oscuro y tu preferencia de idioma se guardan en el navegador."
+  ],
+  "Conferir o APK oficial e o SHA-256": [
+    "Check the official APK and SHA-256",
+    "Comprobar el APK oficial y SHA-256"
+  ],
+  "9. Suporte": [
+    "9. Support",
+    "9. Soporte"
+  ],
+  "Se você relatar um problema por e-mail ou Discord, o que for enviado (apelido, modelo do aparelho, versão do app, descrição, imagens ou vídeos) é usado só para investigar o problema. Nunca envie senha, código de verificação ou token: o suporte não precisa deles.": [
+    "If you report an issue by email or Discord, the information you send (nickname, device model, app version, description, images or videos) is used only to investigate the issue. Never send passwords, verification codes or tokens: support does not need them.",
+    "Si notificas un problema por correo electrónico o Discord, lo que envíes (alias, modelo del dispositivo, versión de la aplicación, descripción, imágenes o vídeos) se utiliza solo para investigar el problema. Nunca envíes contraseñas, códigos de verificación ni tokens: el soporte no los necesita."
+  ],
+  "10. Retenção e contato": [
+    "10. Retention and contact",
+    "10. Conservación y contacto"
+  ],
+  "Dados no aparelho ficam até você sair da conta, limpar os dados ou desinstalar o app; curtidas ficam até você desfazê-las; mensagens de suporte podem ser apagadas a pedido. O que a Microsoft, o Google, o GitHub, a Vercel e o Discord tratam segue as políticas desses serviços. Se suspeitar de acesso indevido à conta Microsoft, revise as sessões e a segurança na própria conta Microsoft.": [
+    "Data on the device remains until you sign out, clear data or uninstall the app; likes remain until you remove them; support messages can be deleted on request. Data processed by Microsoft, Google, GitHub, Vercel and Discord is governed by those services' policies. If you suspect unauthorized access to your Microsoft account, review sessions and security in your Microsoft account.",
+    "Los datos del dispositivo permanecen hasta que cierres sesión, borres los datos o desinstales la aplicación; los me gusta permanecen hasta que los quites; los mensajes de soporte pueden eliminarse previa solicitud. Los datos tratados por Microsoft, Google, GitHub, Vercel y Discord se rigen por las políticas de esos servicios. Si sospechas de un acceso no autorizado a tu cuenta Microsoft, revisa las sesiones y la seguridad en tu propia cuenta Microsoft."
+  ],
+  "Termos de Uso — XTOYBOX": [
+    "Terms of Use — XTOYBOX",
+    "Términos de uso — XTOYBOX"
+  ],
+  "Condições de uso dos apps XTOYBOX para Android e iOS e do site: conta Microsoft, Remote Play, Xbox Cloud Gaming, instalação e atualizações.": [
+    "Terms for using the XTOYBOX Android and iOS apps and website: Microsoft account, Remote Play, Xbox Cloud Gaming, installation and updates.",
+    "Condiciones de uso de las aplicaciones XTOYBOX para Android e iOS y del sitio: cuenta Microsoft, Remote Play, Xbox Cloud Gaming, instalación y actualizaciones."
+  ],
+  "Regras para usar os apps e o site XTOYBOX.": [
+    "Rules for using the XTOYBOX apps and website.",
+    "Normas para usar las aplicaciones y el sitio XTOYBOX."
+  ],
+  "O XTOYBOX é gratuito e independente. Use com a sua própria conta, baixe só pelas fontes oficiais e lembre que o funcionamento depende dos serviços da Microsoft.": [
+    "XTOYBOX is free and independent. Use your own account, download only from official sources and remember that functionality depends on Microsoft's services.",
+    "XTOYBOX es gratuito e independiente. Utiliza tu propia cuenta, descarga solo de fuentes oficiales y recuerda que el funcionamiento depende de los servicios de Microsoft."
+  ],
+  "1. O que é o XTOYBOX": [
+    "1. What XTOYBOX is",
+    "1. Qué es XTOYBOX"
+  ],
+  "Um cliente para jogar pelo Xbox Cloud Gaming e pelo Remote Play do seu próprio console. No Android (celular e TV Box) estão disponíveis os dois modos; no iPhone, o Xbox Cloud Gaming. O XTOYBOX não opera servidores de jogos: a transmissão acontece entre o app e o seu console ou os servidores da Microsoft.": [
+    "A client for playing through Xbox Cloud Gaming and Remote Play from your own console. Both modes are available on Android (phones and TV boxes); on iPhone, Xbox Cloud Gaming is available. XTOYBOX does not operate game servers: streaming takes place between the app and your console or Microsoft's servers.",
+    "Un cliente para jugar mediante Xbox Cloud Gaming y Remote Play de tu propia consola. En Android (móviles y TV Box) están disponibles ambos modos; en iPhone, Xbox Cloud Gaming. XTOYBOX no opera servidores de juegos: la transmisión se realiza entre la aplicación y tu consola o los servidores de Microsoft."
+  ],
+  "2. Conta e serviços de terceiros": [
+    "2. Account and third-party services",
+    "2. Cuenta y servicios de terceros"
+  ],
+  "É preciso uma conta Microsoft válida. Catálogo, filas, regiões, limites de sessão, tempo de nuvem e disponibilidade dos jogos são definidos pela Microsoft e variam por conta, plano e região; o Remote Play exige um console Xbox compatível na mesma conta. Os termos da Microsoft continuam valendo, assim como os do GitHub e do Discord, usados para distribuição e suporte.": [
+    "A valid Microsoft account is required. Catalog, queues, regions, session limits, cloud gaming time and game availability are set by Microsoft and vary by account, plan and region; Remote Play requires a compatible Xbox console on the same account. Microsoft's terms continue to apply, as do the terms of GitHub and Discord, used for distribution and support.",
+    "Se requiere una cuenta Microsoft válida. El catálogo, las colas, las regiones, los límites de sesión, el tiempo en la nube y la disponibilidad de juegos los define Microsoft y varían según la cuenta, el plan y la región; Remote Play requiere una consola Xbox compatible en la misma cuenta. Los términos de Microsoft siguen vigentes, así como los de GitHub y Discord, utilizados para distribución y soporte."
+  ],
+  "3. Download e instalação": [
+    "3. Download and installation",
+    "3. Descarga e instalación"
+  ],
+  "Baixe apenas pelo site oficial ou pela Release oficial no GitHub. No Android, o app é um arquivo APK instalado fora da Play Store; no iPhone, um arquivo IPA instalado fora da App Store. O site oferece só as versões atuais. Não instale arquivos enviados por terceiros como se fossem oficiais.": [
+    "Download only from the official website or official GitHub release. On Android, the app is an APK installed outside the Play Store; on iPhone, it is an IPA installed outside the App Store. The site offers only current versions. Do not install files sent by third parties as if they were official.",
+    "Descarga únicamente desde el sitio oficial o la versión oficial en GitHub. En Android, la aplicación es un APK instalado fuera de Play Store; en iPhone, un IPA instalado fuera de App Store. El sitio ofrece solo las versiones actuales. No instales archivos enviados por terceros como si fueran oficiales."
+  ],
+  "Ver como confirmar o APK oficial": [
+    "See how to verify the official APK",
+    "Ver cómo verificar el APK oficial"
+  ],
+  "4. Uso adequado": [
+    "4. Acceptable use",
+    "4. Uso adecuado"
+  ],
+  "Use o XTOYBOX apenas com contas, consoles e jogos aos quais você tem acesso legítimo. Não o use para acessar contas ou serviços sem autorização, contornar mecanismos de segurança ou violar as regras dos serviços ou a lei.": [
+    "Use XTOYBOX only with accounts, consoles and games you have legitimate access to. Do not use it to access accounts or services without authorization, bypass security mechanisms, or violate service rules or the law.",
+    "Usa XTOYBOX solo con cuentas, consolas y juegos a los que tengas acceso legítimo. No lo utilices para acceder a cuentas o servicios sin autorización, eludir mecanismos de seguridad ni infringir las normas de los servicios o la ley."
+  ],
+  "5. Atualizações e garantia": [
+    "5. Updates and warranty",
+    "5. Actualizaciones y garantía"
+  ],
+  "O app é oferecido como está, sem garantia de funcionamento em todos os aparelhos, redes, controles ou jogos. Mudanças nos serviços da Microsoft ou nos sistemas Android e iOS podem desativar recursos temporariamente. Versões antigas podem deixar de funcionar e não recebem suporte.": [
+    "The app is provided as is, without a guarantee of operation on every device, network, controller or game. Changes to Microsoft services or Android and iOS systems may temporarily disable features. Older versions may stop working and are not supported.",
+    "La aplicación se ofrece tal como está, sin garantía de funcionamiento en todos los dispositivos, redes, mandos o juegos. Los cambios en los servicios de Microsoft o en los sistemas Android e iOS pueden desactivar funciones temporalmente. Las versiones antiguas pueden dejar de funcionar y no reciben soporte."
+  ],
+  "6. Privacidade": [
+    "6. Privacy",
+    "6. Privacidad"
+  ],
+  "O tratamento de login, tokens, dados da conta e curtidas está descrito na Política de Privacidade.": [
+    "The handling of sign-in, tokens, account data and likes is described in the Privacy Policy.",
+    "El tratamiento del inicio de sesión, los tokens, los datos de cuenta y los me gusta se describe en la Política de Privacidad."
+  ],
+  "Ler a Política de Privacidade": [
+    "Read the Privacy Policy",
+    "Leer la Política de Privacidad"
+  ],
+  "7. Código aberto e marcas": [
+    "7. Open source and trademarks",
+    "7. Código abierto y marcas"
+  ],
+  "O app Android deriva do projeto open source XStreaming (licença MIT), cujos créditos e avisos de licença são mantidos. O XTOYBOX é um projeto independente, sem vínculo, patrocínio ou aprovação da Microsoft ou do Xbox. Xbox, Microsoft e as demais marcas citadas pertencem aos seus donos.": [
+    "The Android app is derived from the open-source XStreaming project (MIT license), whose credits and license notices are retained. XTOYBOX is an independent project, not affiliated with, sponsored or approved by Microsoft or Xbox. Xbox, Microsoft and other mentioned trademarks belong to their respective owners.",
+    "La aplicación Android deriva del proyecto de código abierto XStreaming (licencia MIT), cuyos créditos y avisos de licencia se conservan. XTOYBOX es un proyecto independiente, sin afiliación, patrocinio ni aprobación de Microsoft o Xbox. Xbox, Microsoft y las demás marcas mencionadas pertenecen a sus respectivos propietarios."
+  ],
+  "8. Contato": [
+    "8. Contact",
+    "8. Contacto"
+  ],
+  "Dúvidas sobre estes termos, a privacidade ou o app podem ser enviadas pelo canal oficial.": [
+    "Questions about these terms, privacy or the app can be sent through the official channel.",
+    "Las consultas sobre estos términos, la privacidad o la aplicación pueden enviarse por el canal oficial."
+  ],
+  "Segurança do Download — XTOYBOX": [
+    "Download Security — XTOYBOX",
+    "Seguridad de la descarga — XTOYBOX"
+  ],
+  "Confira a origem oficial, versão e SHA-256 do APK XTOYBOX para Android antes de instalar.": [
+    "Check the official source, version and SHA-256 of the XTOYBOX Android APK before installing.",
+    "Comprueba el origen oficial, la versión y SHA-256 del APK XTOYBOX para Android antes de instalar."
+  ],
+  "Informações para você confirmar a origem e a integridade do APK antes de instalar.": [
+    "Information to help you verify the APK source and integrity before installation.",
+    "Información para confirmar el origen y la integridad del APK antes de instalarlo."
+  ],
+  "Arquivo publicado na Release oficial": [
+    "File published in the official release",
+    "Archivo publicado en la versión oficial"
+  ],
+  "O botão de download do site redireciona para o asset público da Release do projeto no GitHub. O site não reconstrói nem altera o APK durante esse redirecionamento.": [
+    "The website download button redirects to the public asset in the project's GitHub release. The site does not rebuild or modify the APK during the redirect.",
+    "El botón de descarga del sitio redirige al archivo público de la versión del proyecto en GitHub. El sitio no reconstruye ni modifica el APK durante la redirección."
+  ],
+  "Versão pública atual": [
+    "Current public version",
+    "Versión pública actual"
+  ],
+  "Origem": [
+    "Source",
+    "Origen"
+  ],
+  "Carregando…": [
+    "Loading…",
+    "Cargando…"
+  ],
+  "Indisponível no momento": [
+    "Currently unavailable",
+    "No disponible por ahora"
+  ],
+  "Copiado": [
+    "Copied",
+    "Copiado"
+  ],
+  "Copiar": [
+    "Copy",
+    "Copiar"
+  ],
+  "O SHA-256 funciona como uma impressão digital do arquivo. Se o valor calculado no APK que você recebeu for diferente do valor acima, não instale esse arquivo e faça o download novamente pela fonte oficial.": [
+    "SHA-256 acts as a fingerprint of the file. If the value calculated from the APK you received differs from the value above, do not install it and download it again from the official source.",
+    "SHA-256 funciona como una huella digital del archivo. Si el valor calculado del APK que recibiste difiere del valor anterior, no lo instales y vuelve a descargarlo desde la fuente oficial."
+  ],
+  "Baixar APK oficial": [
+    "Download official APK",
+    "Descargar APK oficial"
+  ],
+  "Ver Release no GitHub": [
+    "View release on GitHub",
+    "Ver versión en GitHub"
+  ],
+  "Como verificar": [
+    "How to verify",
+    "Cómo verificar"
+  ],
+  "Usuários que desejarem uma conferência técnica podem calcular o SHA-256 do APK com um gerenciador de arquivos ou uma ferramenta de checksum compatível com o aparelho e comparar o resultado, caractere por caractere, com o valor publicado acima.": [
+    "Users who want to perform a technical check can calculate the APK's SHA-256 with a file manager or checksum tool compatible with their device and compare the result, character by character, with the value published above.",
+    "Quienes deseen realizar una comprobación técnica pueden calcular el SHA-256 del APK con un gestor de archivos o una herramienta de suma de comprobación compatible con el dispositivo y comparar el resultado, carácter por carácter, con el valor publicado arriba."
+  ],
+  "Encontrou algo diferente?": [
+    "Found a mismatch?",
+    "¿Encontraste alguna diferencia?"
+  ],
+  "Não instale o arquivo e entre em contato com o projeto para que possamos verificar.": [
+    "Do not install the file; contact the project so we can investigate.",
+    "No instales el archivo y ponte en contacto con el proyecto para que podamos comprobarlo."
+  ],
+  "Arquivo": [
+    "File",
+    "Archivo"
+  ],
+  "Dúvidas:": [
+    "Questions:",
+    "Consultas:"
+  ],
+  "O SHA-256 do arquivo é lido da Release oficial e exibido nesta página. O SHA-256 funciona como uma impressão digital do arquivo: se o valor calculado no APK que você recebeu for diferente, não instale esse arquivo e faça o download novamente pela fonte oficial.": [
+    "The file's SHA-256 is read from the official release and displayed on this page. SHA-256 acts as a file fingerprint: if the value calculated from the APK you received differs, do not install it and download it again from the official source.",
+    "El SHA-256 del archivo se lee de la versión oficial y se muestra en esta página. SHA-256 funciona como una huella digital del archivo: si el valor calculado del APK recibido es diferente, no lo instales y vuelve a descargarlo desde la fuente oficial."
+  ],
+  "Usuários que desejarem uma conferência técnica podem calcular o SHA-256 do APK com um gerenciador de arquivos ou uma ferramenta de checksum compatível com o aparelho e comparar o resultado, caractere por caractere, com o valor publicado nesta página.": [
+    "Users who want to perform a technical check can calculate the APK's SHA-256 with a file manager or checksum tool compatible with their device and compare the result, character by character, with the value published on this page.",
+    "Quienes deseen realizar una comprobación técnica pueden calcular el SHA-256 del APK con un gestor de archivos o una herramienta de suma de comprobación compatible con el dispositivo y comparar el resultado, carácter por carácter, con el valor publicado en esta página."
+  ],
+  "Não instale o arquivo e entre em contato com o projeto para que possamos verificar:": [
+    "Do not install the file; contact the project so we can investigate:",
+    "No instales el archivo y ponte en contacto con el proyecto para que podamos comprobarlo:"
+  ]
+}

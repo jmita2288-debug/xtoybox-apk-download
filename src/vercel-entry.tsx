@@ -1,3 +1,4 @@
+import { pagePath, getLocale } from "./lib/i18n";
 import React from "react";
 import { createRoot } from "react-dom/client";
 import { SpeedInsights } from "@vercel/speed-insights/react";
@@ -16,7 +17,8 @@ const rootElement = document.getElementById("root");
 if (!rootElement) throw new Error("Root element not found");
 
 function App() {
-  const path = window.location.pathname.replace(/\/$/, "") || "/";
+  const path = pagePath(window.location.pathname);
+  document.documentElement.lang = getLocale();
   if (path === "/privacidade") return <PrivacyPage />;
   if (path === "/termos") return <TermsPage />;
   if (path === "/seguranca-download") return <DownloadSecurityPage />;

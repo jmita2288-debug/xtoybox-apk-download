@@ -1,3 +1,4 @@
+import { t, getLocale, localPath, hasTranslation } from "@/lib/i18n";
 import { useEffect, useState, type ReactNode } from "react";
 import { DownloadButton } from "./DownloadButton";
 import { AndroidIcon, AppleIcon } from "./icons";
@@ -33,28 +34,28 @@ export function StoreButtons({ className = "", extra }: { className?: string; ex
   return (
     <div className={`xt-stores ${className}`.trim()}>
       <DownloadButton variant="store" className="xt-btn--live" href="/api/download" Icon={AndroidIcon}>
-        <Label small="Download para" big="Android" />
+        <Label small={t("Download para")} big="Android" />
       </DownloadButton>
       {iosRelease ? (
         <DownloadButton
           variant="store"
           href={IOS_DOWNLOAD_URL}
           Icon={AppleIcon}
-          aria-label={`Baixar XTOYBOX para iOS, versão ${iosRelease.version} (arquivo IPA)`}
+          aria-label={t("Baixar XTOYBOX para iOS, versão {version} (arquivo IPA)", { version: iosRelease.version })}
         >
-          <Label small={`Versão ${iosRelease.version}`} big="iOS" />
+          <Label small={t("Versão {version}", { version: iosRelease.version })} big="iOS" />
         </DownloadButton>
       ) : (
         <button
           className="xt-btn xt-btn--store xt-btn--soon"
           type="button"
           disabled
-          aria-label={iosChecked ? "Download para iOS: em breve" : "Verificando download para iOS"}
+          aria-label={iosChecked ? t("Download para iOS: em breve") : t("Verificando download para iOS")}
         >
           <span className="xt-btn__icon" aria-hidden="true">
             <AppleIcon />
           </span>
-          <Label small={iosChecked ? "Em breve" : "Verificando"} big="iOS" />
+          <Label small={iosChecked ? t("Em breve") : t("Verificando")} big="iOS" />
         </button>
       )}
       {extra}
