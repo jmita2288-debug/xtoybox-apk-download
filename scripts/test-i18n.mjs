@@ -50,32 +50,29 @@ for (const locale of LOCALES) {
 assert.equal(count(sitemap, "<url>"), LOCALES.length * PAGE_PATHS.length, "18 sitemap entries");
 assert.ok(sitemap.includes('xmlns:xhtml="http://www.w3.org/1999/xhtml"'), "xhtml namespace");
 
-// Model the deployed homepage rules. Only the bare homepage is negotiated.
-const homeRedirect = (pathname, country, acceptLanguage, preference) => {
-  const values = {
-    header: { "x-vercel-ip-country": country, "accept-language": acceptLanguage },
-    cookie: { "xtoybox-language": preference },
-  };
-  const matches = ({ type, key, value }) => {
-    const actual = values[type][key];
-    return Boolean(actual) && (!value || new RegExp("^(?:" + value + ")$").test(actual));
-  };
-  return config.redirects.find((rule) => rule.source === pathname && rule.permanent === false &&
-    (rule.has ?? []).every(matches) && !(rule.missing ?? []).some(matches))?.destination;
+// Exercise the actual deployed handler rather than simulating Vercel's matcher.
+const { default: homeLocale } = await import("../home-locale-proxy.js");
+const verifyEntry = (pathname, headers, expected) => {
+  const response = homeLocale(new Request(origin + pathname, { headers }));
+  assert.equal(response.headers.get("Location"), expected);
+  if (expected) {
+    assert.equal(response.status, 307);
+    assert.match(response.headers.get("Cache-Control"), /no-store/);
+  } else assert.equal(response.headers.get("x-middleware-next"), "1");
 };
-assert.equal(homeRedirect("/", "US", "en-US"), "/en/");
-assert.equal(homeRedirect("/", "JP", "ja-JP"), "/en/");
-assert.equal(homeRedirect("/", "BR", "en-US"), undefined);
-assert.equal(homeRedirect("/", "US", "en-US", "pt-BR"), undefined);
-assert.equal(homeRedirect("/", "US", "en-US", "es"), "/es/");
-assert.equal(homeRedirect("/", "BR", "pt-BR", "en"), "/en/");
-assert.equal(homeRedirect("/", "US"), undefined);
-assert.equal(homeRedirect("/", undefined, "en-US"), undefined);
-assert.equal(homeRedirect("/", "XX", "en-US"), undefined);
+assert.deepEqual(config.proxy.matcher, ["/"]);
+verifyEntry("/?utm_source=test", { "x-vercel-ip-country": "US", "accept-language": "en-US" }, "/en/?utm_source=test");
+verifyEntry("/", { "x-vercel-ip-country": "JP", "accept-language": "ja" }, "/en/");
+verifyEntry("/", { "x-vercel-ip-country": "BR", "accept-language": "en-US" }, null);
+verifyEntry("/", { "x-vercel-ip-country": "US", "accept-language": "en-US", cookie: "other=x; xtoybox-language=pt-BR" }, null);
+verifyEntry("/", { "x-vercel-ip-country": "US", "accept-language": "en-US", cookie: "xtoybox-language=es" }, "/es/");
+verifyEntry("/", { "x-vercel-ip-country": "US" }, null);
+verifyEntry("/", { "accept-language": "en-US,en;q=0.9" }, "/en/");
+verifyEntry("/", { "accept-language": "pt-BR, en-US;q=0.8" }, null);
+verifyEntry("/", { "x-vercel-ip-country": "XX", "accept-language": "en;q=0.3,pt;q=0.9" }, null);
 for (const route of ["/en/", "/es/", "/downloads", "/api/download", "/robots.txt", "/ads.txt", "/sitemap.xml"]) {
-  assert.equal(homeRedirect(route, "US", "en-US"), undefined);
+  verifyEntry(route, { "x-vercel-ip-country": "US", "accept-language": "en" }, null);
 }
-assert.ok(config.headers.some((rule) => rule.source === "/" && rule.headers.some(({ key, value }) => key === "Cache-Control" && value.includes("no-store"))));
 
 // Run the same URL and preference helpers used by the UI, without a browser or extra dependencies.
 const filename = new URL("../src/lib/i18n.ts", import.meta.url);
