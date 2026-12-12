@@ -55,58 +55,6 @@
   ],
   "redirects": [
     {
-      "source": "/",
-      "destination": "/en/",
-      "permanent": false,
-      "has": [
-        {
-          "type": "cookie",
-          "key": "xtoybox-language",
-          "value": "en"
-        }
-      ]
-    },
-    {
-      "source": "/",
-      "destination": "/es/",
-      "permanent": false,
-      "has": [
-        {
-          "type": "cookie",
-          "key": "xtoybox-language",
-          "value": "es"
-        }
-      ]
-    },
-    {
-      "source": "/",
-      "destination": "/en/",
-      "permanent": false,
-      "has": [
-        {
-          "type": "header",
-          "key": "x-vercel-ip-country",
-          "value": "[A-Z]{2}"
-        },
-        {
-          "type": "header",
-          "key": "accept-language"
-        }
-      ],
-      "missing": [
-        {
-          "type": "header",
-          "key": "x-vercel-ip-country",
-          "value": "BR|XX|ZZ"
-        },
-        {
-          "type": "cookie",
-          "key": "xtoybox-language",
-          "value": "pt-BR|en|es"
-        }
-      ]
-    },
-    {
       "source": "/reportar-bugs",
       "destination": "/",
       "permanent": false
@@ -198,5 +146,11 @@
       "source": "/(.*)",
       "destination": "/index.html"
     }
-  ]
+  ],
+  "proxy": {
+    "entrypoint": "home-locale-proxy.js",
+    "matcher": [
+      "/"
+    ]
+  }
 }
