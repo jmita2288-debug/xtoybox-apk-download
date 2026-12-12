@@ -28,6 +28,7 @@ export function t(text: string, values: Record<string, string | number> = {}, lo
 }
 export function saveLocale(locale: Locale) {
   try { window.localStorage.setItem(key, locale); } catch { /* storage unavailable */ }
+  try { document.cookie = `${key}=${locale}; Path=/; Max-Age=31536000; SameSite=Lax${window.location.protocol === "https:" ? "; Secure" : ""}`; } catch { /* cookies unavailable */ }
 }
 export function preferredLocale(): Locale {
   try {
