@@ -50,6 +50,33 @@ for (const locale of LOCALES) {
 assert.equal(count(sitemap, "<url>"), LOCALES.length * PAGE_PATHS.length, "18 sitemap entries");
 assert.ok(sitemap.includes('xmlns:xhtml="http://www.w3.org/1999/xhtml"'), "xhtml namespace");
 
+// Model the deployed homepage rules. Only the bare homepage is negotiated.
+const homeRedirect = (pathname, country, acceptLanguage, preference) => {
+  const values = {
+    header: { "x-vercel-ip-country": country, "accept-language": acceptLanguage },
+    cookie: { "xtoybox-language": preference },
+  };
+  const matches = ({ type, key, value }) => {
+    const actual = values[type][key];
+    return Boolean(actual) && (!value || new RegExp("^(?:" + value + ")$").test(actual));
+  };
+  return config.redirects.find((rule) => rule.source === pathname && rule.permanent === false &&
+    (rule.has ?? []).every(matches) && !(rule.missing ?? []).some(matches))?.destination;
+};
+assert.equal(homeRedirect("/", "US", "en-US"), "/en/");
+assert.equal(homeRedirect("/", "JP", "ja-JP"), "/en/");
+assert.equal(homeRedirect("/", "BR", "en-US"), undefined);
+assert.equal(homeRedirect("/", "US", "en-US", "pt-BR"), undefined);
+assert.equal(homeRedirect("/", "US", "en-US", "es"), "/es/");
+assert.equal(homeRedirect("/", "BR", "pt-BR", "en"), "/en/");
+assert.equal(homeRedirect("/", "US"), undefined);
+assert.equal(homeRedirect("/", undefined, "en-US"), undefined);
+assert.equal(homeRedirect("/", "XX", "en-US"), undefined);
+for (const route of ["/en/", "/es/", "/downloads", "/api/download", "/robots.txt", "/ads.txt", "/sitemap.xml"]) {
+  assert.equal(homeRedirect(route, "US", "en-US"), undefined);
+}
+assert.ok(config.headers.some((rule) => rule.source === "/" && rule.headers.some(({ key, value }) => key === "Cache-Control" && value.includes("no-store"))));
+
 // Run the same URL and preference helpers used by the UI, without a browser or extra dependencies.
 const filename = new URL("../src/lib/i18n.ts", import.meta.url);
 const code = ts.transpileModule(await readFile(filename, "utf8"), {
@@ -61,7 +88,9 @@ const module = { exports: {} };
 const storage = new Map();
 const browser = { location: { pathname: "/" }, localStorage: { getItem: (k) => storage.get(k) ?? null, setItem: (k,v) => storage.set(k,v) } };
 const navigator = { languages: ["es-MX", "en-US"] };
-new Function("require", "module", "exports", "window", "navigator", code.outputText)(createRequire(filename), module, module.exports, browser, navigator);
+const document = {};
+browser.location.protocol = "https:";
+new Function("require", "module", "exports", "window", "navigator", "document", code.outputText)(createRequire(filename), module, module.exports, browser, navigator, document);
 const i18n = module.exports;
 for (const route of PAGE_PATHS) {
   for (const locale of LOCALES) {
@@ -77,7 +106,8 @@ for (const href of ["/api/download", "/api/download-ios", "/downloads/XTOYBOX-v2
 assert.equal(i18n.preferredLocale(), "es");
 i18n.saveLocale("en");
 assert.equal(i18n.preferredLocale(), "en");
-assert.equal(i18n.getLocale("/"), "pt-BR", "URL is authoritative; no automatic redirect");
+assert.equal(document.cookie, "xtoybox-language=en; Path=/; Max-Age=31536000; SameSite=Lax; Secure");
+assert.equal(i18n.getLocale("/"), "pt-BR", "Rendering locale follows the resolved URL");
 assert.equal(i18n.t("Baixar APK", {}, "en"), "Download APK");
 assert.equal(i18n.t("Baixar APK", {}, "es"), "Descargar APK");
 assert.equal(i18n.t("Versão {version}", { version: "2.1.0" }, "es"), "Versión 2.1.0");
