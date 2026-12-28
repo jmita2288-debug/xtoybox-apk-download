@@ -782,5 +782,33 @@
   "Android 8.0 ou superior": [
     "Android 8.0 or later",
     "Android 8.0 o superior"
+  ],
+  "Aviso · APK 2.2.1": [
+    "Notice · APK 2.2.1",
+    "Aviso · APK 2.2.1"
+  ],
+  "2.2.1 — CORREÇÕES": [
+    "2.2.1 — FIXES",
+    "2.2.1 — CORRECCIONES"
+  ],
+  "Teclado e mouse nativos restaurados (Fortnite, Call of Duty); nos demais jogos, controle emulado. Console/Mobile voltou no toque nativo (Genshin, Fortnite).": [
+    "Native keyboard and mouse restored (Fortnite, Call of Duty); controller emulation in other games. Console/Mobile is back for native touch games (Genshin, Fortnite).",
+    "Teclado y ratón nativos restaurados (Fortnite, Call of Duty); control emulado en los demás juegos. Console/Mobile vuelve en juegos con controles táctiles nativos (Genshin, Fortnite)."
+  ],
+  "Nova categoria Jogos com teclado nativo, abaixo de Meus jogos. O aviso de desconexão mostra o motivo informado pelo Xbox.": [
+    "New Native keyboard games category, below My games. The disconnect notice shows the reason reported by Xbox.",
+    "Nueva categoría Juegos con teclado nativo, debajo de Mis juegos. El aviso de desconexión muestra el motivo indicado por Xbox."
+  ],
+  "Para ativar:": [
+    "To enable:",
+    "Para activar:"
+  ],
+  "Configurações > Teclado e mouse > Nativo > Salvar.": [
+    "Settings > Keyboard and mouse > Native > Save.",
+    "Configuración > Teclado y ratón > Nativo > Guardar."
+  ],
+  "Desculpem pelo transtorno.": [
+    "Sorry for the inconvenience.",
+    "Disculpen las molestias."
   ]
 }

@@ -4,7 +4,7 @@ import { t } from "@/lib/i18n";
 import hanger from "./certificate-hanger.svg";
 import "./certificate-notice.css";
 
-const storageKey = "xtoybox-certificate-2.2.0";
+const storageKey = "xtoybox-corrections-2.2.1";
 
 function initiallyOpen() {
   try {
@@ -29,7 +29,7 @@ export function CertificateNotice() {
   }
 
   return (
-    <aside className="xt-certificate" aria-label={t("Aviso · APK 2.2.0")}>
+    <aside className="xt-certificate" aria-label={t("Aviso · APK 2.2.1")}>
       <div className="xt-certificate__sign" data-open={open}>
         <img className="xt-certificate__hanger" src={hanger} width={360} height={72} alt="" />
         <div className="xt-certificate__face">
@@ -43,7 +43,7 @@ export function CertificateNotice() {
             }}
           >
             <span aria-hidden="true">⚠️</span>
-            {open ? t("ATENÇÃO, GALERA!") : t("Aviso · APK 2.2.0")}
+            {open ? t("2.2.1 — CORREÇÕES") : t("Aviso · APK 2.2.1")}
             {open ? (
               <>
                 <span className="xt-sr">{t("Recolher aviso")}</span>
@@ -54,12 +54,12 @@ export function CertificateNotice() {
             )}
           </button>
           <div id={messageId} className="xt-certificate__message" hidden={!open}>
-            <p>{t("O XTOYBOX recebeu um novo certificado.")}</p>
-            <p>{t("Baixe o APK novo, versão 2.2.0, e desinstale a versão 2.1.0.")}</p>
+            <p>{t("Teclado e mouse nativos restaurados (Fortnite, Call of Duty); nos demais jogos, controle emulado. Console/Mobile voltou no toque nativo (Genshin, Fortnite).")}</p>
+            <p>{t("Nova categoria Jogos com teclado nativo, abaixo de Meus jogos. O aviso de desconexão mostra o motivo informado pelo Xbox.")}</p>
             <p>
-              {t("Você vai precisar entrar na sua conta de novo.")}{" "}
-              <strong>{t("Salve seus clipes antes de desinstalar.")}</strong>{" "}
-              {t("Seus jogos salvos ficam no Xbox e não são apagados.")}
+              {t("Para ativar:")}{" "}
+              <strong>{t("Configurações > Teclado e mouse > Nativo > Salvar.")}</strong>{" "}
+              {t("Desculpem pelo transtorno.")}
             </p>
           </div>
         </div>
