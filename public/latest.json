@@ -1,26 +1,21 @@
 {
   "appName": "XTOYBOX",
   "platform": "android",
-  "latestVersionName": "2.2.0",
-  "latestVersionCode": 20200,
-  "apkUrl": "https://github.com/jmita2288-debug/xtoybox-apk-download/releases/download/xtoybox-latest/XTOYBOX-v2.2.0.apk",
+  "latestVersionName": "2.2.1",
+  "latestVersionCode": 20201,
+  "apkUrl": "https://github.com/jmita2288-debug/xtoybox-apk-download/releases/download/xtoybox-latest/XTOYBOX-v2.2.1.apk",
   "pageUrl": "https://xtoybox-apk-download.vercel.app/",
   "releaseChannel": "public",
   "testRelease": false,
   "releaseNotes": [
-    "ATENÇÃO: o app recebeu um novo certificado. Salve seus clipes, baixe o APK 2.2.0, entre na sua conta e desinstale a versão 2.1.0.",
-    "- Ampliação para 2K e 4K: o Xbox continua enviando a mesma imagem, e o seu aparelho amplia para 1440p ou 2160p. Não gasta mais internet. Precisa de tela 2K ou maior e mais de 3 GB de memória. O app testa a placa de vídeo antes de liberar. - Troca de resolução com o jogo aberto: o app reconecta na mesma sessão e mostra se o Xbox aceitou a mudança. - FSR com três modos: Qualidade, Equilibrado e Desempenho. - Cor e filtros podem ser mudados no meio da partida. - Modo Auto refeito. Antes ele redesenhava a tela 8 vezes por segundo, mesmo sem precisar.",
-    "CONEXÃO",
-    "- Se a conexão cair ou a imagem travar, o app tenta voltar para o mesmo jogo. - Sair do jogo encerra a sessão no Xbox. Antes ela podia ficar aberta e atrasar o próximo jogo. - Dá para sair do app por até 5 minutos sem perder a partida. Vem desligado, ative em Configurações. - Painel com gráficos de latência, variação e velocidade. Você escolhe o que aparece e onde fica.",
-    "CONTROLES",
-    "- Driver USB próprio para controles com fio de Xbox 360, Xbox One, Xbox Series e DualSense. - Toque nativo refeito para reduzir o atraso, em jogos como Fortnite. - Três modelos de controle na tela: XTOYBOX, Xbox e PlayStation. Cada jogo pode ter o seu ajuste. - Mouse não passa mais do ponto em movimento lento. Botões laterais funcionam. - Teclado aceita combinação de teclas, e dá para testar tudo antes de entrar no jogo. - Vibração refeita, com ajuste de força. Em instalação nova, ative em Configurações > Controle.",
-    "APP",
-    "- TV Box e celular com pouca memória rodam com menos efeitos, para sobrar desempenho para o jogo. - O perfil mostra o tempo de nuvem que resta e o histórico de jogos, incluindo Xbox 360. - Internet caiu? O app não apaga mais o seu login. - Visual novo, com tema claro e escuro, 10 ícones e 11 idiomas.",
-    "GEFORCE NOW",
-    "Já aparece no app como Beta, mas ainda está bloqueado. A integração está sendo preparada e será liberada em outra versão.",
-    "Encontrou problema? Mande o modelo do aparelho, a versão do Android e o nome do jogo.",
-    "Download: https://xtoybox.cloud/"
+    "Correção do teclado nativo e do toque nativo",
+    "Na 2.2.0, o teclado e mouse nativo parou de funcionar e a opção Console/Mobile sumiu dos jogos com toque nativo.",
+    "Durante a queda dos serviços da Microsoft no dia 22, acabei não vendo uma falha na rota que busca quais jogos aceitam teclado, mouse e toque. O app perdia essa informação e tratava os jogos como se não tivessem suporte. Foi erro meu, e peço perdão à comunidade.",
+    "O que foi corrigido - Teclado e mouse nativo voltam a funcionar nos jogos com suporte do Xbox, como Fortnite e Call of Duty. - Nos jogos sem suporte, o app emula o controle. - A escolha entre Console e Mobile volta a aparecer nos jogos com toque nativo, como Genshin Impact e Fortnite.",
+    "O que é novo - Com o teclado nativo ativado, a tela inicial mostra a categoria \"Jogos com teclado nativo\", abaixo de Meus jogos. - Se o Xbox encerrar a sessão, o aviso mostra o motivo informado por ele.",
+    "Como ativar o teclado Configurações > Teclado e mouse > Nativo > Salvar.",
+    "Instale por cima da 2.2.0, sem desinstalar. Baixe em https://xtoybox.cloud/"
   ],
   "publishedAt": "2026-12-28",
-  "releaseTitle": "XTOYBOX 2.2.0 | A maior atualização do app até agora"
+  "releaseTitle": "XTOYBOX 2.2.1: correção do teclado e do toque nativo"
 }
