@@ -1,0 +1,149 @@
+/* A placa flutua sobre a arte, sem reservar espaço nem prender a rolagem. */
+.xt-certificate {
+  position: relative;
+  height: 0;
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  pointer-events: none;
+  perspective: 900px;
+}
+.xt-hero .xt-certificate {
+  order: 1;
+  margin-inline: max(16px, env(safe-area-inset-left), env(safe-area-inset-right));
+}
+@media (min-width: 900px) {
+  .xt-hero .xt-certificate {
+    position: absolute;
+    top: 6px;
+    right: max(2vw, (100% - 1200px) / 2);
+    width: min(43vw, 570px);
+    margin: 0;
+  }
+}
+.xt-certificate__sign {
+  width: min(100%, 364px);
+  transform-origin: 50% 10px;
+  --swing: 4deg;
+  color-scheme: light;
+  color: #17171a;
+  --xt-ring: #343438;
+}
+.xt-certificate__sign[data-open="false"] {
+  width: min(100%, 196px);
+  transform: rotate(-1.4deg);
+  transform-origin: 50% 5px;
+}
+.xt-certificate__hanger {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: auto;
+  margin-bottom: -6%;
+  filter: drop-shadow(0 2px 2px rgb(0 0 0 / 32%));
+}
+.xt-certificate__face {
+  pointer-events: auto;
+  border: 1px solid #fff;
+  border-radius: 16px;
+  background: linear-gradient(158deg, #fff 35%, #f1f2f4);
+  box-shadow:
+    inset 0 0 0 1px #d7d8db,
+    inset 0 -4px 6px #1011160a,
+    0 2px 0 #d1d3d7,
+    0 5px 0 #999ca1,
+    0 8px 9px #0003,
+    0 22px 38px -9px #0006;
+}
+.xt-certificate__face button {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  gap: 9px;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  border-radius: inherit;
+  padding: 24px 19px 0;
+  text-align: left;
+  font-size: clamp(16px, 4.6vw, 20px);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -.02em;
+}
+.xt-certificate__face button:focus-visible {
+  outline-offset: -4px;
+}
+.xt-certificate__face button > span:first-child {
+  font-size: 1.22em;
+}
+.xt-certificate__face button svg {
+  margin-left: auto;
+  color: #54575d;
+}
+.xt-certificate__face button[aria-expanded="true"] svg {
+  width: 28px;
+  height: 28px;
+  padding: 5px;
+  background: #e9eaec;
+  border-radius: 50%;
+}
+.xt-certificate__face button[aria-expanded="false"] {
+  min-height: 48px;
+  padding: 13px 14px 8px;
+  font-size: 13.5px;
+  font-stretch: 94%;
+  gap: 6px;
+}
+.xt-certificate__face button:hover svg {
+  color: #08080b;
+}
+.xt-certificate__message {
+  padding: 12px 20px 18px;
+  font-size: 15px;
+  line-height: 1.42;
+  text-wrap: pretty;
+  color: #313339;
+}
+.xt-certificate__message p + p {
+  margin-top: 9px;
+}
+.xt-certificate__message strong {
+  color: #161618;
+  background: linear-gradient(transparent 56%, #ffe499 56%);
+}
+.xt-certificate__message::after {
+  content: "";
+  display: block;
+  height: 5px;
+  margin-top: 16px;
+  border-radius: 3px;
+  background: repeating-linear-gradient(-56deg, #2b2b2d 0 7px, #ffc649 7px 14px);
+}
+@media (max-width: 460px) {
+  .xt-certificate__sign { --swing: 1.65deg; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .xt-certificate__sign {
+    animation: xt-swing-in 3.2s ease-in-out;
+  }
+  .xt-certificate__sign[data-open="false"] {
+    animation: xt-swing-back 1.5s ease-in-out;
+  }
+}
+@keyframes xt-swing-in {
+  0%   { transform: rotate(var(--swing)) rotateX(-22deg); }
+  24%  { transform: rotate(calc(-.8 * var(--swing))) rotateX(3deg); }
+  46%  { transform: rotate(calc(.5 * var(--swing))) rotateX(-4deg); }
+  66%  { transform: rotate(calc(-.3 * var(--swing))) rotateX(2deg); }
+  84%  { transform: rotate(calc(.1 * var(--swing))) rotateX(-1deg); }
+}
+@keyframes xt-swing-back {
+  0%   { transform: rotate(-8deg) rotateX(-24deg); }
+  35%  { transform: rotate(3deg) rotateX(12deg); }
+  70%  { transform: rotate(-3deg) rotateX(-4deg); }
+}
+@media print {
+  .xt-certificate { display: none; }
+}

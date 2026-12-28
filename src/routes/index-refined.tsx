@@ -9,6 +9,7 @@ import screenPerfil from "@/assets/screens/perfil.webp";
 import screenConquistas from "@/assets/screens/conquistas.webp";
 import { fetchApkMetadata, fallbackLatestMetadata, type ApkMetadata } from "@/lib/apkMetadata";
 import { AndroidShowcase } from "@/components/xt/AndroidShowcase";
+import { CertificateNotice } from "@/components/xt/CertificateNotice";
 import { DiscordIcon } from "@/components/xt/icons";
 import { DISCORD_URL, SiteShell } from "@/components/xt/SiteChrome";
 import { StoreButtons } from "@/components/xt/StoreButtons";
@@ -96,6 +97,7 @@ export function RefinedIndex() {
             </p>
           </div>
         </div>
+        <CertificateNotice />
       </section>
 
       <section className="xt-section" id="como-funciona" data-spy-section>

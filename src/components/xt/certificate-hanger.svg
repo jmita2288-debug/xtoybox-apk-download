@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 72" fill="none">
+  <defs>
+    <linearGradient id="rim" x2=".26" y2="1">
+      <stop stop-color="#727579"/>
+      <stop offset=".28" stop-color="#fafbff"/>
+      <stop offset=".68" stop-color="#abaeb3"/>
+      <stop offset="1" stop-color="#4d5056"/>
+    </linearGradient>
+    <radialGradient id="pin" cx=".32" cy=".24" r=".73">
+      <stop stop-color="#fff"/>
+      <stop offset=".47" stop-color="#c4c7cb"/>
+      <stop offset=".83" stop-color="#717276"/>
+      <stop offset="1" stop-color="#35383d"/>
+    </radialGradient>
+    <g id="eye">
+      <circle r="8" fill="url(#rim)" stroke="#7b7c7d" stroke-width=".6"/>
+      <circle r="5" fill="#242120" stroke="#fff" stroke-opacity=".75"/>
+    </g>
+    <path id="cord" d="M49 61 176 7Q180 5 184 7L311 61"/>
+  </defs>
+  <use href="#eye" x="49" y="61"/>
+  <use href="#eye" x="311" y="61"/>
+  <g stroke-linecap="round">
+    <use href="#cord" stroke="#493526" stroke-width="6"/>
+    <use href="#cord" stroke="#bb8c59" stroke-width="4.6"/>
+    <use href="#cord" stroke="#69482d" stroke-width="4.5" stroke-dasharray=".6 4.5"/>
+    <use href="#cord" stroke="#ffe2a5" stroke-width="2" stroke-dasharray="2.5 2.6" stroke-dashoffset="-1.2" transform="translate(0 -1)"/>
+  </g>
+  <circle cx="180" cy="11" r="9" fill="#111" opacity=".45"/>
+  <circle cx="180" cy="10" r="8" fill="url(#pin)" stroke="url(#rim)" stroke-width="1.5"/>
+</svg>

@@ -5,6 +5,7 @@ import logo from "@/assets/logo-x.webp";
 import { fetchApkMetadata, fallbackLatestMetadata, type ApkMetadata } from "@/lib/apkMetadata";
 import { usePageMetadata } from "@/lib/page-metadata";
 import { IOS_DOWNLOAD_URL, fetchIosRelease, initialIosRelease, type IosRelease } from "@/lib/iosRelease";
+import { CertificateNotice } from "@/components/xt/CertificateNotice";
 import { DownloadButton } from "@/components/xt/DownloadButton";
 import { SiteShell } from "@/components/xt/SiteChrome";
 import { formatReleaseDate, galleryScreens } from "./index-refined";
@@ -106,6 +107,7 @@ export function DownloadsPage() {
         <h2 className="xt-h2 xt-h2--sm" style={{ marginTop: 0 }}>
           {t("Capturas de tela")}
         </h2>
+        <CertificateNotice />
         <div className="xt-rail xt-shots-page" tabIndex={0} role="group" aria-label={t("Capturas de tela do aplicativo")}>
           {galleryScreens.map((screen) => (
             <figure key={screen.label}>
