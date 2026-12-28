@@ -1,12 +1,11 @@
 import { ChevronDown, X } from "lucide-react";
 import { useId, useState } from "react";
-import { t } from "@/lib/i18n";
+import { getLocale, t } from "@/lib/i18n";
+import notice from "@/lib/site-notice.json";
 import hanger from "./certificate-hanger.svg";
 import "./certificate-notice.css";
 
-const storageKey = "xtoybox-corrections-2.2.1";
-
-function initiallyOpen() {
+function initiallyOpen(storageKey: string) {
   try {
     return window.localStorage.getItem(storageKey) !== "collapsed";
   } catch {
@@ -14,8 +13,25 @@ function initiallyOpen() {
   }
 }
 
+function formatBody(body: string) {
+  return body.split(/\r?\n[ \t]*\r?\n+/).map((text) => text.trim()).filter(Boolean).map((paragraph, index) => (
+    <p key={index}>{paragraph.split(/(\*\*[^*]+\*\*)/g).map((part, partIndex) => (
+      part.startsWith("**") && part.endsWith("**") && part.length > 4
+        ? <strong key={partIndex}>{part.slice(2, -2)}</strong>
+        : part
+    ))}</p>
+  ));
+}
+
 export function CertificateNotice() {
-  const [open, setOpen] = useState(initiallyOpen);
+  if (!notice.enabled) return null;
+  const { title, body } = notice.locales[getLocale()];
+  return <Notice key={notice.revision} revision={notice.revision} title={title} body={body} />;
+}
+
+function Notice({ revision, title, body }: { revision: string; title: string; body: string }) {
+  const storageKey = `xtoybox-corrections-${revision}`;
+  const [open, setOpen] = useState(() => initiallyOpen(storageKey));
   const messageId = useId();
 
   function setExpanded(expanded: boolean) {
@@ -29,7 +45,7 @@ export function CertificateNotice() {
   }
 
   return (
-    <aside className="xt-certificate" aria-label={t("Aviso · APK 2.2.1")}>
+    <aside className="xt-certificate" aria-label={t("Aviso do XTOYBOX")}>
       <div className="xt-certificate__sign" data-open={open}>
         <img className="xt-certificate__hanger" src={hanger} width={360} height={72} alt="" />
         <div className="xt-certificate__face">
@@ -43,7 +59,7 @@ export function CertificateNotice() {
             }}
           >
             <span aria-hidden="true">⚠️</span>
-            {open ? t("2.2.1 — CORREÇÕES") : t("Aviso · APK 2.2.1")}
+            {open ? title : t("Aviso do XTOYBOX")}
             {open ? (
               <>
                 <span className="xt-sr">{t("Recolher aviso")}</span>
@@ -54,13 +70,7 @@ export function CertificateNotice() {
             )}
           </button>
           <div id={messageId} className="xt-certificate__message" hidden={!open}>
-            <p>{t("Teclado e mouse nativos restaurados (Fortnite, Call of Duty); nos demais jogos, controle emulado. Console/Mobile voltou no toque nativo (Genshin, Fortnite).")}</p>
-            <p>{t("Nova categoria Jogos com teclado nativo, abaixo de Meus jogos. O aviso de desconexão mostra o motivo informado pelo Xbox.")}</p>
-            <p>
-              {t("Para ativar:")}{" "}
-              <strong>{t("Configurações > Teclado e mouse > Nativo > Salvar.")}</strong>{" "}
-              {t("Desculpem pelo transtorno.")}
-            </p>
+            {formatBody(body)}
           </div>
         </div>
       </div>

@@ -1,0 +1,18 @@
+{
+  "enabled": true,
+  "revision": "2.2.1",
+  "locales": {
+    "pt-BR": {
+      "title": "2.2.1 — CORREÇÕES",
+      "body": "Teclado e mouse nativos restaurados (Fortnite, Call of Duty); nos demais jogos, controle emulado. Console/Mobile voltou no toque nativo (Genshin, Fortnite).\n\nNova categoria Jogos com teclado nativo, abaixo de Meus jogos. O aviso de desconexão mostra o motivo informado pelo Xbox.\n\nPara ativar: **Configurações > Teclado e mouse > Nativo > Salvar.** Desculpem pelo transtorno."
+    },
+    "en": {
+      "title": "2.2.1 — FIXES",
+      "body": "Native keyboard and mouse restored (Fortnite, Call of Duty); controller emulation in other games. Console/Mobile is back for native touch games (Genshin, Fortnite).\n\nNew Native keyboard games category, below My games. The disconnect notice shows the reason reported by Xbox.\n\nTo enable: **Settings > Keyboard and mouse > Native > Save.** Sorry for the inconvenience."
+    },
+    "es": {
+      "title": "2.2.1 — CORRECCIONES",
+      "body": "Teclado y ratón nativos restaurados (Fortnite, Call of Duty); control emulado en los demás juegos. Console/Mobile vuelve en juegos con controles táctiles nativos (Genshin, Fortnite).\n\nNueva categoría Juegos con teclado nativo, debajo de Mis juegos. El aviso de desconexión muestra el motivo indicado por Xbox.\n\nPara activar: **Configuración > Teclado y ratón > Nativo > Guardar.** Disculpen las molestias."
+    }
+  }
+}

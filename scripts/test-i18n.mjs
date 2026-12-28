@@ -116,3 +116,5 @@ assert.equal(i18n.t("Baixar APK", {}, "es"), "Descargar APK");
 assert.equal(i18n.t("Versão {version}", { version: "2.1.0" }, "es"), "Versión 2.1.0");
 assert.equal(i18n.t("untranslated note", {}, "es"), "untranslated note");
 console.log("i18n tests passed: 18 static pages, canonical, hreflang, sitemap, ads, downloads, localized paths and language preferences.");
+
+await import("./test-site-notice.mjs");
