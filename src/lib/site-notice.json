@@ -1,6 +1,6 @@
 {
-  "enabled": true,
-  "revision": "2.2.1",
+  "enabled": false,
+  "revision": "94c4f0965fe10bc5c2327209",
   "locales": {
     "pt-BR": {
       "title": "2.2.1 — CORREÇÕES",
