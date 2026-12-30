@@ -1,0 +1,97 @@
+name: Atualizar downloads da release
+on:
+  push:
+    branches: [main]
+    paths:
+      - public/latest.json
+      - public/latest-ios.json
+      - .github/workflows/sync-release.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: xtoybox-release
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Atualizar apenas título e descrição da tag xtoybox-latest
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: python
+        run: |
+          import json, os, re
+          from urllib.request import Request, urlopen
+
+          repo = os.environ["GITHUB_REPOSITORY"]
+          def api(path, data=None):
+              req = Request("https://api.github.com/repos/" + repo + path,
+                            headers={"Authorization": "Bearer " + os.environ["GH_TOKEN"],
+                                     "Content-Type": "application/json"},
+                            data=json.dumps(data).encode() if data else None,
+                            method="PATCH" if data else "GET")
+              with urlopen(req, timeout=25) as response:
+                  return json.load(response)
+
+          release = api("/releases/tags/xtoybox-latest")
+          path = f"/releases/{release['id']}"
+          assets = {}
+          page = 1
+          while True:
+              batch = api(f"{path}/assets?per_page=100&page={page}")
+              assets.update({a["browser_download_url"]: a for a in batch if a["state"] == "uploaded"})
+              if len(batch) < 100:
+                  break
+              page += 1
+
+          def render():
+              rows = ["| Plataforma | Versão | Tamanho | Download |", "|---|---|---:|---|"]
+              titles, notes, archive = [], [], []
+              for platform, ext, file in [("Android", "apk", "latest.json"), ("iOS", "ipa", "latest-ios.json")]:
+                  with open("public/" + file, encoding="utf-8") as src:
+                      m = json.load(src)
+                  ver = m["latestVersionName"]
+                  url = m[ext + "Url"]
+                  asset = assets[url]
+                  if not re.fullmatch(r"\d+(?:\.\d+){1,3}", ver) or asset["name"] != f"XTOYBOX-v{ver}.{ext}":
+                      raise ValueError("Confira a versão e o arquivo de " + platform)
+                  if m.get("testRelease") or m.get("releaseChannel", "public") != "public":
+                      raise ValueError("Manifesto de teste em " + platform)
+                  titles.append(f"{platform} {ver}")
+                  size = format(asset["size"]/1_000_000, ".1f").replace(".", ",")
+                  rows.append(f"| **{platform}** | {ver} | {size} MB | [**Baixar {ext.upper()}**]({url}) |")
+                  title = re.sub(r"^#*\s*XTOYBOX\s*(?:Android|iOS)?\s*v?" + re.escape(ver) + r"\s*[:|–-]?\s*", "", m.get("releaseTitle") or "", flags=re.I)
+                  lines = [re.sub(r"^###\s*", "#### ", line.strip()).replace(" - ", "\n- ") for line in m.get("releaseNotes", []) if line.strip()]
+                  summary = platform + " " + ver + (" · " + title[:1].upper() + title[1:] if title else "")
+                  if lines:
+                      notes.append("<details>\n<summary>" + summary + "</summary>\n\n" + "\n\n".join(lines) + "\n\n</details>")
+                  older = []
+                  for link, a in assets.items():
+                      match = re.fullmatch(r"XTOYBOX-v(\d+(?:\.\d+){1,3})\." + ext, a["name"])
+                      if match and link != url:
+                          key = tuple(map(int, match[1].split(".")))
+                          if key < tuple(map(int, ver.split("."))):
+                              older.append((key, f"[{match[1]}]({link})"))
+                  if older:
+                      archive.append("**" + platform + "**  \n" + " · ".join(item for _, item in sorted(older, reverse=True)))
+              body = ["## Downloads", "\n".join(rows), "[Site oficial](https://xtoybox.cloud/)"]
+              if notes:
+                  body.extend(["## Novidades", *notes])
+              if archive:
+                  body.append("<details>\n<summary>Versões anteriores</summary>\n\n" + "\n\n".join(archive) + "\n\n</details>")
+              return {"name": "XTOYBOX · " + " · ".join(titles), "body": "\n\n".join(body)}
+
+          update = render()
+          if any(release[k] != v for k, v in update.items()):
+              api(path, update)
+          print(update["name"])
