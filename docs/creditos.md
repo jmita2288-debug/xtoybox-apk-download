@@ -55,7 +55,6 @@ O XStreaming cita o [Greenlight](https://github.com/unknownskl/greenlight), de [
 
 | Projeto | Uso | Licença |
 | --- | --- | --- |
-| [XtoyTouch](https://xtoybox.cloud/xtoytouch), por Alexandreios | Userscript de controles virtuais distribuído pelo site | MIT |
 
 ### Dependências
 

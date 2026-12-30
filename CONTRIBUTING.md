@@ -11,7 +11,7 @@ npm ci
 npm run dev
 ```
 
-Para testar o XtoyTouch, execute `node scripts/build-xtoytouch.mjs` antes de abrir a página. Para as funções da API, use `vercel dev`. Mantenha credenciais fora do Git.
+Para as funções da API, use `vercel dev`. Mantenha credenciais fora do Git.
 
 ## Antes de abrir um pull request
 
@@ -20,7 +20,7 @@ npm run build:site
 npm test
 ```
 
-O primeiro comando gera o XtoyTouch, compila o site e cria as páginas localizadas em `dist/`. Os testes conferem o aviso de atualização e os idiomas dessas páginas.
+O primeiro comando compila o site e cria as páginas localizadas em `dist/`. Os testes conferem o aviso de atualização e os idiomas dessas páginas.
 
 - Descreva o problema, o resultado esperado e como reproduzi-lo.
 - Para mudanças na interface, inclua capturas no celular e no desktop. Confira os temas claro e escuro.

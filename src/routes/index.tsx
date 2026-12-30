@@ -129,7 +129,7 @@ const faqItems = [
   {
     question: "Em quais dispositivos funciona?",
     answer:
-      "O XTOYBOX foi desenvolvido para Android em celulares e TV Box. Não há versão para iOS, PC ou consoles.",
+      "O XTOYBOX funciona em celulares e tablets Android, TV Box com Android e iPhone (iOS). Não funciona diretamente em Smart TVs. O Remote Play está disponível no Android.",
   },
   {
     question: "Por que o Android pede permissão de instalação?",

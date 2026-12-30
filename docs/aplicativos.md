@@ -7,9 +7,8 @@ Este guia documenta o Android 2.1.0 e o iOS 1.2.4. Para mudanças posteriores, c
 | Plataforma | Requisito mínimo | Pacote | Observações |
 | --- | --- | --- | --- |
 | Android (celular e tablet) | Android 8.0 (API 26) | APK `com.xstreaming` | `compileSdk` 37, `targetSdk` 36 |
-| Android TV e TV Box | Android 8.0 (API 26) | Mesmo APK | Interface de TV quando o aparelho é identificado como TV ou pela opção nas configurações |
+| TV Box com Android | Android 8.0 (API 26) | Mesmo APK | Sem suporte à instalação em Smart TVs |
 | iPhone | iOS 15.1 | IPA não assinado | Build com o SDK do iOS 26. A barra com efeito Liquid Glass só aparece no iOS 26 ou superior |
-| Navegador (XtoyTouch) | Gerenciador de userscripts | `XtoyTouch.user.js` | Funciona em `xbox.com/play` |
 
 Requisitos de conta, comuns a todas as plataformas:
 
@@ -121,17 +120,3 @@ Na 1.2.4: gravação de clipes com a captura nativa do streaming, AMD FSR para n
 4. A instalação é lateral, com uma ferramenta como o SideStore. Com uma Apple ID gratuita, a assinatura feita pela ferramenta expira em 7 dias e o app precisa ser renovado.
 
 **Aviso de atualização:** o app consulta `xtoybox.cloud/latest-ios.json` e a cópia no GitHub, no máximo a cada 6 horas e nunca durante uma partida. Os botões são Baixar, Ignorar esta versão e Depois.
-
-## XtoyTouch
-
-XtoyTouch é um userscript que adiciona controles virtuais ao Xbox Cloud Gaming no navegador (`xbox.com/play`). Ele traz HUDs por jogo, um editor para mover e redimensionar os controles na área de jogo e um painel de ajustes acessível durante a sessão. É escrito por Alexandreios e distribuído sob a licença MIT.
-
-### Instalação
-
-1. Instale um gerenciador de userscripts, como Tampermonkey, Violentmonkey ou Userscripts.
-2. Abra [`xtoybox.cloud/xtoytouch/XtoyTouch.user.js`](https://xtoybox.cloud/xtoytouch/XtoyTouch.user.js) e confirme a instalação.
-3. Acesse o Xbox Cloud Gaming pelo navegador.
-
-**Atualização:** o cabeçalho do script aponta `@updateURL` para `XtoyTouch.meta.js` e `@downloadURL` para `XtoyTouch.user.js`, ambos em `xtoybox.cloud/xtoytouch/`. Gerenciadores compatíveis detectam versões novas sozinhos.
-
-**Como é publicado:** a fonte fica em `scripts/xtoytouch-source/`, compactada (gzip + base64) e dividida em partes. No build, `scripts/build-xtoytouch.mjs` remonta o arquivo, fixa o `@namespace` oficial e gera `public/xtoytouch/XtoyTouch.user.js` e `XtoyTouch.meta.js`. A rota `/api/xtoytouch` é uma alternativa que lê a fonte do repositório `Alexandre0062/touchx` e injeta os mesmos campos de atualização.

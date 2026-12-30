@@ -82,53 +82,6 @@
   gap: 0;
 }
 
-.home-menu-xtoytouch {
-  order: -2;
-  display: grid !important;
-  grid-template-columns: 38px 1fr;
-  align-items: center;
-  gap: 11px;
-  margin: 3px 0 7px;
-  padding: 11px 12px !important;
-  border: 1px solid color-mix(in srgb, var(--refined-green) 34%, var(--refined-line)) !important;
-  border-radius: 12px;
-  background: var(--refined-green-soft);
-  color: var(--refined-text) !important;
-}
-
-.home-menu-xtoytouch__icon {
-  display: grid;
-  width: 38px;
-  height: 38px;
-  place-items: center;
-  border-radius: 10px;
-  background: color-mix(in srgb, var(--refined-green) 18%, var(--refined-surface));
-  color: var(--refined-green-dark);
-}
-
-.home-menu-xtoytouch__icon svg {
-  width: 19px;
-  height: 19px;
-}
-
-.home-menu-xtoytouch > span:last-child {
-  display: flex;
-  min-width: 0;
-  flex-direction: column;
-}
-
-.home-menu-xtoytouch strong {
-  font-size: .82rem;
-  font-weight: 780;
-}
-
-.home-menu-xtoytouch small {
-  margin-top: 2px;
-  color: var(--refined-muted);
-  font-size: .65rem;
-  font-weight: 550;
-}
-
 .home-menu-theme {
   order: -1;
   display: none;
@@ -256,7 +209,7 @@
   animation: refined-panel-enter 180ms cubic-bezier(.2,.8,.2,1) both;
 }
 
-/* Dark mode: scoped to .refined-site so legal, support and XtoyTouch routes keep their own visual. */
+/* Dark mode: scoped to .refined-site so legal and support routes keep their own visual. */
 .refined-site--dark {
   --refined-bg: #0f1410;
   --refined-surface: #171d18;
@@ -488,7 +441,7 @@
     transition: background-color 140ms ease, color 140ms ease, padding-left 140ms ease;
   }
 
-  .refined-site .refined-mobile-nav a:not(.home-menu-xtoytouch):active {
+  .refined-site .refined-mobile-nav a:active {
     padding-left: 7px;
     background: var(--refined-surface-soft);
   }

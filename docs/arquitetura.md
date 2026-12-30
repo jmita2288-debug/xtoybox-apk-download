@@ -78,14 +78,13 @@ O `package.json` também lista Tailwind CSS, Radix UI, componentes shadcn/ui, Ta
 | --- | --- | --- |
 | `/` | `src/routes/index-refined.tsx` | Apresentação, botões Android e iOS, contador de downloads |
 | `/downloads` | `src/routes/downloads-page.tsx` | Versão atual, tamanho, notas da versão e versões anteriores |
-| `/xtoytouch` | `src/routes/xtoytouch.tsx` | Apresentação e instalação do XtoyTouch |
 | `/seguranca-download` | `src/routes/legal-pages.tsx` | Origem, tamanho e SHA-256 do APK atual |
 | `/privacidade` | `src/routes/legal-pages.tsx` | Política de privacidade do app e do site |
 | `/termos` | `src/routes/legal-pages.tsx` | Termos de uso |
 
 No build, `scripts/generate-route-html.mjs` gera o HTML de entrada de cada página acima a partir do `index.html` criado pelo Vite:
 
-- **Metadados da rota:** título, descrição, canonical e as tags `og:`/`twitter:`. Os textos precisam acompanhar os de `usePageMetadata` e `xtoytouch.tsx`.
+- **Metadados da rota:** título, descrição, canonical e as tags `og:`/`twitter:`. Os textos precisam acompanhar os de `usePageMetadata`.
 - **Conteúdo em HTML puro dentro de `#root`:** o mesmo texto da página, com as versões publicadas e os links oficiais de download (APK e IPA), para navegadores e robôs que não executam JavaScript. O `index.html` marca `<html class="xt-js">` antes de ler o corpo, então o bloco fica oculto com JavaScript ativo, e o React o substitui ao montar. O layout não muda.
 - **Dados da versão publicada**, lidos de `public/latest.json` e `public/latest-ios.json`: JSON-LD `SoftwareApplication` (Android e iOS) na home e em `/downloads`; o bloco `<script id="xt-release-data">`, usado por `src/lib/releaseSnapshot.ts` para que a primeira renderização já mostre a versão atual; e o `<lastmod>` do `sitemap.xml` em `/`, `/downloads` e `/seguranca-download`.
 
@@ -100,7 +99,6 @@ Scripts (inclusive AdSense e Ad Manager), CSS e botões de download não mudam. 
 | `/api/apk-metadata` | GET, HEAD | Versão, notas, data, tamanho, SHA-256 (campo `digest` do asset) e total de downloads do Android (`downloadsTotal`). Também traz `iosDownloadsTotal`, `allPlatformsDownloadsTotal` e o bloco `ios` (versão, tamanho, SHA-256 e downloads do IPA atual); sem leitura da Release, os campos iOS vêm `null` |
 | `/api/download-badge` | GET | JSON no formato *endpoint* do Shields.io, para o contador Android |
 | `/api/game-likes` | GET, POST | Curtidas por jogo. GET `?gameId=` retorna a contagem. POST `{ gameId, userId, action }` com `action` igual a `status` ou `toggle`. O ID do usuário é guardado só como HMAC |
-| `/api/xtoytouch` | GET | Userscript XtoyTouch gerado da fonte remota. `?mode=meta` retorna só o cabeçalho |
 
 Arquivos com `_` no início, como `api/_android-release.js`, não viram rota.
 

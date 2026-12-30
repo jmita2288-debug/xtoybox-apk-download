@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
-import { ChevronRight, Moon, Sun } from "lucide-react";
+import { Moon, Sun } from "lucide-react";
 
 type HomeTheme = "light" | "dark";
 
@@ -105,16 +105,10 @@ export function HomeUiEnhancer() {
 
       {mobileNav &&
         createPortal(
-          <>
-            <a className="home-menu-xtoytouch" href="/xtoytouch">
-              <span>XtoyTouch</span>
-              <ChevronRight aria-hidden="true" />
-            </a>
-            <div className="home-menu-theme">
-              <span>{theme === "dark" ? "Modo escuro" : "Modo claro"}</span>
-              <ThemeSwitch theme={theme} onToggle={toggleTheme} className="home-theme-toggle--menu" />
-            </div>
-          </>,
+          <div className="home-menu-theme">
+            <span>{theme === "dark" ? "Modo escuro" : "Modo claro"}</span>
+            <ThemeSwitch theme={theme} onToggle={toggleTheme} className="home-theme-toggle--menu" />
+          </div>,
           mobileNav,
         )}
     </>

@@ -2,7 +2,7 @@ import core from "./translations-core.json";
 import legal from "./translations-legal.json";
 export type Locale = "pt-BR" | "en" | "es";
 export const LOCALES: Locale[] = ["pt-BR", "en", "es"];
-export const PAGE_PATHS = ["/", "/downloads", "/xtoytouch", "/seguranca-download", "/privacidade", "/termos"] as const;
+export const PAGE_PATHS = ["/", "/downloads", "/seguranca-download", "/privacidade", "/termos"] as const;
 const dictionary: Record<string, string[]> = { ...core, ...legal };
 const key = "xtoybox-language";
 export function getLocale(path = typeof window === "undefined" ? "/" : window.location.pathname): Locale {

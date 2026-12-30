@@ -5,7 +5,6 @@ import {
   ChevronRight,
   Download,
   FileText,
-  Gamepad2,
   Info,
   LayoutGrid,
   LifeBuoy,
@@ -23,7 +22,7 @@ import { DownloadButton } from "./DownloadButton";
 import { DiscordIcon } from "./icons";
 import { useXtTheme } from "./theme";
 
-export type XtPage = "home" | "downloads" | "xtoytouch" | "seguranca-download" | "privacidade" | "termos";
+export type XtPage = "home" | "downloads" | "seguranca-download" | "privacidade" | "termos";
 
 export const DISCORD_URL = "https://discord.gg/abh27Dwktt";
 export const SUPPORT_EMAIL = "Alexadre069@proton.me";
@@ -37,7 +36,6 @@ const NAV_LINKS = [
   { href: "/#recursos", label: t("Recursos"), spy: "recursos" },
   { href: "/#ajuda", label: t("Ajuda"), spy: "ajuda" },
   { href: "/downloads", label: t("Downloads"), page: "downloads" },
-  { href: "/xtoytouch", label: "XtoyTouch", page: "xtoytouch" },
 ] as const;
 
 const MENU_GROUPS: ReadonlyArray<{ label: string; items: readonly MenuItem[] }> = [
@@ -55,7 +53,6 @@ const MENU_GROUPS: ReadonlyArray<{ label: string; items: readonly MenuItem[] }> 
     label: t("Downloads"),
     items: [
       { href: "/downloads", label: t("Todas as versões"), page: "downloads", Icon: Package },
-      { href: "/xtoytouch", label: "XtoyTouch", page: "xtoytouch", Icon: Gamepad2 },
       { href: "/seguranca-download", label: t("Segurança do download"), page: "seguranca-download", Icon: ShieldCheck },
     ],
   },
@@ -219,7 +216,7 @@ export function SiteShell({ page, children }: { page: XtPage; children: ReactNod
       if (!anchor || anchor.target === "_blank" || anchor.hasAttribute("download")) return;
       const url = new URL(anchor.href, window.location.href);
       if (url.origin !== window.location.origin) return;
-      if (/^\/(api\/|downloads\/|xtoytouch\/)/.test(url.pathname)) return;
+      if (/^\/(api\/|downloads\/)/.test(url.pathname)) return;
       if (url.pathname.replace(/\/$/, "") === window.location.pathname.replace(/\/$/, "")) {
         if (!url.hash) {
           event.preventDefault();
@@ -378,7 +375,6 @@ function SiteFooter() {
           <nav aria-label={t("Produto")}>
             <p className="xt-fh">{t("Produto")}</p>
             <a href={localPath("/downloads")}>{t("Downloads")}</a>
-            <a href={localPath("/xtoytouch")}>XtoyTouch</a>
             <a href={localPath("/seguranca-download")}>{t("Segurança do download")}</a>
           </nav>
           <nav aria-label={t("Suporte")}>

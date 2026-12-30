@@ -7,7 +7,6 @@ import { DownloadCounter } from "./components/DownloadCounter";
 import { RefinedIndex } from "./routes/index-refined";
 import { DownloadsPage } from "./routes/downloads-page";
 import { DownloadSecurityPage, PrivacyPage, TermsPage } from "./routes/legal-pages";
-import { XtoyTouchPage } from "./routes/xtoytouch";
 import { Snowfall } from "./components/xt/Snowfall";
 import "./xt-ui.css";
 import "./xt-home.css";
@@ -22,7 +21,6 @@ function App() {
   if (path === "/privacidade") return <PrivacyPage />;
   if (path === "/termos") return <TermsPage />;
   if (path === "/seguranca-download") return <DownloadSecurityPage />;
-  if (path === "/xtoytouch") return <XtoyTouchPage />;
   if (path === "/downloads") return <DownloadsPage />;
   return (
     <>

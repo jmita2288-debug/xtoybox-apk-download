@@ -16,9 +16,9 @@ for (const token of removedAdTokens) assert.ok(!sourceHtml.includes(token), "Non
 assert.ok(sourceHtml.includes("pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"), "Google AdSense retained");
 const count = (text, token) => text.split(token).length - 1;
 const headlines = {
-  "pt-BR": ["Seu Xbox em mais telas.", "XTOYBOX", "XtoyTouch", "Segurança do download", "Política de Privacidade", "Termos de Uso"],
-  en: ["Your Xbox on more screens.", "XTOYBOX", "XtoyTouch", "Download security", "Privacy Policy", "Terms of Use"],
-  es: ["Tu Xbox en más pantallas.", "XTOYBOX", "XtoyTouch", "Seguridad de la descarga", "Política de Privacidad", "Términos de uso"],
+  "pt-BR": ["Seu Xbox em mais telas.", "XTOYBOX", "Segurança do download", "Política de Privacidade", "Termos de Uso"],
+  en: ["Your Xbox on more screens.", "XTOYBOX", "Download security", "Privacy Policy", "Terms of Use"],
+  es: ["Tu Xbox en más pantallas.", "XTOYBOX", "Seguridad de la descarga", "Política de Privacidad", "Términos de uso"],
 };
 for (const locale of LOCALES) {
   for (const [index, route] of PAGE_PATHS.entries()) {
@@ -38,8 +38,8 @@ for (const locale of LOCALES) {
     for (const token of removedAdTokens) {
       assert.ok(!html.includes(token), localized + " non-Google ad removed " + token);
     }
-    assert.ok(!/href="\/(?:en|es)\/(?:api|downloads\/XTOYBOX|xtoytouch\/XtoyTouch)/.test(html), localized + " original download endpoints");
-    if (route === "/xtoytouch") assert.ok(html.includes('href="/xtoytouch/XtoyTouch.user.js"'), localized + " userscript");
+    assert.ok(!/href="\/(?:en|es)\/(?:api|downloads\/XTOYBOX)/.test(html), localized + " original download endpoints");
+    if (route === "/") assert.match(html, /Smart TVs?/, localized + " device compatibility");
     if (route === "/downloads") {
       const rootHtml = await readFile(new URL("downloads/index.html", dist), "utf8");
       for (const endpoint of ["/api/download", "/api/download-ios"]) {
@@ -53,7 +53,7 @@ for (const locale of LOCALES) {
     assert.ok(sitemapEntry?.includes(alternates(route, true)), localized + " sitemap alternates");
   }
 }
-assert.equal(count(sitemap, "<url>"), LOCALES.length * PAGE_PATHS.length, "18 sitemap entries");
+assert.equal(count(sitemap, "<url>"), LOCALES.length * PAGE_PATHS.length, "15 sitemap entries");
 assert.ok(sitemap.includes('xmlns:xhtml="http://www.w3.org/1999/xhtml"'), "xhtml namespace");
 
 // Exercise the actual deployed handler rather than simulating Vercel's matcher.
@@ -103,7 +103,7 @@ for (const route of PAGE_PATHS) {
     assert.equal(i18n.getLocale(localized.split("?")[0]), locale);
   }
 }
-for (const href of ["/api/download", "/api/download-ios", "/downloads/XTOYBOX-v2.1.0.apk", "/xtoytouch/XtoyTouch.user.js", "https://discord.gg/example", "#download", "mailto:support@example.com"]) {
+for (const href of ["/api/download", "/api/download-ios", "/downloads/XTOYBOX-v2.1.0.apk", "https://discord.gg/example", "#download", "mailto:support@example.com"]) {
   for (const locale of LOCALES) assert.equal(i18n.localPath(href, locale), href);
 }
 assert.equal(i18n.preferredLocale(), "es");
@@ -115,6 +115,6 @@ assert.equal(i18n.t("Baixar APK", {}, "en"), "Download APK");
 assert.equal(i18n.t("Baixar APK", {}, "es"), "Descargar APK");
 assert.equal(i18n.t("Versão {version}", { version: "2.1.0" }, "es"), "Versión 2.1.0");
 assert.equal(i18n.t("untranslated note", {}, "es"), "untranslated note");
-console.log("i18n tests passed: 18 static pages, canonical, hreflang, sitemap, ads, downloads, localized paths and language preferences.");
+console.log("i18n tests passed: 15 static pages, canonical, hreflang, sitemap, ads, downloads, localized paths and language preferences.");
 
 await import("./test-site-notice.mjs");

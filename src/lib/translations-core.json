@@ -163,9 +163,9 @@
     "Platform",
     "Plataforma"
   ],
-  "Android, TV Box e iPhone": [
-    "Android, TV box and iPhone",
-    "Android, TV Box y iPhone"
+  "Android, iOS e TV Box com Android": [
+    "Android, iOS and Android TV boxes",
+    "Android, iOS y TV Box con Android"
   ],
   "Controle": [
     "Controls",
@@ -215,9 +215,9 @@
     "Which devices are supported?",
     "¿Qué dispositivos son compatibles?"
   ],
-  "Celulares e TV Box com Android e iPhone com iOS. No iPhone, o XTOYBOX é distribuído como arquivo IPA e transmite jogos da nuvem; o Remote Play está disponível no Android.": [
-    "Android phones and TV boxes, and iPhones running iOS. On iPhone, XTOYBOX is distributed as an IPA and streams cloud games; Remote Play is available on Android.",
-    "Móviles y TV Box con Android y iPhone con iOS. En iPhone, XTOYBOX se distribuye como archivo IPA y transmite juegos en la nube; Remote Play está disponible en Android."
+  "O XTOYBOX funciona em celulares e tablets Android, TV Box com Android e iPhone (iOS). Não funciona diretamente em Smart TVs. O Remote Play está disponível no Android.": [
+    "XTOYBOX runs on Android phones and tablets, Android TV boxes and iPhones (iOS). It does not run directly on Smart TVs. Remote Play is available on Android.",
+    "XTOYBOX funciona en teléfonos y tabletas Android, TV Box con Android y iPhone (iOS). No funciona directamente en Smart TVs. Remote Play está disponible en Android."
   ],
   "Entrar no Discord": [
     "Join Discord",
@@ -443,170 +443,6 @@
     "Download without ad",
     "Descargar sin anuncio"
   ],
-  "XtoyTouch — Controles virtuais para Xbox Cloud Gaming": [
-    "XtoyTouch — Virtual controls for Xbox Cloud Gaming",
-    "XtoyTouch — Controles virtuales para Xbox Cloud Gaming"
-  ],
-  "Controles virtuais para Xbox Cloud Gaming no navegador, com HUDs por jogo, editor visual e um painel de ajustes pensado para uso durante a sessão.": [
-    "Virtual controls for Xbox Cloud Gaming in the browser, with per-game HUDs, a visual editor and a settings panel designed for use during a session.",
-    "Controles virtuales para Xbox Cloud Gaming en el navegador, con HUD por juego, editor visual y un panel de ajustes diseñado para usar durante la sesión."
-  ],
-  "Controles durante o jogo": [
-    "In-game controls",
-    "Controles durante el juego"
-  ],
-  "Use os controles virtuais sobre a transmissão e mantenha a jogabilidade acessível pelo toque.": [
-    "Use virtual controls over the stream and keep gameplay accessible by touch.",
-    "Usa controles virtuales sobre la transmisión y mantén el juego accesible mediante el tacto."
-  ],
-  "HUD do XtoyTouch durante uma sessão do Xbox Cloud Gaming": [
-    "XtoyTouch HUD during an Xbox Cloud Gaming session",
-    "HUD de XtoyTouch durante una sesión de Xbox Cloud Gaming"
-  ],
-  "Organize o layout do seu jeito": [
-    "Arrange the layout your way",
-    "Organiza el diseño a tu gusto"
-  ],
-  "Reposicione os controles e ajuste o HUD diretamente na tela antes de salvar o layout.": [
-    "Reposition controls and adjust the HUD directly on screen before saving the layout.",
-    "Reposiciona los controles y ajusta el HUD directamente en la pantalla antes de guardar el diseño."
-  ],
-  "Editor de HUD do XtoyTouch": [
-    "XtoyTouch HUD editor",
-    "Editor de HUD de XtoyTouch"
-  ],
-  "Ajustes em um só lugar": [
-    "Settings in one place",
-    "Ajustes en un solo lugar"
-  ],
-  "Acesse as opções do XtoyTouch sem sair da experiência de jogo.": [
-    "Access XtoyTouch options without leaving the game.",
-    "Accede a las opciones de XtoyTouch sin salir del juego."
-  ],
-  "Painel principal do XtoyTouch": [
-    "XtoyTouch main panel",
-    "Panel principal de XtoyTouch"
-  ],
-  "Licença MIT": [
-    "MIT license",
-    "Licencia MIT"
-  ],
-  "Instalar XtoyTouch": [
-    "Install XtoyTouch",
-    "Instalar XtoyTouch"
-  ],
-  "Como instalar": [
-    "How to install",
-    "Cómo instalar"
-  ],
-  "Requer um gerenciador de userscripts compatível. As atualizações automáticas dependem do suporte e das configurações do gerenciador instalado.": [
-    "Requires a compatible userscript manager. Automatic updates depend on the installed manager's support and settings.",
-    "Requiere un gestor de userscripts compatible. Las actualizaciones automáticas dependen de la compatibilidad y la configuración del gestor instalado."
-  ],
-  "Prévia do HUD do XtoyTouch durante uma sessão do Xbox Cloud Gaming": [
-    "Preview of the XtoyTouch HUD during an Xbox Cloud Gaming session",
-    "Vista previa del HUD de XtoyTouch durante una sesión de Xbox Cloud Gaming"
-  ],
-  "Feito para jogar pelo toque.": [
-    "Built for touch gameplay.",
-    "Diseñado para jugar con controles táctiles."
-  ],
-  "O essencial do XtoyTouch, sem ocupar a tela com informações desnecessárias.": [
-    "XtoyTouch essentials, without cluttering the screen with unnecessary information.",
-    "Lo esencial de XtoyTouch, sin ocupar la pantalla con información innecesaria."
-  ],
-  "HUD virtual": [
-    "Virtual HUD",
-    "HUD virtual"
-  ],
-  "Controles de toque sobre o streaming com perfis de HUD para diferentes jogos.": [
-    "Touch controls over the stream, with HUD profiles for different games.",
-    "Controles táctiles sobre la transmisión con perfiles de HUD para distintos juegos."
-  ],
-  "Editor de HUD": [
-    "HUD editor",
-    "Editor de HUD"
-  ],
-  "Mova, redimensione e organize os controles diretamente na área de jogo.": [
-    "Move, resize and arrange controls directly in the gameplay area.",
-    "Mueve, cambia el tamaño y organiza los controles directamente en el área de juego."
-  ],
-  "Painel de ajustes": [
-    "Settings panel",
-    "Panel de ajustes"
-  ],
-  "Configurações do script reunidas em uma interface própria e acessível durante o uso.": [
-    "Script settings in a dedicated interface accessible during use.",
-    "Configuración del script en una interfaz propia y accesible durante el uso."
-  ],
-  "Veja como funciona.": [
-    "See how it works.",
-    "Mira cómo funciona."
-  ],
-  "Capturas de tela do XtoyTouch": [
-    "XtoyTouch screenshots",
-    "Capturas de pantalla de XtoyTouch"
-  ],
-  "Três passos.": [
-    "Three steps.",
-    "Tres pasos."
-  ],
-  "Instale um gerenciador": [
-    "Install a manager",
-    "Instala un gestor"
-  ],
-  "Use um gerenciador compatível, como Tampermonkey, Violentmonkey ou Userscripts.": [
-    "Use a compatible manager, such as Tampermonkey, Violentmonkey or Userscripts.",
-    "Usa un gestor compatible, como Tampermonkey, Violentmonkey o Userscripts."
-  ],
-  "Abra o instalador": [
-    "Open the installer",
-    "Abre el instalador"
-  ],
-  "Toque em “Instalar XtoyTouch” e confirme a instalação no seu gerenciador.": [
-    "Tap “Install XtoyTouch” and confirm installation in your manager.",
-    "Pulsa «Instalar XtoyTouch» y confirma la instalación en tu gestor."
-  ],
-  "Abra o Xbox Cloud Gaming": [
-    "Open Xbox Cloud Gaming",
-    "Abre Xbox Cloud Gaming"
-  ],
-  "Com o script ativado, acesse o xCloud pelo navegador compatível.": [
-    "With the script enabled, open xCloud in a compatible browser.",
-    "Con el script activado, accede a xCloud desde un navegador compatible."
-  ],
-  "Novas versões sem reinstalar tudo.": [
-    "New versions without reinstalling everything.",
-    "Nuevas versiones sin reinstalar todo."
-  ],
-  "O XtoyTouch informa ao gerenciador onde consultar a versão atual e onde baixar o arquivo completo. Quando uma versão mais nova for publicada, gerenciadores compatíveis podem detectar a mudança e oferecer ou aplicar a atualização.": [
-    "XtoyTouch tells the manager where to check the current version and download the complete file. When a newer version is published, compatible managers can detect the change and offer or apply the update.",
-    "XtoyTouch indica al gestor dónde consultar la versión actual y descargar el archivo completo. Cuando se publique una versión más reciente, los gestores compatibles podrán detectar el cambio y ofrecer o aplicar la actualización."
-  ],
-  "Arquivo de atualização separado e leve": [
-    "Separate lightweight update file",
-    "Archivo de actualización independiente y ligero"
-  ],
-  "Endereço oficial e estável em xtoybox.cloud": [
-    "Stable official address at xtoybox.cloud",
-    "Dirección oficial y estable en xtoybox.cloud"
-  ],
-  "Mesmo nome e namespace para preservar a instalação": [
-    "Same name and namespace to preserve the installation",
-    "Mismo nombre y espacio de nombres para conservar la instalación"
-  ],
-  "Instalar versão": [
-    "Install version",
-    "Instalar versión"
-  ],
-  "Projeto independente.": [
-    "Independent project.",
-    "Proyecto independiente."
-  ],
-  "O XtoyTouch é um userscript independente para uso no navegador e não é afiliado, endossado ou patrocinado pela Microsoft ou Xbox.": [
-    "XtoyTouch is an independent browser userscript and is not affiliated with, endorsed or sponsored by Microsoft or Xbox.",
-    "XtoyTouch es un userscript independiente para navegadores y no está afiliado, respaldado ni patrocinado por Microsoft o Xbox."
-  ],
   "Confira as novidades da nova versão do XTOYBOX!": [
     "Check out what's new in XTOYBOX!",
     "¡Descubre las novedades de XTOYBOX!"
@@ -750,18 +586,6 @@
   "avisos de versões e dúvidas.": [
     "release announcements and support.",
     "avisos de versiones y consultas."
-  ],
-  "Instale um gerenciador: use um gerenciador compatível, como Tampermonkey, Violentmonkey ou Userscripts.": [
-    "Install a manager: use a compatible manager, such as Tampermonkey, Violentmonkey or Userscripts.",
-    "Instala un gestor: usa un gestor compatible, como Tampermonkey, Violentmonkey o Userscripts."
-  ],
-  "Abra o instalador: toque em “Instalar XtoyTouch” e confirme a instalação no seu gerenciador.": [
-    "Open the installer: tap “Install XtoyTouch” and confirm installation in your manager.",
-    "Abre el instalador: pulsa «Instalar XtoyTouch» y confirma la instalación en tu gestor."
-  ],
-  "Abra o Xbox Cloud Gaming: com o script ativado, acesse o xCloud pelo navegador compatível.": [
-    "Open Xbox Cloud Gaming: with the script enabled, open xCloud in a compatible browser.",
-    "Abre Xbox Cloud Gaming: con el script activado, accede a xCloud desde un navegador compatible."
   ],
   "XTOYBOX para Android": [
     "XTOYBOX for Android",

@@ -1,50 +1,4 @@
 /* Menu refinement: mantém o mesmo ritmo visual das opções nativas da Home. */
-.refined-site .refined-mobile-nav .home-menu-xtoytouch {
-  order: -2;
-  display: flex !important;
-  min-height: 50px;
-  align-items: center;
-  justify-content: space-between;
-  gap: 14px;
-  margin: 0;
-  padding: 0 2px !important;
-  border: 0 !important;
-  border-bottom: 1px solid var(--refined-line) !important;
-  border-radius: 0;
-  background: transparent;
-  color: var(--refined-text) !important;
-  font-size: .84rem;
-  font-weight: 650;
-  text-decoration: none;
-  transition: color 140ms ease, background-color 140ms ease, padding-left 140ms ease;
-}
-
-.refined-site .refined-mobile-nav .home-menu-xtoytouch > span {
-  display: inline;
-  min-width: 0;
-}
-
-.refined-site .refined-mobile-nav .home-menu-xtoytouch > svg {
-  width: 17px;
-  height: 17px;
-  flex: 0 0 17px;
-  color: var(--refined-muted);
-  stroke-width: 1.8;
-  transition: transform 140ms ease, color 140ms ease;
-}
-
-.refined-site .refined-mobile-nav .home-menu-xtoytouch:hover,
-.refined-site .refined-mobile-nav .home-menu-xtoytouch:focus-visible {
-  background: transparent;
-  color: var(--refined-text) !important;
-}
-
-.refined-site .refined-mobile-nav .home-menu-xtoytouch:hover > svg,
-.refined-site .refined-mobile-nav .home-menu-xtoytouch:focus-visible > svg {
-  transform: translateX(2px);
-  color: var(--refined-text);
-}
-
 .refined-site .home-menu-theme {
   order: -1;
   min-height: 50px;
@@ -100,7 +54,7 @@
 }
 
 @media (hover: hover) {
-  .refined-site .refined-mobile-nav a:not(.home-menu-xtoytouch):hover {
+  .refined-site .refined-mobile-nav a:hover {
     color: var(--refined-text);
   }
 }
@@ -110,8 +64,7 @@
     display: flex;
   }
 
-  .refined-site .refined-mobile-nav a:not(.home-menu-xtoytouch):active,
-  .refined-site .refined-mobile-nav .home-menu-xtoytouch:active {
+  .refined-site .refined-mobile-nav a:active {
     padding-left: 6px !important;
     background: transparent;
   }

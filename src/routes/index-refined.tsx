@@ -139,7 +139,7 @@ export function RefinedIndex() {
           <dl className="xt-kv" style={{ marginTop: 0 }}>
             <div data-reveal>
               <dt>{t("Plataforma")}</dt>
-              <dd>{t("Android, TV Box e iPhone")}</dd>
+              <dd>{t("Android, iOS e TV Box com Android")}</dd>
             </div>
             <div data-reveal>
               <dt>{t("Controle")}</dt>
@@ -187,7 +187,7 @@ export function RefinedIndex() {
                 <ChevronRight className="xt-i" />
               </summary>
               <p>
-                {t("Celulares e TV Box com Android e iPhone com iOS. No iPhone, o XTOYBOX é distribuído como arquivo IPA e transmite jogos da nuvem; o Remote Play está disponível no Android.")}
+                {t("O XTOYBOX funciona em celulares e tablets Android, TV Box com Android e iPhone (iOS). Não funciona diretamente em Smart TVs. O Remote Play está disponível no Android.")}
               </p>
             </details>
           </div>

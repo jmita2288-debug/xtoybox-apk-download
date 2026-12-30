@@ -5,7 +5,7 @@
 //
 // 1. Metatags da rota: título, descrição, canonical, Open Graph e Twitter. Os títulos e descrições abaixo
 //    são os mesmos definidos em tempo de execução por usePageMetadata (src/routes/downloads-page.tsx e
-//    src/routes/legal-pages.tsx) e por src/routes/xtoytouch.tsx. Ao alterar um deles, altere o outro.
+//    src/routes/legal-pages.tsx). Ao alterar um deles, altere o outro.
 // 2. Conteúdo em HTML puro dentro de #root: a mesma informação da página (versões, links oficiais de
 //    download, textos principais) para navegadores e robôs que não executam JavaScript. O index.html
 //    marca <html class="xt-js"> antes de o corpo ser lido, e esse bloco fica oculto quando o JavaScript
@@ -28,7 +28,6 @@ const RELEASE_DOWNLOAD_BASE = "https://github.com/jmita2288-debug/xtoybox-apk-do
 const DISCORD_URL = "https://discord.gg/abh27Dwktt";
 const SUPPORT_EMAIL = "Alexadre069@proton.me";
 const LOGO_URL = `${SITE_ORIGIN}/apple-touch-icon.png`;
-const XTOYTOUCH_INSTALL_URL = "/xtoytouch/XtoyTouch.user.js";
 // Mesmos destinos dos botões: o GitHub conta o download no asset (.apk ou .ipa) da Release.
 const ANDROID_DOWNLOAD_URL = "/api/download";
 const IOS_DOWNLOAD_URL = "/api/download-ios";
@@ -47,12 +46,6 @@ const ROUTES = [
     title: "Downloads — XTOYBOX para Android e iOS",
     description:
       "Última versão do XTOYBOX para Android (APK) e iPhone (IPA), com notas da versão e verificação do SHA-256.",
-  },
-  {
-    path: "/xtoytouch",
-    title: "XtoyTouch — Controles virtuais para Xbox Cloud Gaming",
-    description:
-      "Controles virtuais para Xbox Cloud Gaming no navegador, com HUDs por jogo, editor visual e um painel de ajustes pensado para uso durante a sessão.",
   },
   {
     path: "/seguranca-download",
@@ -77,7 +70,6 @@ const NAV = [
   ["/", "Início"],
   ["/downloads", "Downloads"],
   ["/seguranca-download", "Segurança do download"],
-  ["/xtoytouch", "XtoyTouch"],
   ["/privacidade", "Privacidade"],
   ["/termos", "Termos de Uso"],
 ];
@@ -206,15 +198,6 @@ async function loadIosRelease() {
   return { version, ipaUrl, publishedAt: isoDate(data.publishedAt) };
 }
 
-async function loadXtoyTouchVersion() {
-  try {
-    const meta = await readFile(path.join(distDir, "xtoytouch", "XtoyTouch.meta.js"), "utf8");
-    return normalizeVersion(meta.match(/@version\s+(\S+)/)?.[1]) ?? null;
-  } catch {
-    return null;
-  }
-}
-
 // ---------------------------------------------------------------------------------------------------
 // Dados estruturados (schema.org)
 
@@ -333,7 +316,7 @@ function homeBody({ android, ios }) {
     `<h3>Jogos na nuvem</h3><p>Acesse títulos compatíveis oferecidos pelo serviço oficial da Microsoft. A disponibilidade depende da sua conta e da sua região.</p>`,
     `<p>O XTOYBOX não opera servidores próprios de cloud gaming.</p>`,
     `<h2>Recursos</h2><dl>` +
-      `<dt>Plataforma</dt><dd>Android, TV Box e iPhone</dd>` +
+      `<dt>Plataforma</dt><dd>Android, iOS e TV Box com Android</dd>` +
       `<dt>Controle</dt><dd>Toque ou controle</dd>` +
       `<dt>Biblioteca</dt><dd>Sua biblioteca do console</dd>` +
       `<dt>Verificação</dt><dd>${link("/seguranca-download", "Release pública com SHA-256")}</dd></dl>`,
@@ -347,7 +330,7 @@ function homeBody({ android, ios }) {
 
 // Mesmo texto da pergunta "Quais dispositivos?" em src/routes/index-refined.tsx.
 const DEVICES_ANSWER =
-  "Celulares e TV Box com Android e iPhone com iOS. No iPhone, o XTOYBOX é distribuído como arquivo IPA e transmite jogos da nuvem; o Remote Play está disponível no Android.";
+  "O XTOYBOX funciona em celulares e tablets Android, TV Box com Android e iPhone (iOS). Não funciona diretamente em Smart TVs. O Remote Play está disponível no Android.";
 
 function downloadsBody({ android, ios }, locale) {
   const parts = [`<h1>XTOYBOX</h1>`, `<p>Remote Play e jogos compatíveis na nuvem.</p>`];
@@ -408,26 +391,6 @@ function securityBody({ android }) {
   return parts.join("");
 }
 
-function xtoyTouchBody({ xtoyTouchVersion }) {
-  return [
-    `<h1>XtoyTouch</h1>`,
-    `<p>Controles virtuais para Xbox Cloud Gaming no navegador, com HUDs por jogo, editor visual e um painel de ajustes pensado para uso durante a sessão.</p>`,
-    `<p>${xtoyTouchVersion ? `Versão ${escapeHtml(xtoyTouchVersion)} · ` : ""}Licença MIT</p>`,
-    `<p>${link(XTOYTOUCH_INSTALL_URL, "Instalar XtoyTouch")}</p>`,
-    `<p>Requer um gerenciador de userscripts compatível. As atualizações automáticas dependem do suporte e das configurações do gerenciador instalado.</p>`,
-    `<h2>Feito para jogar pelo toque.</h2>`,
-    `<h3>HUD virtual</h3><p>Controles de toque sobre o streaming com perfis de HUD para diferentes jogos.</p>`,
-    `<h3>Editor de HUD</h3><p>Mova, redimensione e organize os controles diretamente na área de jogo.</p>`,
-    `<h3>Painel de ajustes</h3><p>Configurações do script reunidas em uma interface própria e acessível durante o uso.</p>`,
-    `<h2>Três passos.</h2><ol>` +
-      `<li>Instale um gerenciador: use um gerenciador compatível, como Tampermonkey, Violentmonkey ou Userscripts.</li>` +
-      `<li>Abra o instalador: toque em “Instalar XtoyTouch” e confirme a instalação no seu gerenciador.</li>` +
-      `<li>Abra o Xbox Cloud Gaming: com o script ativado, acesse o xCloud pelo navegador compatível.</li></ol>`,
-    `<h3>Novas versões sem reinstalar tudo.</h3>`,
-    `<p>O XtoyTouch informa ao gerenciador onde consultar a versão atual e onde baixar o arquivo completo. Quando uma versão mais nova for publicada, gerenciadores compatíveis podem detectar a mudança e oferecer ou aplicar a atualização.</p>`,
-  ].join("");
-}
-
 function privacyBody() {
   return [
     `<h1>Política de Privacidade</h1>`,
@@ -458,8 +421,6 @@ function staticBody(routePath, data, locale) {
       return downloadsBody(data, locale);
     case "/seguranca-download":
       return securityBody(data);
-    case "/xtoytouch":
-      return xtoyTouchBody(data);
     case "/privacidade":
       return privacyBody();
     case "/termos":
@@ -548,7 +509,6 @@ const ios = await loadIosRelease();
 const data = {
   android,
   ios,
-  xtoyTouchVersion: await loadXtoyTouchVersion(),
 };
 
 for (const locale of LOCALES) {

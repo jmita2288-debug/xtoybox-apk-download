@@ -4,7 +4,7 @@ const core = JSON.parse(await readFile(new URL("../src/lib/translations-core.jso
 const legal = JSON.parse(await readFile(new URL("../src/lib/translations-legal.json", import.meta.url), "utf8"));
 const dictionary = { ...core, ...legal, "Download": ["Download", "Descarga"] };
 export const LOCALES = ["pt-BR", "en", "es"];
-export const PAGE_PATHS = ["/", "/downloads", "/xtoytouch", "/seguranca-download", "/privacidade", "/termos"];
+export const PAGE_PATHS = ["/", "/downloads", "/seguranca-download", "/privacidade", "/termos"];
 const ORIGIN = "https://xtoybox.cloud";
 const escapeHtml = (value) => String(value).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const escaped = new Map(Object.entries(dictionary).map(([key, values]) => [escapeHtml(key), values]));
@@ -52,7 +52,7 @@ function translateStaticText(raw, locale, notes) {
       const policy = text.slice(0, -" Dúvidas:".length);
       translated = escapeHtml(escaped.get(policy)?.[index] ?? policy) + " " + escapeHtml(translate("Dúvidas:", locale));
     } else if (notes.has(text) ||
-      /^(?:XTOYBOX|XtoyTouch|Android|iOS|Android \(APK\)|iPhone \(iOS\)|Remote Play|Discord|GitHub Release|SHA-256|Download|[^\s@]+@[^\s@]+|XTOYBOX-v[\d.]+\.apk|v?[\d./]+(?:\s*—)?|[·.:—\s]+)$/.test(text)) {
+      /^(?:XTOYBOX|Android|iOS|Android \(APK\)|iPhone \(iOS\)|Remote Play|Discord|GitHub Release|SHA-256|Download|[^\s@]+@[^\s@]+|XTOYBOX-v[\d.]+\.apk|v?[\d./]+(?:\s*—)?|[·.:—\s]+)$/.test(text)) {
       translated = text;
     } else {
       throw new Error("Missing static translation (" + locale + "): " + text.slice(0, 180));
