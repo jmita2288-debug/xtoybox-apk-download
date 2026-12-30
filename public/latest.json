@@ -1,21 +1,19 @@
 {
   "appName": "XTOYBOX",
   "platform": "android",
-  "latestVersionName": "2.2.1",
-  "latestVersionCode": 20201,
-  "apkUrl": "https://github.com/jmita2288-debug/xtoybox-apk-download/releases/download/xtoybox-latest/XTOYBOX-v2.2.1.apk",
+  "latestVersionName": "2.2.2",
+  "latestVersionCode": 20202,
+  "apkUrl": "https://github.com/jmita2288-debug/xtoybox-apk-download/releases/download/xtoybox-latest/XTOYBOX-v2.2.2.apk",
   "pageUrl": "https://xtoybox-apk-download.vercel.app/",
   "releaseChannel": "public",
   "testRelease": false,
   "releaseNotes": [
-    "Correção do teclado nativo e do toque nativo",
-    "Na 2.2.0, o teclado e mouse nativo parou de funcionar e a opção Console/Mobile sumiu dos jogos com toque nativo.",
-    "Durante a queda dos serviços da Microsoft no dia 22, acabei não vendo uma falha na rota que busca quais jogos aceitam teclado, mouse e toque. O app perdia essa informação e tratava os jogos como se não tivessem suporte. Foi erro meu, e peço perdão à comunidade.",
-    "O que foi corrigido - Teclado e mouse nativo voltam a funcionar nos jogos com suporte do Xbox, como Fortnite e Call of Duty. - Nos jogos sem suporte, o app emula o controle. - A escolha entre Console e Mobile volta a aparecer nos jogos com toque nativo, como Genshin Impact e Fortnite.",
-    "O que é novo - Com o teclado nativo ativado, a tela inicial mostra a categoria \"Jogos com teclado nativo\", abaixo de Meus jogos. - Se o Xbox encerrar a sessão, o aviso mostra o motivo informado por ele.",
-    "Como ativar o teclado Configurações > Teclado e mouse > Nativo > Salvar.",
-    "Instale por cima da 2.2.0, sem desinstalar. Baixe em https://xtoybox.cloud/"
+    "Novidades",
+    "* Novo sistema de captura instantânea de clipes (Beta). * Opções para gravar os últimos momentos da gameplay. * Gravação com filtros e proporção de tela personalizada. * Opção para ocultar os controles virtuais nas gravações. * Melhorias na galeria de clipes.",
+    "Melhorias e correções",
+    "* Otimizações na estabilidade do streaming. * Melhorias na latência, decodificação de vídeo e gerenciamento de perda de pacotes. * Correção de informações no painel de desempenho. * Otimizações para dispositivos de baixo desempenho. * Correções gerais de bugs.",
+    "⚠️ A captura instantânea é experimental e permanece desativada por padrão, pois pode afetar o desempenho em aparelhos menos potentes."
   ],
-  "publishedAt": "2026-12-28",
-  "releaseTitle": "XTOYBOX 2.2.1: correção do teclado e do toque nativo"
+  "publishedAt": "2026-12-30",
+  "releaseTitle": "XTOYBOX 2.2.2 Melhorias no streaming e captura de gameplay"
 }
