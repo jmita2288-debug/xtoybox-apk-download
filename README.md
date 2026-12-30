@@ -404,7 +404,7 @@ npx vite --config vite.config.vercel.ts
 
 O servidor do Vite não executa as funções de `api/`. Sem elas, o site usa os fallbacks de `src/lib/apkMetadata.ts`: lê `public/latest.json` e consulta a Release pela API pública do GitHub. Para rodar as funções também, use a CLI da Vercel (`vercel dev`).
 
-> `npm run dev` e `npm run build` usam `vite.config.ts`, herdado do template TanStack Start (Lovable/Cloudflare). Esse modo renderiza `src/routes/__root.tsx` e `src/routes/index.tsx`, a versão anterior da página inicial. Para trabalhar no site publicado, use `vite.config.vercel.ts`.
+> `npm run dev` e `npm run build` usam a mesma configuração do Vite que o site publicado. Para gerar também o XtoyTouch e o HTML de cada rota, siga os comandos de produção abaixo.
 
 ### Comandos
 
@@ -466,7 +466,7 @@ O deploy é feito pela Vercel a cada push na `main`, conforme o `vercel.json`:
 ├── index.html
 ├── vercel.json
 ├── vite.config.vercel.ts           # build de produção
-└── vite.config.ts, wrangler.jsonc  # template TanStack Start, fora do build da Vercel
+└── vite.config.ts                  # reutiliza vite.config.vercel.ts
 ```
 
 ## Segurança do download
@@ -567,7 +567,6 @@ O XStreaming cita o [Greenlight](https://github.com/unknownskl/greenlight), de [
 | Projeto | Uso | Licença |
 | --- | --- | --- |
 | [XtoyTouch](https://xtoybox.cloud/xtoytouch), por Alexandreios | Userscript de controles virtuais distribuído pelo site | MIT |
-| [Lovable](https://lovable.dev) | Estrutura inicial do site (template TanStack Start). Interface, conteúdo, APIs e fluxo de download foram reescritos depois | — |
 
 ### Dependências
 
