@@ -1,5 +1,5 @@
 {
-  "name": "tanstack_start_ts",
+  "name": "xtoybox-website",
   "private": true,
   "sideEffects": false,
   "type": "module",
@@ -8,6 +8,8 @@
     "build": "vite build",
     "build:dev": "vite build --mode development",
     "preview": "vite preview",
+    "test": "node scripts/test-site-notice.mjs && node scripts/test-i18n.mjs",
+    "build:site": "node scripts/build-xtoytouch.mjs && vite build --config vite.config.vercel.ts && node scripts/generate-route-html.mjs",
     "lint": "eslint .",
     "format": "prettier --write ."
   },
