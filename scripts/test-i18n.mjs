@@ -10,11 +10,16 @@ const dist = new URL("../dist/", import.meta.url);
 const config = JSON.parse(await readFile(new URL("../vercel.json", import.meta.url), "utf8"));
 const sourceHtml = await readFile(new URL("../index.html", import.meta.url), "utf8");
 const sitemap = await readFile(new URL("sitemap.xml", dist), "utf8");
-const adTokens = ["ca-pub-8914477805399628"];
-const removedAdTokens = ["nap5k.com", "al5sm.com", "bicea.org", "12436930", "12436491"];
-for (const token of removedAdTokens) assert.ok(!sourceHtml.includes(token), "Non-Google ad removed: " + token);
+const monetagTags = [
+  "s.dataset.zone='12436930',s.src='https://nap5k.com/tag.min.js'",
+  "s.dataset.zone='12436491',s.src='https://al5sm.com/tag.min.js'",
+];
+const adTokens = ["ca-pub-8914477805399628", ...monetagTags];
+const removedAdTokens = ["bicea.org"];
+for (const token of removedAdTokens) assert.ok(!sourceHtml.includes(token), "Bicea removed: " + token);
 assert.ok(sourceHtml.includes("pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"), "Google AdSense retained");
 const count = (text, token) => text.split(token).length - 1;
+for (const tag of monetagTags) assert.equal(count(sourceHtml, tag), 1, "Monetag tag: " + tag);
 const headlines = {
   "pt-BR": ["Seu Xbox em mais telas.", "XTOYBOX", "Segurança do download", "Política de Privacidade", "Termos de Uso"],
   en: ["Your Xbox on more screens.", "XTOYBOX", "Download security", "Privacy Policy", "Terms of Use"],
@@ -36,7 +41,7 @@ for (const locale of LOCALES) {
       assert.equal(count(html, token), count(sourceHtml, token), localized + " advertising token " + token);
     }
     for (const token of removedAdTokens) {
-      assert.ok(!html.includes(token), localized + " non-Google ad removed " + token);
+      assert.ok(!html.includes(token), localized + " Bicea removed " + token);
     }
     assert.ok(!/href="\/(?:en|es)\/(?:api|downloads\/XTOYBOX)/.test(html), localized + " original download endpoints");
     if (route === "/") assert.match(html, /Smart TVs?/, localized + " device compatibility");
